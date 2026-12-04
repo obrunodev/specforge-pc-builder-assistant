@@ -1,0 +1,823 @@
+category: game
+last_reviewed: '2026-12-04'
+items:
+- id: cs2
+  name: Counter-Strike 2
+  aliases:
+  - cs
+  - cs 2
+  - csgo
+  - counter strike
+  - counter strike 2
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 50
+    cpu_multi: 42
+    gpu: 42
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 85
+    requires_ssd: true
+  recommended:
+    cpu_single: 88
+    cpu_multi: 72
+    gpu: 74
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 85
+    requires_ssd: true
+  notes: Limitado pela CPU em taxas muito altas de FPS competitivo.
+  source: Steam Store
+  last_reviewed: '2026-12-04'
+- id: valorant
+  name: Valorant
+  aliases:
+  - vava
+  - val
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 42
+    cpu_multi: 34
+    gpu: 30
+    ram_gb: 8
+    vram_gb: 2
+    storage_gb: 45
+    requires_ssd: true
+  recommended:
+    cpu_single: 78
+    cpu_multi: 60
+    gpu: 52
+    ram_gb: 16
+    vram_gb: 4
+    storage_gb: 45
+    requires_ssd: true
+  notes: Extremamente leve em GPU; alto FPS depende de bom single-core.
+  source: Riot Games
+  last_reviewed: '2026-12-04'
+- id: fortnite
+  name: Fortnite
+  aliases:
+  - fort
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 52
+    cpu_multi: 45
+    gpu: 42
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 70
+    requires_ssd: true
+  recommended:
+    cpu_single: 88
+    cpu_multi: 78
+    gpu: 82
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 70
+    requires_ssd: true
+  notes: Modo desempenho prioriza CPU; Lumen/Nanite exige GPU moderna.
+  source: Epic Games
+  last_reviewed: '2026-12-04'
+- id: gta_v
+  name: Grand Theft Auto V
+  aliases:
+  - gta
+  - gta 5
+  - gta5
+  - gtav
+  - fivem
+  category: game
+  workload_profile: balanced
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 42
+    cpu_multi: 32
+    gpu: 38
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 110
+    requires_ssd: false
+  recommended:
+    cpu_single: 78
+    cpu_multi: 68
+    gpu: 72
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 110
+    requires_ssd: true
+  notes: Servidores RP (FiveM) se beneficiam de 16 GB+ de RAM e SSD.
+  source: Rockstar / Steam
+  last_reviewed: '2026-12-04'
+- id: cyberpunk_2077
+  name: Cyberpunk 2077
+  aliases:
+  - cyberpunk
+  - cp2077
+  - cp 2077
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 68
+    cpu_multi: 64
+    gpu: 58
+    ram_gb: 12
+    vram_gb: 6
+    storage_gb: 75
+    requires_ssd: true
+  recommended:
+    cpu_single: 94
+    cpu_multi: 92
+    gpu: 102
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 75
+    requires_ssd: true
+  notes: Muito exigente em GPU e VRAM, especialmente em 1440p e Ray Tracing.
+  source: CD Projekt Red / Steam
+  last_reviewed: '2026-12-04'
+- id: elden_ring
+  name: Elden Ring
+  aliases:
+  - elden
+  category: game
+  workload_profile: balanced
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 64
+    cpu_multi: 54
+    gpu: 52
+    ram_gb: 12
+    vram_gb: 4
+    storage_gb: 60
+    requires_ssd: true
+  recommended:
+    cpu_single: 84
+    cpu_multi: 74
+    gpu: 84
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 60
+    requires_ssd: true
+  notes: Travado em 60 FPS nativos; estabilidade exige 16 GB de RAM e SSD.
+  source: Bandai Namco / Steam
+  last_reviewed: '2026-12-04'
+- id: league_of_legends
+  name: League of Legends
+  aliases:
+  - lol
+  - league
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 35
+    cpu_multi: 28
+    gpu: 20
+    ram_gb: 8
+    vram_gb: 2
+    storage_gb: 25
+    requires_ssd: false
+  recommended:
+    cpu_single: 60
+    cpu_multi: 48
+    gpu: 40
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 25
+    requires_ssd: true
+  notes: Roda com folga em praticamente qualquer desktop moderno.
+  source: Riot Games
+  last_reviewed: '2026-12-04'
+- id: minecraft
+  name: Minecraft
+  aliases:
+  - mine
+  - minecraft shaders
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 42
+    cpu_multi: 32
+    gpu: 25
+    ram_gb: 8
+    vram_gb: 2
+    storage_gb: 20
+    requires_ssd: false
+  recommended:
+    cpu_single: 78
+    cpu_multi: 60
+    gpu: 65
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 20
+    requires_ssd: true
+  notes: Modpacks e shaders elevam bastante o uso de RAM e GPU.
+  source: Mojang
+  last_reviewed: '2026-12-04'
+- id: rdr2
+  name: Red Dead Redemption 2
+  aliases:
+  - red dead
+  - red dead 2
+  - rdr 2
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 58
+    cpu_multi: 50
+    gpu: 52
+    ram_gb: 12
+    vram_gb: 4
+    storage_gb: 150
+    requires_ssd: true
+  recommended:
+    cpu_single: 86
+    cpu_multi: 80
+    gpu: 92
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 150
+    requires_ssd: true
+  notes: Grande consumo de armazenamento (150 GB) e placa de vídeo.
+  source: Rockstar / Steam
+  last_reviewed: '2026-12-04'
+- id: baldurs_gate_3
+  name: Baldur's Gate 3
+  aliases:
+  - bg3
+  - baldurs gate
+  - baldur gate 3
+  category: game
+  workload_profile: balanced
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 60
+    cpu_multi: 54
+    gpu: 54
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 150
+    requires_ssd: true
+  recommended:
+    cpu_single: 90
+    cpu_multi: 86
+    gpu: 94
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 150
+    requires_ssd: true
+  notes: Ato 3 pressiona bastante a CPU em áreas densas; SSD obrigatório.
+  source: Larian / Steam
+  last_reviewed: '2026-12-04'
+- id: warzone
+  name: 'Call of Duty: Warzone'
+  aliases:
+  - cod
+  - cod warzone
+  - call of duty
+  - wz
+  category: game
+  workload_profile: balanced
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 66
+    cpu_multi: 62
+    gpu: 56
+    ram_gb: 12
+    vram_gb: 6
+    storage_gb: 125
+    requires_ssd: true
+  recommended:
+    cpu_single: 94
+    cpu_multi: 92
+    gpu: 98
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 125
+    requires_ssd: true
+  notes: Consome muita RAM, VRAM e espaço em SSD.
+  source: Activision
+  last_reviewed: '2026-12-04'
+- id: apex_legends
+  name: Apex Legends
+  aliases:
+  - apex
+  category: game
+  workload_profile: balanced
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 56
+    cpu_multi: 48
+    gpu: 46
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 75
+    requires_ssd: true
+  recommended:
+    cpu_single: 86
+    cpu_multi: 76
+    gpu: 80
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 75
+    requires_ssd: true
+  notes: Jogabilidade rápida em 144 Hz se beneficia de boa CPU + GPU.
+  source: EA / Steam
+  last_reviewed: '2026-12-04'
+- id: hogwarts_legacy
+  name: Hogwarts Legacy
+  aliases:
+  - hogwarts
+  - harry potter
+  category: game
+  workload_profile: memory_heavy
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 64
+    cpu_multi: 58
+    gpu: 56
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 85
+    requires_ssd: true
+  recommended:
+    cpu_single: 92
+    cpu_multi: 88
+    gpu: 102
+    ram_gb: 32
+    vram_gb: 8
+    storage_gb: 85
+    requires_ssd: true
+  notes: Consumo elevado de RAM e VRAM; 32 GB ajuda muito em 1440p.
+  source: Warner Bros / Steam
+  last_reviewed: '2026-12-04'
+- id: starfield
+  name: Starfield
+  aliases:
+  - starfield
+  category: game
+  workload_profile: balanced
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 72
+    cpu_multi: 70
+    gpu: 68
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 125
+    requires_ssd: true
+  recommended:
+    cpu_single: 98
+    cpu_multi: 96
+    gpu: 114
+    ram_gb: 16
+    vram_gb: 10
+    storage_gb: 125
+    requires_ssd: true
+  notes: SSD NVMe essencial para carregamentos e streaming de mapas.
+  source: Bethesda / Steam
+  last_reviewed: '2026-12-04'
+- id: alan_wake_2
+  name: Alan Wake 2
+  aliases:
+  - alan wake
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 72
+    cpu_multi: 68
+    gpu: 86
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 90
+    requires_ssd: true
+  recommended:
+    cpu_single: 100
+    cpu_multi: 96
+    gpu: 134
+    ram_gb: 16
+    vram_gb: 12
+    storage_gb: 90
+    requires_ssd: true
+  notes: Um dos títulos mais pesados em GPU; exige placa com Mesh Shaders.
+  source: Remedy / Epic
+  last_reviewed: '2026-12-04'
+- id: witcher_3
+  name: The Witcher 3 Next-Gen
+  aliases:
+  - witcher 3
+  - the witcher 3
+  - bruxao
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 54
+    cpu_multi: 46
+    gpu: 48
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 55
+    requires_ssd: true
+  recommended:
+    cpu_single: 84
+    cpu_multi: 76
+    gpu: 88
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 55
+    requires_ssd: true
+  notes: Atualização Next-Gen exige mais GPU com DX12 e Ray Tracing.
+  source: CD Projekt Red / Steam
+  last_reviewed: '2026-12-04'
+- id: forza_horizon_5
+  name: Forza Horizon 5
+  aliases:
+  - forza
+  - fh5
+  - forza 5
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 58
+    cpu_multi: 52
+    gpu: 52
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 110
+    requires_ssd: true
+  recommended:
+    cpu_single: 88
+    cpu_multi: 80
+    gpu: 96
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 110
+    requires_ssd: true
+  notes: Excelente otimização em GPU; texturas ultra usam mais de 8 GB VRAM.
+  source: Xbox / Steam
+  last_reviewed: '2026-12-04'
+- id: ea_fc_25
+  name: EA SPORTS FC 25
+  aliases:
+  - fifa
+  - eafc
+  - fc 25
+  - ea fc
+  category: game
+  workload_profile: balanced
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 56
+    cpu_multi: 48
+    gpu: 48
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 100
+    requires_ssd: true
+  recommended:
+    cpu_single: 80
+    cpu_multi: 72
+    gpu: 74
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 100
+    requires_ssd: true
+  notes: Roda com tranquilidade em placas de entrada atuais.
+  source: EA / Steam
+  last_reviewed: '2026-12-04'
+- id: rainbow_six_siege
+  name: Rainbow Six Siege
+  aliases:
+  - r6
+  - r6s
+  - rainbow six
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 46
+    cpu_multi: 38
+    gpu: 36
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 65
+    requires_ssd: true
+  recommended:
+    cpu_single: 82
+    cpu_multi: 70
+    gpu: 70
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 65
+    requires_ssd: true
+  notes: Competitivo otimizado para taxas de quadros altas em 1080p.
+  source: Ubisoft / Steam
+  last_reviewed: '2026-12-04'
+- id: overwatch_2
+  name: Overwatch 2
+  aliases:
+  - ow2
+  - overwatch
+  category: game
+  workload_profile: balanced
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 48
+    cpu_multi: 40
+    gpu: 40
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 50
+    requires_ssd: true
+  recommended:
+    cpu_single: 80
+    cpu_multi: 68
+    gpu: 72
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 50
+    requires_ssd: true
+  notes: Bem otimizado para monitores 144 Hz+ em PCs de entrada e intermediários.
+  source: Blizzard / Steam
+  last_reviewed: '2026-12-04'
+- id: dota_2
+  name: Dota 2
+  aliases:
+  - dota
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 44
+    cpu_multi: 36
+    gpu: 32
+    ram_gb: 8
+    vram_gb: 2
+    storage_gb: 60
+    requires_ssd: true
+  recommended:
+    cpu_single: 78
+    cpu_multi: 62
+    gpu: 56
+    ram_gb: 16
+    vram_gb: 4
+    storage_gb: 60
+    requires_ssd: true
+  notes: Lutas de fim de jogo pesam principalmente em single-core.
+  source: Valve / Steam
+  last_reviewed: '2026-12-04'
+- id: helldivers_2
+  name: Helldivers 2
+  aliases:
+  - helldivers
+  category: game
+  workload_profile: balanced
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 68
+    cpu_multi: 64
+    gpu: 58
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 100
+    requires_ssd: true
+  recommended:
+    cpu_single: 94
+    cpu_multi: 90
+    gpu: 96
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 100
+    requires_ssd: true
+  notes: Hordas intensas exigem tanto CPU quanto GPU equilibradas.
+  source: Sony / Steam
+  last_reviewed: '2026-12-04'
+- id: black_myth_wukong
+  name: 'Black Myth: Wukong'
+  aliases:
+  - wukong
+  - black myth
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 70
+    cpu_multi: 66
+    gpu: 74
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 130
+    requires_ssd: true
+  recommended:
+    cpu_single: 96
+    cpu_multi: 92
+    gpu: 122
+    ram_gb: 16
+    vram_gb: 10
+    storage_gb: 130
+    requires_ssd: true
+  notes: Unreal Engine 5 pesada em placa de vídeo; upscaling recomendado.
+  source: Game Science / Steam
+  last_reviewed: '2026-12-04'
+- id: diablo_4
+  name: Diablo IV
+  aliases:
+  - diablo
+  - diablo 4
+  - d4
+  category: game
+  workload_profile: balanced
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 58
+    cpu_multi: 50
+    gpu: 48
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 90
+    requires_ssd: true
+  recommended:
+    cpu_single: 84
+    cpu_multi: 76
+    gpu: 86
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 90
+    requires_ssd: true
+  notes: Texturas em alta resolução aproveitam bem 16 GB+ RAM e SSD.
+  source: Blizzard
+  last_reviewed: '2026-12-04'
+- id: poe_2
+  name: Path of Exile 2
+  aliases:
+  - poe2
+  - poe 2
+  - path of exile
+  category: game
+  workload_profile: cpu_bound
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 64
+    cpu_multi: 60
+    gpu: 56
+    ram_gb: 16
+    vram_gb: 4
+    storage_gb: 100
+    requires_ssd: true
+  recommended:
+    cpu_single: 94
+    cpu_multi: 90
+    gpu: 96
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 100
+    requires_ssd: true
+  notes: Endgame com muitos efeitos demanda forte processador e SSD.
+  source: Grinding Gear Games / Steam
+  last_reviewed: '2026-12-04'
+- id: gow_ragnarok
+  name: God of War Ragnarök
+  aliases:
+  - gow
+  - god of war
+  - ragnarok
+  category: game
+  workload_profile: gpu_bound
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 64
+    cpu_multi: 58
+    gpu: 56
+    ram_gb: 8
+    vram_gb: 6
+    storage_gb: 190
+    requires_ssd: true
+  recommended:
+    cpu_single: 90
+    cpu_multi: 86
+    gpu: 104
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 190
+    requires_ssd: true
+  notes: Exige 190 GB de SSD e boa largura de banda de GPU.
+  source: Sony / Steam
+  last_reviewed: '2026-12-04'
+- id: spiderman_remastered
+  name: Marvel's Spider-Man Remastered
+  aliases:
+  - spiderman
+  - homem aranha
+  category: game
+  workload_profile: balanced
+  core_sensitivity: multi_core
+  minimum:
+    cpu_single: 58
+    cpu_multi: 52
+    gpu: 50
+    ram_gb: 8
+    vram_gb: 4
+    storage_gb: 75
+    requires_ssd: true
+  recommended:
+    cpu_single: 88
+    cpu_multi: 82
+    gpu: 92
+    ram_gb: 16
+    vram_gb: 8
+    storage_gb: 75
+    requires_ssd: true
+  notes: Deslocamento rápido pela cidade aproveita bem NVMe e 6+ núcleos.
+  source: Sony / Steam
+  last_reviewed: '2026-12-04'
+- id: rust
+  name: Rust
+  aliases:
+  - rust
+  category: game
+  workload_profile: memory_heavy
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 64
+    cpu_multi: 56
+    gpu: 54
+    ram_gb: 16
+    vram_gb: 4
+    storage_gb: 40
+    requires_ssd: true
+  recommended:
+    cpu_single: 98
+    cpu_multi: 88
+    gpu: 90
+    ram_gb: 32
+    vram_gb: 8
+    storage_gb: 40
+    requires_ssd: true
+  notes: Muito sensível a cache L3 da CPU e consome facilmente acima de 16 GB de RAM.
+  source: Facepunch / Steam
+  last_reviewed: '2026-12-04'
+- id: escape_from_tarkov
+  name: Escape from Tarkov
+  aliases:
+  - tarkov
+  - eft
+  category: game
+  workload_profile: memory_heavy
+  core_sensitivity: single_core
+  minimum:
+    cpu_single: 68
+    cpu_multi: 60
+    gpu: 58
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 50
+    requires_ssd: true
+  recommended:
+    cpu_single: 108
+    cpu_multi: 92
+    gpu: 96
+    ram_gb: 32
+    vram_gb: 8
+    storage_gb: 50
+    requires_ssd: true
+  notes: Mapas grandes como Streets exigem 32 GB de RAM e CPU com forte single-core.
+  source: Battlestate Games
+  last_reviewed: '2026-12-04'
+- id: palworld
+  name: Palworld
+  aliases:
+  - palworld
+  category: game
+  workload_profile: memory_heavy
+  core_sensitivity: balanced
+  minimum:
+    cpu_single: 62
+    cpu_multi: 56
+    gpu: 54
+    ram_gb: 16
+    vram_gb: 6
+    storage_gb: 40
+    requires_ssd: true
+  recommended:
+    cpu_single: 88
+    cpu_multi: 84
+    gpu: 92
+    ram_gb: 32
+    vram_gb: 8
+    storage_gb: 40
+    requires_ssd: true
+  notes: Hospedar partidas cooperativas eleva bastante o uso de memória RAM.
+  source: Pocketpair / Steam
+  last_reviewed: '2026-12-04'
