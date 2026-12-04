@@ -9,6 +9,7 @@ from app.ai.budget import (
 )
 from app.ai.mock_provider import MockProvider
 from app.ai.provider import LLMProvider, RecommendationNarrative
+from app.ai.recommendation_service import RecommendationService, build_intake_options
 from app.ai.vertex_provider import VertexClaudeProvider
 from app.core.config import Settings, get_settings
 
@@ -28,7 +29,9 @@ __all__ = [
     "LlmUsageRepository",
     "MockProvider",
     "RecommendationNarrative",
+    "RecommendationService",
     "VertexClaudeProvider",
+    "build_intake_options",
     "current_year_month",
     "estimate_call_cost_usd",
     "estimate_max_call_cost_usd",

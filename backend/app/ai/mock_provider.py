@@ -23,14 +23,16 @@ MAX_FREE_TEXT_CHARS = 1000
 
 def _extract_budget_brl(text: str) -> int | None:
     lower = text.lower()
-    # Match patterns like "5 mil", "4,5 mil", "5.5k", "5k"
-    k_match = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:mil\b|k\b)", lower)
+    # Ignore display resolution tokens like "4k" or "2k" when scanning for budget
+    cleaned = re.sub(r"\b[24]k\b", " ", lower)
+    # Match patterns like "5 mil", "4,5 mil", "5.5k", "12k"
+    k_match = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:mil\b|k\b)", cleaned)
     if k_match:
         val = float(k_match.group(1).replace(",", "."))
         return min(50000, max(1500, int(round(val * 1000))))
 
     # Match "R$ 4.500", "4500", "10.000"
-    brl_match = re.search(r"(?:r\$\s*)?(\d{1,2}\.\d{3}|\d{4,5})\b", lower)
+    brl_match = re.search(r"(?:r\$\s*)?(\d{1,2}\.\d{3}|\d{4,5})\b", cleaned)
     if brl_match:
         digits = int(brl_match.group(1).replace(".", ""))
         if 1500 <= digits <= 50000:
