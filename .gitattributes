@@ -1,0 +1,5 @@
+contract/schema/*.json linguist-generated=true
+contract/openapi.json linguist-generated=true
+frontend/src/contract/generated.ts linguist-generated=true
+frontend/src/styles/tokens.css linguist-generated=true
+frontend/src/styles/tokens.generated.ts linguist-generated=true

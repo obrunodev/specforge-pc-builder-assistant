@@ -51,4 +51,5 @@ format:
 	cd frontend && npm run format
 
 types:
-	@echo "Pipeline de tipos (JSON Schema -> OpenAPI -> TS) será implementado na issue #9."
+	cd backend && uv run python -m app.contract.export && uv run python -m app.contract.export_openapi
+	cd frontend && npm run types:generate
