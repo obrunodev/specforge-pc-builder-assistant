@@ -1,0 +1,49 @@
+last_verified: 2026-12-04
+notes: >
+  Templates de URL de busca validados para lojas brasileiras e importação.
+  Nenhuma requisição HTTP é realizada pelo backend; apenas geração determinística de URL.
+stores:
+  - id: kabum
+    label: KaBuM!
+    priority: 1
+    url_template: "https://www.kabum.com.br/busca/{query_path}"
+    encoding: path
+    affiliate_enabled: false
+    affiliate_param: ""
+    last_verified: 2026-12-04
+
+  - id: pichau
+    label: Pichau
+    priority: 2
+    url_template: "https://www.pichau.com.br/search?q={query_plus}"
+    encoding: query
+    affiliate_enabled: false
+    affiliate_param: ""
+    last_verified: 2026-12-04
+
+  - id: terabyte
+    label: Terabyte
+    priority: 3
+    url_template: "https://www.terabyteshop.com.br/busca?str={query_plus}"
+    encoding: query
+    affiliate_enabled: false
+    affiliate_param: ""
+    last_verified: 2026-12-04
+
+  - id: amazon
+    label: Amazon
+    priority: 4
+    url_template: "https://www.amazon.com.br/s?k={query_plus}"
+    encoding: query
+    affiliate_enabled: false
+    affiliate_param: ""
+    last_verified: 2026-12-04
+
+  - id: aliexpress
+    label: AliExpress
+    priority: 5
+    url_template: "https://pt.aliexpress.com/wholesale?SearchText={query_plus}"
+    encoding: query
+    affiliate_enabled: false
+    affiliate_param: ""
+    last_verified: 2026-12-04
