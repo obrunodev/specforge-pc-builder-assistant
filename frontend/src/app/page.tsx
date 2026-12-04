@@ -21,12 +21,20 @@ export default function HomePage() {
 
         <nav className="flex items-center gap-3" aria-label="Navegação principal">
           {isDev && (
-            <Link
-              href="/design-system"
-              className="text-fg-secondary hover:text-accent-text rounded-sf-sm px-3 py-1.5 text-sm transition-colors"
-            >
-              Design System
-            </Link>
+            <>
+              <Link
+                href="/design-system"
+                className="text-fg-secondary hover:text-accent-text rounded-sf-sm px-3 py-1.5 text-sm transition-colors"
+              >
+                Design System
+              </Link>
+              <Link
+                href="/playground"
+                className="text-fg-secondary hover:text-accent-text rounded-sf-sm px-3 py-1.5 text-sm transition-colors"
+              >
+                Playground 3D
+              </Link>
+            </>
           )}
         </nav>
       </header>
