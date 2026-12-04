@@ -3,6 +3,12 @@ from app.engine.bottlenecks import (
     analyze_build_bottlenecks,
     evaluate_target_fit,
 )
+from app.engine.candidates import (
+    CandidateBuild,
+    CandidateGenerationResult,
+    generate_candidates,
+    resolve_price_band,
+)
 from app.engine.compatibility import (
     BuildMap,
     check_compatibility,
@@ -27,6 +33,8 @@ from app.engine.risk_profiles import (
 __all__ = [
     "BottleneckAnalysis",
     "BuildMap",
+    "CandidateBuild",
+    "CandidateGenerationResult",
     "allowed_stores_for_tier",
     "analyze_build_bottlenecks",
     "build_search_links",
@@ -36,10 +44,12 @@ __all__ = [
     "evaluate_target_fit",
     "filter_by_risk",
     "format_store_url",
+    "generate_candidates",
     "get_risk_profiles",
     "get_risk_tier_options",
     "get_stores_config",
     "is_compatible",
     "is_part_allowed_for_risk",
     "normalize_search_query",
+    "resolve_price_band",
 ]
