@@ -129,11 +129,24 @@ Devem permanecer **100% idênticos** entre Design System (`docs/design-system/`)
 
 ## 8. Comandos do Projeto
 
-> Esta seção será preenchida e validada à medida que as issues `#3`, `#4` e `#7` forem concluídas.
+### Raiz (`Makefile`)
+- `make setup` — instala dependências do backend (`uv sync`) e frontend (`npm install` + `tokens:build`)
+- `make dev` — sobe backend (`:8000`) e frontend (`:3000`) em paralelo (`Ctrl+C` encerra ambos)
+- `make dev-back` / `make dev-front` — sobe apenas um dos serviços
+- `make test` — executa `pytest` (backend) e `vitest` (frontend)
+- `make lint` — executa `ruff check`, `ruff format --check`, `mypy`, `eslint`, `tsc --noEmit` e `prettier --check`
+- `make format` — formata backend (`ruff`) e frontend (`prettier`)
+- `make types` — regenera JSON Schema, OpenAPI e tipos TypeScript (implementado na #9)
 
-- **Raiz (`Makefile` — a partir da #7):** `make setup`, `make dev`, `make dev-back`, `make dev-front`, `make test`, `make lint`, `make format`, `make types`
-- **Backend (`backend/` — a partir da #3):** `uv run uvicorn app.main:app --reload`, `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`
-- **Frontend (`frontend/` — a partir da #4):** `npm run dev`, `npm run lint`, `npm run typecheck`, `npm run build`
+### Backend (`backend/`)
+- `uv run uvicorn app.main:app --reload` — servidor local em `http://127.0.0.1:8000` (`/docs` para OpenAPI)
+- `uv run pytest` — testes automatizados
+- `uv run ruff check . && uv run ruff format --check . && uv run mypy app` — lint, formatação e tipos
+
+### Frontend (`frontend/`)
+- `npm run dev` — servidor local em `http://localhost:3000` (`/design-system` e `/playground` em dev)
+- `npm run tokens:build` — regenera `src/styles/tokens.css` e `src/styles/tokens.generated.ts` a partir de `docs/design-system/tokens/tokens.json`
+- `npm run lint && npm run typecheck && npm run format:check && npm test && npm run build` — validação completa
 
 ---
 
