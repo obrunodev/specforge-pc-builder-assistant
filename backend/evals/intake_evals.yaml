@@ -1,0 +1,51 @@
+cases:
+  - text: "Quero gastar 5 mil pra jogar CS2 e Valorant em 1080p 144hz"
+    expected_budget: 5000
+    expected_targets: ["cs2", "valorant"]
+    expected_resolution: "1080p"
+    expected_risk_tier: "balanced"
+  - text: "Tenho R$ 3.200, quero o máximo desempenho possível mesmo com Xeon do AliExpress pra GTA 5"
+    expected_budget: 3200
+    expected_targets: ["gta_v"]
+    expected_resolution: "1080p"
+    expected_risk_tier: "max_performance"
+  - text: "Preciso de um PC até 10 mil sem dor de cabeça com garantia nacional pra DaVinci Resolve e Cyberpunk em 1440p"
+    expected_budget: 10000
+    expected_targets: ["davinci_resolve", "cyberpunk_2077"]
+    expected_resolution: "1440p"
+    expected_risk_tier: "zero_headache"
+  - text: "Quero programar com Docker e VSCode e jogar Elden Ring, orçamento 7.500"
+    expected_budget: 7500
+    expected_targets: ["docker_ide", "elden_ring"]
+    expected_resolution: "1080p"
+    expected_risk_tier: "balanced"
+  - text: "PC gamer 4K até 15 mil pra jogar Alan Wake 2 e Red Dead 2"
+    expected_budget: 15000
+    expected_targets: ["alan_wake_2", "rdr2"]
+    expected_resolution: "4k"
+    expected_risk_tier: "balanced"
+  - text: "Computador discreto sem RGB para escritório e Figma, uns 3500 reais"
+    expected_budget: 3500
+    expected_targets: ["figma_browser"]
+    expected_resolution: null
+    expected_risk_tier: "balanced"
+  - text: "Quero editar vídeo no Premiere e fazer live no OBS, tenho 8 mil sem dor de cabeça"
+    expected_budget: 8000
+    expected_targets: ["premiere_pro", "obs_studio"]
+    expected_resolution: null
+    expected_risk_tier: "zero_headache"
+  - text: "PC compacto pra jogar Fortnite e Minecraft em 1080p até 4.500"
+    expected_budget: 4500
+    expected_targets: ["fortnite", "minecraft"]
+    expected_resolution: "1080p"
+    expected_risk_tier: "balanced"
+  - text: "Quero rodar IA local com Ollama e Blender 3D, orçamento 12k"
+    expected_budget: 12000
+    expected_targets: ["local_ai", "blender"]
+    expected_resolution: null
+    expected_risk_tier: "balanced"
+  - text: "Só quero jogar LoL e estudar sem gastar muito"
+    expected_budget: null
+    expected_targets: ["league_of_legends"]
+    expected_resolution: "1080p"
+    expected_risk_tier: "balanced"

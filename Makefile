@@ -1,4 +1,4 @@
-.PHONY: help setup dev dev-back dev-front test test-back test-front lint lint-back lint-front format types db-upgrade db-reset
+.PHONY: help setup dev dev-back dev-front test test-back test-front lint lint-back lint-front format types db-upgrade db-reset eval-llm
 
 SHELL := /usr/bin/env bash
 
@@ -65,3 +65,6 @@ db-reset:
 	else \
 		echo "Cancelado."; \
 	fi
+
+eval-llm:
+	cd backend && PYTHONPATH=. uv run python evals/run_evals.py
