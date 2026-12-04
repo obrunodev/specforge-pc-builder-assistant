@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--sf-color-bg-canvas);
+    color: var(--sf-color-text-primary);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--sf-color-bg-canvas);
+    background-image:
+      radial-gradient(
+        circle at 75% 15%,
+        color-mix(in srgb, var(--sf-color-accent-primary) 10%, transparent),
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 18% 85%,
+        color-mix(in srgb, var(--sf-color-accent-secondary) 8%, transparent),
+        transparent 42%
+      );
+    color: var(--sf-color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--sf-shadow-focus-ring);
+  }
+}
+
+.sf-glass {
+  background-color: var(--sf-color-glass-surface);
+  backdrop-filter: blur(var(--sf-blur-glass-md));
+  border: 1px solid var(--sf-color-border-subtle);
+  box-shadow: var(--sf-shadow-glass);
+}
+
+.sf-glass-elevated {
+  background-color: var(--sf-color-glass-elevated);
+  backdrop-filter: blur(var(--sf-blur-glass-lg));
+  border: 1px solid var(--sf-color-border-strong);
+  box-shadow: var(--sf-shadow-elevated);
+}
+
+.sf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
