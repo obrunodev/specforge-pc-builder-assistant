@@ -1,0 +1,15 @@
+last_reviewed: 2026-12-04
+notes: >
+  Tabela de preços de referência em USD por milhão de tokens (MTok) no Google Cloud Vertex AI
+  (endpoint global). Verificar periodicamente na documentação oficial do Vertex AI.
+models:
+  claude-haiku-5-5:
+    input_per_mtok_usd: 0.10
+    output_per_mtok_usd: 0.50
+    cache_read_per_mtok_usd: 0.01
+    cache_write_per_mtok_usd: 0.125
+  default:
+    input_per_mtok_usd: 0.10
+    output_per_mtok_usd: 0.50
+    cache_read_per_mtok_usd: 0.01
+    cache_write_per_mtok_usd: 0.125

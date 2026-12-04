@@ -69,3 +69,21 @@ class SessionMessageRecord(SQLModel, table=True):
     content: str = Field(sa_column=Column(Text, nullable=False))
     mascot_state: str | None = Field(default=None, max_length=32)
     created_at: datetime = Field(default_factory=utc_now, index=True)
+
+
+class LlmUsageRecord(SQLModel, table=True):
+    """Recorded token usage and estimated USD cost per real LLM call."""
+
+    __tablename__ = "llm_usage"
+
+    id: str = Field(default_factory=new_uuid, primary_key=True)
+    created_at: datetime = Field(default_factory=utc_now, index=True)
+    year_month: str = Field(index=True, max_length=7)
+    operation: str = Field(max_length=64)
+    model: str = Field(max_length=80)
+    input_tokens: int = Field(default=0)
+    output_tokens: int = Field(default=0)
+    cache_write_tokens: int = Field(default=0)
+    cache_read_tokens: int = Field(default=0)
+    estimated_cost_usd: float = Field(default=0.0)
+    latency_ms: int = Field(default=0)
