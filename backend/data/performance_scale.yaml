@@ -1,0 +1,73 @@
+version: "1.0"
+last_reviewed: 2026-12-04
+baseline_description: >
+  Escala relativa interna do SpecForge (10 a 200) compartilhada entre o catálogo de peças (#11)
+  e os requisitos de jogos/programas (#12). Referência 100 = desktop 1080p intermediário atual
+  (CPU classe Ryzen 5 5600 / GPU classe RTX 4060).
+references:
+  - id: ref_i5_4460
+    name: Intel Core i5-4460
+    category: cpu
+    single_core_score: 42
+    multi_core_score: 30
+    notes: Referência clássica de requisito mínimo em jogos antigos (GTA V, CS2 mínimo).
+  - id: ref_i5_8400
+    name: Intel Core i5-8400
+    category: cpu
+    single_core_score: 64
+    multi_core_score: 54
+    notes: Referência típica de requisito mínimo em jogos AAA recentes.
+  - id: ref_ryzen_5_3600
+    name: AMD Ryzen 5 3600
+    category: cpu
+    single_core_score: 78
+    multi_core_score: 74
+    notes: Referência de entrada moderna / recomendado leve.
+  - id: ref_ryzen_5_5600
+    name: AMD Ryzen 5 5600
+    category: cpu
+    single_core_score: 96
+    multi_core_score: 90
+    notes: Âncora mainstream (~100) para 1080p competitivo e AAA.
+  - id: ref_ryzen_7_7700
+    name: AMD Ryzen 7 7700
+    category: cpu
+    single_core_score: 132
+    multi_core_score: 138
+    notes: Referência avançada AM5 para 1440p e criação de conteúdo.
+  - id: ref_ryzen_7_7800x3d
+    name: AMD Ryzen 7 7800X3D
+    category: cpu
+    single_core_score: 162
+    multi_core_score: 146
+    notes: Referência entusiasta para altíssimas taxas de quadros em jogos.
+  - id: ref_gtx_1060
+    name: NVIDIA GeForce GTX 1060 6GB
+    category: gpu
+    gpu_score: 48
+    notes: Referência clássica de requisito mínimo 1080p em jogos AAA.
+  - id: ref_rtx_2060
+    name: NVIDIA GeForce RTX 2060 6GB
+    category: gpu
+    gpu_score: 68
+    notes: Referência intermediária anterior / recomendado em jogos leves.
+  - id: ref_rx_6600
+    name: AMD Radeon RX 6600 8GB
+    category: gpu
+    gpu_score: 86
+    notes: Referência de entrada atual para 1080p.
+  - id: ref_rtx_4060
+    name: NVIDIA GeForce RTX 4060 8GB
+    category: gpu
+    gpu_score: 105
+    notes: Âncora mainstream (~100) para 1080p alto.
+  - id: ref_rtx_4070_super
+    name: NVIDIA GeForce RTX 4070 Super 12GB
+    category: gpu
+    gpu_score: 148
+    notes: Referência avançada para 1440p alto/ultra e criação.
+  - id: ref_rtx_4080_super
+    name: NVIDIA GeForce RTX 4080 Super 16GB
+    category: gpu
+    gpu_score: 185
+    notes: Referência entusiasta para 4K e workloads pesados de GPU.

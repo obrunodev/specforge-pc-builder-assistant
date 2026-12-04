@@ -1,0 +1,253 @@
+slot: ram
+last_reviewed: '2026-12-04'
+parts:
+- id: ram-kllisre-16gb-ecc-ddr4
+  slot: ram
+  name: Kllisre 16GB (2x8GB) DDR4 2666MHz ECC REG
+  brand: Kllisre
+  specs:
+    kind: ram
+    ram_type: DDR4
+    capacity_gb: 16
+    sticks: 2
+    speed_mhz: 2666
+    ecc_registered: true
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: false
+  sold_at:
+  - aliexpress
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: heatspreader
+    primary_color: '#1E293B'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Memoria DDR4 ECC 2x8GB X99
+  notes: Memória ECC registrada importada para kits Xeon X99; sem garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: ram-crucial-16gb-ddr4
+  slot: ram
+  name: Crucial 16GB (2x8GB) DDR4 3200MHz
+  brand: Crucial
+  specs:
+    kind: ram
+    ram_type: DDR4
+    capacity_gb: 16
+    sticks: 2
+    speed_mhz: 3200
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: standard
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Crucial 16GB 2x8 DDR4 3200
+  notes: Kit dual-channel DDR4 confiável e acessível sem frescuras.
+  last_reviewed: '2026-12-04'
+- id: ram-kingston-fury-16gb-3200
+  slot: ram
+  name: Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz
+  brand: Kingston
+  specs:
+    kind: ram
+    ram_type: DDR4
+    capacity_gb: 16
+    sticks: 2
+    speed_mhz: 3200
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: rgb
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: true
+      mode: breathing
+      palette:
+      - '#38BDF8'
+      - '#22D3EE'
+  search_query: Kingston Fury Beast 16GB 2x8 DDR4 3200
+  notes: Kit DDR4 3200 MHz com dissipador e garantia nacional Kingston.
+  last_reviewed: '2026-12-04'
+- id: ram-corsair-vengeance-32gb-ddr4
+  slot: ram
+  name: Corsair Vengeance LPX 32GB (2x16GB) DDR4 3200MHz
+  brand: Corsair
+  specs:
+    kind: ram
+    ram_type: DDR4
+    capacity_gb: 32
+    sticks: 2
+    speed_mhz: 3200
+  price_band: mainstream
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: heatspreader
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Corsair Vengeance LPX 32GB 2x16 DDR4 3200
+  notes: 32 GB DDR4 perfil baixo para desenvolvimento e criação sem conflito de cooler.
+  last_reviewed: '2026-12-04'
+- id: ram-kingston-fury-16gb-ddr5
+  slot: ram
+  name: Kingston Fury Beast 16GB (2x8GB) DDR5 5600MHz
+  brand: Kingston
+  specs:
+    kind: ram
+    ram_type: DDR5
+    capacity_gb: 16
+    sticks: 2
+    speed_mhz: 5600
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: heatspreader
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston Fury Beast 16GB DDR5 5600
+  notes: Kit de entrada DDR5 para plataformas AM5/LGA1700.
+  last_reviewed: '2026-12-04'
+- id: ram-corsair-vengeance-32gb-ddr5
+  slot: ram
+  name: Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz
+  brand: Corsair
+  specs:
+    kind: ram
+    ram_type: DDR5
+    capacity_gb: 32
+    sticks: 2
+    speed_mhz: 6000
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: heatspreader
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Corsair Vengeance 32GB 2x16 DDR5 6000
+  notes: Ponto ideal de velocidade (6000 MT/s) para Ryzen AM5 e produtividade pesada.
+  last_reviewed: '2026-12-04'
+- id: ram-gskill-trident-32gb-ddr5-rgb
+  slot: ram
+  name: G.Skill Trident Z5 Neo RGB 32GB (2x16GB) DDR5 6000MHz
+  brand: G.Skill
+  specs:
+    kind: ram
+    ram_type: DDR5
+    capacity_gb: 32
+    sticks: 2
+    speed_mhz: 6000
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: rgb
+    primary_color: '#1E293B'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#A78BFA'
+      - '#22D3EE'
+  search_query: G.Skill Trident Z5 Neo 32GB DDR5 6000
+  notes: Perfil AMD EXPO otimizado com barra difusora RGB elegante.
+  last_reviewed: '2026-12-04'
+- id: ram-corsair-vengeance-64gb-ddr5
+  slot: ram
+  name: Corsair Vengeance RGB 64GB (2x32GB) DDR5 6000MHz
+  brand: Corsair
+  specs:
+    kind: ram
+    ram_type: DDR5
+    capacity_gb: 64
+    sticks: 2
+    speed_mhz: 6000
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: rgb
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#A78BFA'
+  search_query: Corsair Vengeance 64GB 2x32 DDR5 6000
+  notes: 64 GB para edição 4K, Blender, máquinas virtuais e Docker intenso.
+  last_reviewed: '2026-12-04'
+- id: ram-kingston-renegade-64gb-ddr5
+  slot: ram
+  name: Kingston Fury Renegade 64GB (2x32GB) DDR5 6000MHz
+  brand: Kingston
+  specs:
+    kind: ram
+    ram_type: DDR5
+    capacity_gb: 64
+    sticks: 2
+    speed_mhz: 6000
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: heatspreader
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston Fury Renegade 64GB DDR5
+  notes: Estabilidade de workstation com dissipador discreto e garantia nacional.
+  last_reviewed: '2026-12-04'

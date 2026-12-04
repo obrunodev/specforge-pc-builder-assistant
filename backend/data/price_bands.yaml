@@ -1,0 +1,69 @@
+last_reviewed: 2026-12-04
+bands:
+  - id: entry
+    label: Entrada
+    min_brl: 2200
+    max_brl: 3799
+    description: Jogos competitivos e uso geral fluido em 1080p.
+  - id: mainstream
+    label: Intermediário
+    min_brl: 3800
+    max_brl: 6499
+    description: Jogos AAA em 1080p alto/ultra e produtividade confortável.
+  - id: advanced
+    label: Avançado
+    min_brl: 6500
+    max_brl: 10499
+    description: 1440p fluido, criação de conteúdo e desenvolvimento avançado.
+  - id: enthusiast
+    label: Entusiasta
+    min_brl: 10500
+    max_brl: null
+    description: 4K, renderização 3D e máxima longevidade de plataforma.
+
+slot_weights_by_use_case:
+  gaming:
+    gpu: 0.40
+    cpu: 0.20
+    motherboard: 0.11
+    ram: 0.08
+    storage: 0.07
+    psu: 0.06
+    cpu_cooler: 0.04
+    case: 0.04
+  productivity:
+    cpu: 0.30
+    ram: 0.18
+    storage: 0.14
+    gpu: 0.14
+    motherboard: 0.10
+    psu: 0.06
+    cpu_cooler: 0.04
+    case: 0.04
+  content_creation:
+    gpu: 0.30
+    cpu: 0.26
+    ram: 0.14
+    storage: 0.10
+    motherboard: 0.08
+    psu: 0.05
+    cpu_cooler: 0.04
+    case: 0.03
+  development:
+    cpu: 0.32
+    ram: 0.20
+    storage: 0.14
+    gpu: 0.12
+    motherboard: 0.09
+    psu: 0.05
+    cpu_cooler: 0.04
+    case: 0.04
+  general:
+    cpu: 0.26
+    storage: 0.16
+    ram: 0.14
+    gpu: 0.16
+    motherboard: 0.12
+    psu: 0.07
+    cpu_cooler: 0.05
+    case: 0.04
