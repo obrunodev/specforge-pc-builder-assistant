@@ -50,7 +50,7 @@ def get_intake_options() -> IntakeOptions:
 @router.post(
     "/intake/interpret",
     response_model=IntakeInterpretation,
-    responses={422: {"model": ErrorResponse}},
+    responses={422: {"model": ErrorResponse, "description": "Erro de validação"}},
     tags=["intake"],
     summary="Interpretar pedido em texto livre e sugerir campos estruturados",
 )
@@ -68,7 +68,10 @@ def interpret_intake(
 @router.post(
     "/recommendations",
     response_model=BuildRecommendation,
-    responses={422: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+    responses={
+        422: {"model": ErrorResponse, "description": "Erro de validação"},
+        503: {"model": ErrorResponse, "description": "Serviço indisponível"},
+    },
     tags=["recommendations"],
     summary="Gerar recomendação completa de PC (peças, alertas, links e cues do mascote)",
 )
@@ -115,7 +118,7 @@ def create_recommendation(
     "/builds",
     response_model=SavedBuild,
     status_code=status.HTTP_201_CREATED,
-    responses={422: {"model": ErrorResponse}},
+    responses={422: {"model": ErrorResponse, "description": "Erro de validação"}},
     tags=["builds"],
     summary="Salvar uma recomendação de build no banco local",
 )
@@ -142,7 +145,7 @@ def list_builds(
 @router.get(
     "/builds/{build_id}",
     response_model=SavedBuild,
-    responses={404: {"model": ErrorResponse}},
+    responses={404: {"model": ErrorResponse, "description": "Build não encontrada"}},
     tags=["builds"],
     summary="Buscar detalhes completos de uma build salva",
 )
@@ -160,7 +163,7 @@ def get_build(build_id: str, db: DbSession) -> SavedBuild:
 @router.delete(
     "/builds/{build_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    responses={404: {"model": ErrorResponse}},
+    responses={404: {"model": ErrorResponse, "description": "Build não encontrada"}},
     tags=["builds"],
     summary="Excluir uma build salva",
 )
@@ -178,7 +181,7 @@ def delete_build(build_id: str, db: DbSession) -> Response:
     "/builds/{build_id}/duplicate",
     response_model=SavedBuild,
     status_code=status.HTTP_201_CREATED,
-    responses={404: {"model": ErrorResponse}},
+    responses={404: {"model": ErrorResponse, "description": "Build não encontrada"}},
     tags=["builds"],
     summary="Duplicar uma build salva criando cópia independente",
 )
@@ -196,7 +199,7 @@ def duplicate_build(build_id: str, db: DbSession) -> SavedBuild:
 @router.get(
     "/sessions/{session_id}",
     response_model=SessionHistory,
-    responses={404: {"model": ErrorResponse}},
+    responses={404: {"model": ErrorResponse, "description": "Sessão não encontrada"}},
     tags=["sessions"],
     summary="Consultar histórico de conversa de uma sessão do assistente",
 )

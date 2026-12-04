@@ -1533,7 +1533,7 @@ export interface operations {
                     "application/json": components["schemas"]["SavedBuild"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description Erro de validação */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1564,7 +1564,7 @@ export interface operations {
                     "application/json": components["schemas"]["SavedBuild"];
                 };
             };
-            /** @description Not Found */
+            /** @description Build não encontrada */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1602,7 +1602,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Not Found */
+            /** @description Build não encontrada */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1642,7 +1642,7 @@ export interface operations {
                     "application/json": components["schemas"]["SavedBuild"];
                 };
             };
-            /** @description Not Found */
+            /** @description Build não encontrada */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -1684,7 +1684,7 @@ export interface operations {
                     "application/json": components["schemas"]["IntakeInterpretation"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description Erro de validação */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1757,7 +1757,7 @@ export interface operations {
                     "application/json": components["schemas"]["BuildRecommendation"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description Erro de validação */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1766,7 +1766,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Service Unavailable */
+            /** @description Serviço indisponível */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -1797,7 +1797,7 @@ export interface operations {
                     "application/json": components["schemas"]["SessionHistory"];
                 };
             };
-            /** @description Not Found */
+            /** @description Sessão não encontrada */
             404: {
                 headers: {
                     [name: string]: unknown;
