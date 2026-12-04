@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpecForge Design System — Preview v1.0.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #07090f;
+        --bg-surface: #0e131f;
+        --bg-elevated: #161d2e;
+        --glass-surface: rgba(14, 19, 31, 0.78);
+        --border-subtle: rgba(226, 232, 240, 0.12);
+        --text-primary: #f1f5f9;
+        --text-secondary: #b6c2d9;
+        --text-muted: #8b9bb8;
+        --text-inverse: #07090f;
+        --accent: #22d3ee;
+        --accent-secondary: #a78bfa;
+        --risk-max: #fb7185;
+        --risk-balanced: #38bdf8;
+        --risk-safe: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+        --info: #60a5fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.12), transparent 36%),
+          radial-gradient(circle at 15% 80%, rgba(167, 139, 250, 0.10), transparent 38%),
+          var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        line-height: 1.55;
+        padding: 40px 24px 80px;
+      }
+      main { max-width: 1100px; margin: 0 auto; display: grid; gap: 36px; }
+      h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; margin: 0 0 12px; letter-spacing: -0.02em; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      .wordmark { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.03em; }
+      .wordmark span { color: var(--accent); font-weight: 600; }
+      .glass {
+        background: var(--glass-surface);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(241, 245, 249, 0.08);
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+      .swatch { border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+      .swatch-color { height: 74px; }
+      .swatch-meta { padding: 10px 12px; font-size: 13px; }
+      .swatch-meta div:last-child { color: var(--text-muted); font-size: 12px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+        border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid transparent;
+      }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+        border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer;
+      }
+      .btn-primary { background: var(--accent); color: var(--text-inverse); }
+      .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border-color: rgba(226,232,240,0.22); }
+      .muted { color: var(--text-muted); }
+      .secondary { color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <div class="wordmark">◈ SPEC<span>FORGE</span></div>
+          <p class="secondary" style="margin:4px 0 0;">Design System Preview · Estúdio escuro + Vidro + Neon · v1.0.0</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary" type="button">Montar meu PC</button>
+          <button class="btn btn-secondary" type="button">Ver exemplos</button>
+        </div>
+      </header>
+
+      <section class="glass">
+        <h2>Paleta de Cores & Perfis de Risco</h2>
+        <div class="grid">
+          <div class="swatch"><div class="swatch-color" style="background:#07090F"></div><div class="swatch-meta"><div>bg.canvas</div><div class="mono">#07090F</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#0E131F"></div><div class="swatch-meta"><div>bg.surface</div><div class="mono">#0E131F</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#161D2E"></div><div class="swatch-meta"><div>bg.elevated</div><div class="mono">#161D2E</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#22D3EE"></div><div class="swatch-meta"><div>accent.primary</div><div class="mono">#22D3EE · 11.0:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#A78BFA"></div><div class="swatch-meta"><div>accent.secondary</div><div class="mono">#A78BFA · 7.3:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FB7185"></div><div class="swatch-meta"><div>max_performance</div><div class="mono">#FB7185 · 7.4:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#38BDF8"></div><div class="swatch-meta"><div>balanced</div><div class="mono">#38BDF8 · 9.3:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#34D399"></div><div class="swatch-meta"><div>zero_headache</div><div class="mono">#34D399 · 10.4:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FBBF24"></div><div class="swatch-meta"><div>status.warning</div><div class="mono">#FBBF24 · 11.9:1</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F87171"></div><div class="swatch-meta"><div>status.danger</div><div class="mono">#F87171 · 7.2:1</div></div></div>
+        </div>
+        <div class="chips">
+          <span class="chip" style="color:#FB7185;background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.38);">● Máximo Desempenho</span>
+          <span class="chip" style="color:#38BDF8;background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.38);">● Equilibrado</span>
+          <span class="chip" style="color:#34D399;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38);">● Sem Dor de Cabeça</span>
+        </div>
+      </section>
+
+      <section class="glass">
+        <h2>Tipografia & Cartão de Peça (Preview)</h2>
+        <h1 style="font-size:36px;">Display 36px — Space Grotesk Bold</h1>
+        <h2 style="font-size:22px;">Heading H2 22px — Hierarquia limpa de estúdio</h2>
+        <p class="secondary">Corpo 15px em Plus Jakarta Sans — sempre explicando o porquê de cada componente sem jargão desnecessário.</p>
+        <p class="mono" style="color:#67E8F9;font-size:14px;">Ryzen 5 5600 · AM4 · 6C/12T · 65W · R$ 5.000 (mainstream)</p>
+        <p class="muted" style="font-size:12px;">Caption 12px · Links de busca — preços e estoque variam nas lojas.</p>
+      </section>
+    </main>
+  </body>
+</html>
