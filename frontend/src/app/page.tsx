@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudioStage } from "@/scene/StudioStage";
 
 export default function HomePage() {
   const isDev = process.env.NODE_ENV !== "production";
@@ -44,29 +45,19 @@ export default function HomePage() {
         {/* 3D Scene Stage + Mascot Corner */}
         <section
           aria-label="Palco da cena 3D"
-          className="sf-glass rounded-sf-lg relative flex min-h-72 flex-col items-center justify-center p-6"
+          className="relative flex min-h-[28rem] flex-col lg:min-h-[calc(100dvh-6.5rem)]"
         >
-          <div className="max-w-md space-y-2 text-center">
-            <p className="text-accent-text font-mono text-xs tracking-wider uppercase">
-              Palco 3D · Estúdio
-            </p>
-            <h1 className="font-display text-fg-primary text-2xl font-bold">
-              Gabinete interativo em preparação
-            </h1>
-            <p className="text-fg-secondary text-sm">
-              A cena 3D estilizada e o assistente de montagem serão conectados nas próximas etapas
-              do roadmap.
-            </p>
-          </div>
-
-          {/* Mascot Anchor Zone */}
-          <aside
-            aria-label="Área do mascote Spark"
-            className="bg-surface/80 border-border-subtle rounded-sf-md absolute bottom-4 left-4 border px-3 py-2 text-xs"
-          >
-            <span className="text-accent font-mono">Spark</span>
-            <span className="text-fg-muted"> · aguardando ativação</span>
-          </aside>
+          <StudioStage
+            overlayBottomLeft={
+              <aside
+                aria-label="Área do mascote Spark"
+                className="sf-glass border-border-subtle rounded-sf-md border px-3 py-2 text-xs"
+              >
+                <span className="text-accent font-mono">Spark</span>
+                <span className="text-fg-muted"> · aguardando ativação</span>
+              </aside>
+            }
+          />
         </section>
 
         {/* Assistant / Parts Side Panel */}
@@ -78,12 +69,12 @@ export default function HomePage() {
             <p className="text-fg-muted font-mono text-xs tracking-wider uppercase">
               Assistente SpecForge
             </p>
-            <h2 className="font-display text-fg-primary text-xl font-semibold">
+            <h1 className="font-display text-fg-primary text-xl font-semibold">
               Painel do Assistente e Peças
-            </h2>
+            </h1>
             <p className="text-fg-secondary text-sm">
-              Estrutura base do frontend configurada com Next.js, Tailwind CSS e tokens W3C DTCG do
-              Design System.
+              Gire e aproxime o gabinete 3D ao lado. O fluxo interativo de recomendação, montagem
+              animada e lista de peças será conectado nas próximas etapas.
             </p>
           </div>
 
