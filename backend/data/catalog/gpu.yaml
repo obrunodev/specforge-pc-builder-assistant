@@ -1,0 +1,341 @@
+slot: gpu
+last_reviewed: '2026-12-04'
+parts:
+- id: gpu-soyo-rx580-8gb
+  slot: gpu
+  name: SOYO Radeon RX 580 8GB Dual
+  brand: SOYO
+  specs:
+    kind: gpu
+    vram_gb: 8
+    tdp_w: 185
+    length_mm: 230
+    power_connectors:
+    - 8pin
+    performance_score: 56
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: false
+  sold_at:
+  - aliexpress
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: dual_fan
+    primary_color: '#1E293B'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 230
+      height_mm: 120
+      width_mm: 40
+  search_query: RX 580 8GB
+  notes: Placa importada frequentemente com chip recondicionado; sem garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: gpu-rx-6600-8gb
+  slot: gpu
+  name: AMD Radeon RX 6600 8GB Dual
+  brand: ASRock
+  specs:
+    kind: gpu
+    vram_gb: 8
+    tdp_w: 132
+    length_mm: 240
+    power_connectors:
+    - 8pin
+    performance_score: 86
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: dual_fan
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 240
+      height_mm: 125
+      width_mm: 42
+  search_query: RX 6600 8GB
+  notes: Campeã de custo-benefício em 1080p na faixa de entrada com garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: gpu-rtx-3050-6gb-single
+  slot: gpu
+  name: NVIDIA GeForce RTX 3050 6GB Single Fan
+  brand: MSI
+  specs:
+    kind: gpu
+    vram_gb: 6
+    tdp_w: 70
+    length_mm: 174
+    power_connectors: []
+    performance_score: 64
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: single_fan
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 174
+      height_mm: 112
+      width_mm: 38
+  search_query: RTX 3050 6GB
+  notes: Compacta, sem conector externo e baixíssimo consumo para PCs de entrada silenciosos.
+  last_reviewed: '2026-12-04'
+- id: gpu-rx-7600-8gb
+  slot: gpu
+  name: AMD Radeon RX 7600 8GB Dual
+  brand: Gigabyte
+  specs:
+    kind: gpu
+    vram_gb: 8
+    tdp_w: 165
+    length_mm: 244
+    power_connectors:
+    - 8pin
+    performance_score: 100
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: dual_fan
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 244
+      height_mm: 122
+      width_mm: 44
+  search_query: RX 7600 8GB
+  notes: Forte em rasterização 1080p com codificação AV1.
+  last_reviewed: '2026-12-04'
+- id: gpu-rtx-4060-dual
+  slot: gpu
+  name: NVIDIA GeForce RTX 4060 8GB Dual
+  brand: ASUS
+  specs:
+    kind: gpu
+    vram_gb: 8
+    tdp_w: 115
+    length_mm: 227
+    power_connectors:
+    - 8pin
+    performance_score: 105
+  price_band: mainstream
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: dual_fan
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#38BDF8'
+    dimensions:
+      length_mm: 227
+      height_mm: 123
+      width_mm: 49
+  search_query: RTX 4060 8GB Dual
+  notes: Baixíssimo consumo (115 W), DLSS 3 e excelente eficiência para 1080p.
+  last_reviewed: '2026-12-04'
+- id: gpu-rx-6750-xt-12gb
+  slot: gpu
+  name: AMD Radeon RX 6750 XT 12GB Dual
+  brand: XFX
+  specs:
+    kind: gpu
+    vram_gb: 12
+    tdp_w: 250
+    length_mm: 280
+    power_connectors:
+    - 8pin
+    - 8pin
+    performance_score: 124
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: dual_fan
+    primary_color: '#1E293B'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 280
+      height_mm: 128
+      width_mm: 48
+  search_query: RX 6750 XT 12GB
+  notes: 12 GB de VRAM com ótimo fôlego para 1440p; exige fonte com dois conectores 8-pin.
+  last_reviewed: '2026-12-04'
+- id: gpu-rx-7800-xt-16gb
+  slot: gpu
+  name: AMD Radeon RX 7800 XT 16GB Triple
+  brand: Sapphire
+  specs:
+    kind: gpu
+    vram_gb: 16
+    tdp_w: 263
+    length_mm: 320
+    power_connectors:
+    - 8pin
+    - 8pin
+    performance_score: 144
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: triple_fan
+    primary_color: '#1E293B'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#A78BFA'
+    dimensions:
+      length_mm: 320
+      height_mm: 135
+      width_mm: 54
+  search_query: RX 7800 XT 16GB
+  notes: 16 GB de VRAM e ótimo desempenho nativo em 1440p.
+  last_reviewed: '2026-12-04'
+- id: gpu-rtx-4070-super-triple
+  slot: gpu
+  name: NVIDIA GeForce RTX 4070 Super 12GB Triple
+  brand: ASUS
+  specs:
+    kind: gpu
+    vram_gb: 12
+    tdp_w: 220
+    length_mm: 301
+    power_connectors:
+    - 12vhpwr
+    performance_score: 148
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: triple_fan
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#34D399'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 301
+      height_mm: 134
+      width_mm: 58
+  search_query: ASUS RTX 4070 Super 12GB
+  notes: Excelente para 1440p alto/ultra, Ray Tracing e aceleração CUDA/NVENC.
+  last_reviewed: '2026-12-04'
+- id: gpu-rtx-4070-ti-super-16gb
+  slot: gpu
+  name: NVIDIA GeForce RTX 4070 Ti Super 16GB Triple
+  brand: MSI
+  specs:
+    kind: gpu
+    vram_gb: 16
+    tdp_w: 285
+    length_mm: 308
+    power_connectors:
+    - 12vhpwr
+    performance_score: 168
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: triple_fan
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#A78BFA'
+    dimensions:
+      length_mm: 308
+      height_mm: 136
+      width_mm: 62
+  search_query: RTX 4070 Ti Super 16GB
+  notes: 16 GB VRAM com suporte completo para 4K e workloads pesados de IA/3D.
+  last_reviewed: '2026-12-04'
+- id: gpu-rtx-4080-super-16gb
+  slot: gpu
+  name: NVIDIA GeForce RTX 4080 Super 16GB Triple
+  brand: ASUS
+  specs:
+    kind: gpu
+    vram_gb: 16
+    tdp_w: 320
+    length_mm: 336
+    power_connectors:
+    - 12vhpwr
+    performance_score: 185
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: triple_fan
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#34D399'
+    dimensions:
+      length_mm: 336
+      height_mm: 140
+      width_mm: 65
+  search_query: RTX 4080 Super 16GB
+  notes: Topo de linha para 4K fluido e renderização profissional.
+  last_reviewed: '2026-12-04'

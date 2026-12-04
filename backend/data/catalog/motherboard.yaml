@@ -1,0 +1,353 @@
+slot: motherboard
+last_reviewed: '2026-12-04'
+parts:
+- id: mb-machinist-x99-mr9a
+  slot: motherboard
+  name: Machinist X99-MR9A Pro
+  brand: Machinist
+  specs:
+    kind: motherboard
+    socket: LGA2011-3
+    chipset: X99
+    form_factor: matx
+    ram_type: DDR4
+    ram_slots: 4
+    max_ram_gb: 128
+    m2_slots: 1
+    vrm_tier: entry
+    supported_cpu_generations:
+    - xeon_v3
+    - xeon_v4
+    ecc_registered_only: true
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: false
+  sold_at:
+  - aliexpress
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Machinist X99 MR9A
+  notes: 'Placa X99 chinesa importada: sem garantia nacional, chipset reaproveitado e BIOS básica.'
+  last_reviewed: '2026-12-04'
+- id: mb-gigabyte-a520m-ds3h
+  slot: motherboard
+  name: Gigabyte A520M DS3H V2
+  brand: Gigabyte
+  specs:
+    kind: motherboard
+    socket: AM4
+    chipset: A520
+    form_factor: matx
+    ram_type: DDR4
+    ram_slots: 4
+    max_ram_gb: 128
+    m2_slots: 1
+    vrm_tier: entry
+    supported_cpu_generations:
+    - ryzen_3000
+    - ryzen_5000
+    bios_update_generations:
+    - ryzen_5000
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Gigabyte A520M DS3H
+  notes: Placa AM4 de entrada confiável com 4 slots DDR4 e garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: mb-asus-prime-h610m-e
+  slot: motherboard
+  name: ASUS Prime H610M-E D4
+  brand: ASUS
+  specs:
+    kind: motherboard
+    socket: LGA1700
+    chipset: H610
+    form_factor: matx
+    ram_type: DDR4
+    ram_slots: 2
+    max_ram_gb: 64
+    m2_slots: 2
+    vrm_tier: entry
+    supported_cpu_generations:
+    - intel_12
+    - intel_13
+    - intel_14
+    bios_update_generations:
+    - intel_13
+    - intel_14
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: ASUS Prime H610M-E D4
+  notes: Entrada estável para Intel Core de 12ª/13ª geração DDR4.
+  last_reviewed: '2026-12-04'
+- id: mb-msi-b550m-pro-vdh
+  slot: motherboard
+  name: MSI B550M Pro-VDH WiFi
+  brand: MSI
+  specs:
+    kind: motherboard
+    socket: AM4
+    chipset: B550
+    form_factor: matx
+    ram_type: DDR4
+    ram_slots: 4
+    max_ram_gb: 128
+    m2_slots: 2
+    vrm_tier: mid
+    supported_cpu_generations:
+    - ryzen_3000
+    - ryzen_5000
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI B550M Pro-VDH WiFi
+  notes: Excelente custo-benefício AM4 com VRM com dissipador, Wi-Fi e 2 M.2.
+  last_reviewed: '2026-12-04'
+- id: mb-gigabyte-b760m-ds3h-d4
+  slot: motherboard
+  name: Gigabyte B760M DS3H DDR4
+  brand: Gigabyte
+  specs:
+    kind: motherboard
+    socket: LGA1700
+    chipset: B760
+    form_factor: matx
+    ram_type: DDR4
+    ram_slots: 4
+    max_ram_gb: 128
+    m2_slots: 2
+    vrm_tier: mid
+    supported_cpu_generations:
+    - intel_12
+    - intel_13
+    - intel_14
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Gigabyte B760M DS3H DDR4
+  notes: Placa LGA1700 intermediária equilibrada com 4 slots de RAM.
+  last_reviewed: '2026-12-04'
+- id: mb-msi-pro-b650m-p
+  slot: motherboard
+  name: MSI PRO B650M-P
+  brand: MSI
+  specs:
+    kind: motherboard
+    socket: AM5
+    chipset: B650
+    form_factor: matx
+    ram_type: DDR5
+    ram_slots: 4
+    max_ram_gb: 192
+    m2_slots: 2
+    vrm_tier: mid
+    supported_cpu_generations:
+    - ryzen_7000
+    - ryzen_9000
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: matx
+    primary_color: '#151C2C'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI PRO B650M-P AM5
+  notes: Porta de entrada acessível na plataforma AM5 DDR5 com 4 slots de memória.
+  last_reviewed: '2026-12-04'
+- id: mb-asus-tuf-b650-plus
+  slot: motherboard
+  name: ASUS TUF Gaming B650-Plus WiFi
+  brand: ASUS
+  specs:
+    kind: motherboard
+    socket: AM5
+    chipset: B650
+    form_factor: atx
+    ram_type: DDR5
+    ram_slots: 4
+    max_ram_gb: 192
+    m2_slots: 3
+    vrm_tier: high
+    supported_cpu_generations:
+    - ryzen_7000
+    - ryzen_9000
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: atx
+    primary_color: '#151C2C'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: ASUS TUF Gaming B650-Plus WiFi
+  notes: VRM robusto, 3 slots M.2 e longevidade AM5 com garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: mb-msi-b760-tomahawk-d5
+  slot: motherboard
+  name: MSI MAG B760 Tomahawk WiFi DDR5
+  brand: MSI
+  specs:
+    kind: motherboard
+    socket: LGA1700
+    chipset: B760
+    form_factor: atx
+    ram_type: DDR5
+    ram_slots: 4
+    max_ram_gb: 192
+    m2_slots: 3
+    vrm_tier: high
+    supported_cpu_generations:
+    - intel_12
+    - intel_13
+    - intel_14
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: atx
+    primary_color: '#151C2C'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI MAG B760 Tomahawk WiFi DDR5
+  notes: Placa ATX DDR5 robusta para Intel i5/i7 de alto desempenho.
+  last_reviewed: '2026-12-04'
+- id: mb-asus-rog-strix-b650e-f
+  slot: motherboard
+  name: ASUS ROG Strix B650E-F Gaming WiFi
+  brand: ASUS
+  specs:
+    kind: motherboard
+    socket: AM5
+    chipset: B650E
+    form_factor: atx
+    ram_type: DDR5
+    ram_slots: 4
+    max_ram_gb: 192
+    m2_slots: 3
+    vrm_tier: high
+    supported_cpu_generations:
+    - ryzen_7000
+    - ryzen_9000
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: atx
+    primary_color: '#151C2C'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#22D3EE'
+      - '#A78BFA'
+  search_query: ASUS ROG Strix B650E-F
+  notes: PCIe 5.0 completo, áudio superior e VRM pronto para Ryzen 9.
+  last_reviewed: '2026-12-04'
+- id: mb-msi-x670e-tomahawk
+  slot: motherboard
+  name: MSI MAG X670E Tomahawk WiFi
+  brand: MSI
+  specs:
+    kind: motherboard
+    socket: AM5
+    chipset: X670E
+    form_factor: atx
+    ram_type: DDR5
+    ram_slots: 4
+    max_ram_gb: 192
+    m2_slots: 4
+    vrm_tier: high
+    supported_cpu_generations:
+    - ryzen_7000
+    - ryzen_9000
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: atx
+    primary_color: '#151C2C'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI MAG X670E Tomahawk WiFi
+  notes: Chipset entusiasta com 4 slots M.2 e excelente alimentação para workstations.
+  last_reviewed: '2026-12-04'

@@ -1,9 +1,20 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.health import router as health_router
+from app.catalog import get_catalog
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Validate curated data catalogs on startup (fail-fast)."""
+    get_catalog()
+    yield
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -15,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=cfg.app_name,
         version=cfg.app_version,
         description="API do SpecForge — Assistente Interativo de Montagem de PCs",
+        lifespan=lifespan,
     )
 
     application.add_middleware(

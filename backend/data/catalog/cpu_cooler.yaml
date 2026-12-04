@@ -1,0 +1,340 @@
+slot: cpu_cooler
+last_reviewed: '2026-12-04'
+parts:
+- id: cooler-rise-mode-z4
+  slot: cpu_cooler
+  name: Rise Mode Winter Air Tower
+  brand: Rise Mode
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 150
+    height_mm: 148
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+    - LGA2011-3
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: true
+  sold_at: &id003
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  - aliexpress
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: air_tower
+    primary_color: '#94A3B8'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#FB7185'
+    dimensions:
+      height_mm: 148
+  search_query: Cooler torre LGA 2011 Rise Mode
+  notes: Opção barata compatível com LGA2011-3; ventoinha mais ruidosa em carga máxima.
+  last_reviewed: '2026-12-04'
+- id: cooler-deepcool-ag400
+  slot: cpu_cooler
+  name: DeepCool AG400
+  brand: DeepCool
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 220
+    height_mm: 150
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+    - LGA2011-3
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: air_tower
+    primary_color: '#94A3B8'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      height_mm: 150
+  search_query: DeepCool AG400
+  notes: Melhor custo-benefício em cooler torre, silencioso e capaz de 220 W.
+  last_reviewed: '2026-12-04'
+- id: cooler-noctua-nh-l9a
+  slot: cpu_cooler
+  name: Noctua NH-L9a Low Profile
+  brand: Noctua
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 95
+    height_mm: 37
+    supported_sockets:
+    - AM4
+    - AM5
+  price_band: entry
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: air_low_profile
+    primary_color: '#94A3B8'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      height_mm: 37
+  search_query: Noctua NH-L9a
+  notes: Perfil ultrabaixo super silencioso para CPUs de 65 W em gabinetes compactos.
+  last_reviewed: '2026-12-04'
+- id: cooler-deepcool-ak400-plus
+  slot: cpu_cooler
+  name: DeepCool AK400 Zero Dark Plus
+  brand: DeepCool
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 220
+    height_mm: 155
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: air_tower
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      height_mm: 155
+  search_query: DeepCool AK400 Zero Dark Plus
+  notes: Torre dupla ventoinha com acabamento escuro e baixo ruído.
+  last_reviewed: '2026-12-04'
+- id: cooler-thermalright-pa120
+  slot: cpu_cooler
+  name: Thermalright Peerless Assassin 120 SE
+  brand: Thermalright
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 265
+    height_mm: 155
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+    - LGA2011-3
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id003
+  risk_tiers: *id002
+  visual_style:
+    variant: air_tower
+    primary_color: '#94A3B8'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#22D3EE'
+    dimensions:
+      height_mm: 155
+  search_query: Thermalright Peerless Assassin 120
+  notes: Torre dupla de altíssima eficiência térmica rivalizando com water coolers.
+  last_reviewed: '2026-12-04'
+- id: cooler-deepcool-le520-240
+  slot: cpu_cooler
+  name: DeepCool LE520 240mm ARGB
+  brand: DeepCool
+  specs:
+    kind: cpu_cooler
+    cooler_type: liquid
+    max_tdp_w: 240
+    radiator_mm: 240
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers:
+  - max_performance
+  - balanced
+  visual_style:
+    variant: water_240
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: true
+      mode: breathing
+      palette:
+      - '#38BDF8'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 282
+  search_query: DeepCool LE520 240mm
+  notes: Water cooler 240 mm intermediário com boa relação custo-benefício.
+  last_reviewed: '2026-12-04'
+- id: cooler-corsair-h100-240
+  slot: cpu_cooler
+  name: Corsair H100 RGB 240mm
+  brand: Corsair
+  specs:
+    kind: cpu_cooler
+    cooler_type: liquid
+    max_tdp_w: 250
+    radiator_mm: 240
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: water_240
+    primary_color: '#1E293B'
+    accent_color: '#34D399'
+    rgb:
+      enabled: true
+      mode: breathing
+      palette:
+      - '#34D399'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 277
+  search_query: Corsair H100 RGB 240mm
+  notes: AIO 240 mm confiável com garantia nacional Corsair.
+  last_reviewed: '2026-12-04'
+- id: cooler-deepcool-ak620
+  slot: cpu_cooler
+  name: DeepCool AK620 Dual Tower
+  brand: DeepCool
+  specs:
+    kind: cpu_cooler
+    cooler_type: air
+    max_tdp_w: 260
+    height_mm: 160
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: advanced
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: air_tower
+    primary_color: '#1E293B'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      height_mm: 160
+  search_query: DeepCool AK620
+  notes: Air cooler dual-tower sem risco de bomba para máxima confiabilidade.
+  last_reviewed: '2026-12-04'
+- id: cooler-corsair-h150-360
+  slot: cpu_cooler
+  name: Corsair iCUE H150i Elite 360mm
+  brand: Corsair
+  specs:
+    kind: cpu_cooler
+    cooler_type: liquid
+    max_tdp_w: 320
+    radiator_mm: 360
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: water_360
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#A78BFA'
+    dimensions:
+      length_mm: 397
+  search_query: Corsair H150i 360mm
+  notes: Radiador de 360 mm para CPUs de 170 W+ com baixa rotação.
+  last_reviewed: '2026-12-04'
+- id: cooler-arctic-lf3-360
+  slot: cpu_cooler
+  name: Arctic Liquid Freezer III 360
+  brand: Arctic
+  specs:
+    kind: cpu_cooler
+    cooler_type: liquid
+    max_tdp_w: 350
+    radiator_mm: 360
+    supported_sockets:
+    - AM4
+    - AM5
+    - LGA1700
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: water_360
+    primary_color: '#1E293B'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#34D399'
+    dimensions:
+      length_mm: 398
+  search_query: Arctic Liquid Freezer III 360
+  notes: Referência em desempenho térmico e ventoinha extra para VRM.
+  last_reviewed: '2026-12-04'

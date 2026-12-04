@@ -1,0 +1,231 @@
+slot: psu
+last_reviewed: '2026-12-04'
+parts:
+- id: psu-gamemax-gp550
+  slot: psu
+  name: Gamemax GP550 550W 80 Plus Bronze
+  brand: Gamemax
+  specs:
+    kind: psu
+    wattage_w: 550
+    efficiency: 80 Plus Bronze
+    quality_tier: C
+    modular: false
+    pcie_8pin_count: 2
+  price_band: entry
+  brand_tier: value
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: standard
+    primary_color: '#1A2233'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Fonte 550W 80 Plus Bronze
+  notes: Fonte econômica Tier C; aceita apenas no perfil Máximo Desempenho em builds de baixo consumo.
+  last_reviewed: '2026-12-04'
+- id: psu-msi-mag-a550bn
+  slot: psu
+  name: MSI MAG A550BN 550W 80 Plus Bronze
+  brand: MSI
+  specs:
+    kind: psu
+    wattage_w: 550
+    efficiency: 80 Plus Bronze
+    quality_tier: B
+    modular: false
+    pcie_8pin_count: 2
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: standard
+    primary_color: '#1A2233'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI MAG A550BN 550W
+  notes: Fonte confiável Tier B para configurações de entrada com garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: psu-msi-mag-a650bn
+  slot: psu
+  name: MSI MAG A650BN 650W 80 Plus Bronze
+  brand: MSI
+  specs:
+    kind: psu
+    wattage_w: 650
+    efficiency: 80 Plus Bronze
+    quality_tier: B
+    modular: false
+    pcie_8pin_count: 2
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#1A2233'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI MAG A650BN 650W
+  notes: 650 W com ótima folga para builds intermediárias e excelente reputação.
+  last_reviewed: '2026-12-04'
+- id: psu-corsair-cx650
+  slot: psu
+  name: Corsair CX650 650W 80 Plus Bronze
+  brand: Corsair
+  specs:
+    kind: psu
+    wattage_w: 650
+    efficiency: 80 Plus Bronze
+    quality_tier: B
+    modular: false
+    pcie_8pin_count: 2
+  price_band: mainstream
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#1A2233'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Corsair CX650 650W
+  notes: Linha consolidada Corsair com ótimo controle de ripple e RMA nacional.
+  last_reviewed: '2026-12-04'
+- id: psu-xpg-core-reactor-750
+  slot: psu
+  name: XPG Core Reactor II 750W 80 Plus Gold Modular
+  brand: XPG
+  specs:
+    kind: psu
+    wattage_w: 750
+    efficiency: 80 Plus Gold
+    quality_tier: A
+    modular: true
+    pcie_8pin_count: 3
+    has_12vhpwr: true
+  price_band: advanced
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: modular
+    primary_color: '#1A2233'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: XPG Core Reactor II 750W Gold
+  notes: Fonte Tier A ATX 3.0 com cabo nativo 12VHPWR e 10 anos de garantia.
+  last_reviewed: '2026-12-04'
+- id: psu-corsair-rm750e
+  slot: psu
+  name: Corsair RM750e 750W 80 Plus Gold Modular
+  brand: Corsair
+  specs:
+    kind: psu
+    wattage_w: 750
+    efficiency: 80 Plus Gold
+    quality_tier: A
+    modular: true
+    pcie_8pin_count: 3
+    has_12vhpwr: true
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: modular
+    primary_color: '#1A2233'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Corsair RM750e 750W Gold
+  notes: Full-modular silenciosa ATX 3.0 com cabo 12VHPWR nativo.
+  last_reviewed: '2026-12-04'
+- id: psu-corsair-rm850x
+  slot: psu
+  name: Corsair RM850x 850W 80 Plus Gold Modular
+  brand: Corsair
+  specs:
+    kind: psu
+    wattage_w: 850
+    efficiency: 80 Plus Gold
+    quality_tier: A
+    modular: true
+    pcie_8pin_count: 4
+    has_12vhpwr: true
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: modular
+    primary_color: '#1A2233'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Corsair RM850x 850W Gold
+  notes: Capacitores japoneses 105 °C, operação silenciosa e folga para GPUs entusiastas.
+  last_reviewed: '2026-12-04'
+- id: psu-msi-mpg-a1000g
+  slot: psu
+  name: MSI MPG A1000G PCIE5 1000W 80 Plus Gold Modular
+  brand: MSI
+  specs:
+    kind: psu
+    wattage_w: 1000
+    efficiency: 80 Plus Gold
+    quality_tier: A
+    modular: true
+    pcie_8pin_count: 4
+    has_12vhpwr: true
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: modular
+    primary_color: '#1A2233'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: MSI MPG A1000G 1000W PCIE5
+  notes: 1000 W nativo PCIe 5.0 com enorme margem para workstations e GPUs topo de linha.
+  last_reviewed: '2026-12-04'

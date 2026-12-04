@@ -1,0 +1,342 @@
+slot: case
+last_reviewed: '2026-12-04'
+parts:
+- id: case-pichau-apolo-compact
+  slot: case
+  name: Pichau Apolo Glass Compact
+  brand: Pichau
+  specs:
+    kind: case
+    form_factors:
+    - matx
+    - itx
+    max_gpu_length_mm: 320
+    max_cooler_height_mm: 160
+    supported_radiators_mm:
+    - 240
+  price_band: entry
+  brand_tier: value
+  national_warranty: true
+  sold_at:
+  - pichau
+  risk_tiers: &id003
+  - max_performance
+  - balanced
+  visual_style:
+    variant: compact_glass
+    primary_color: '#1A2233'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#FB7185'
+    dimensions:
+      length_mm: 360
+      height_mm: 400
+      width_mm: 205
+  search_query: Gabinete Pichau mATX vidro temperado
+  notes: Gabinete mATX compacto de baixo custo; espaço interno justo para cabos.
+  last_reviewed: '2026-12-04'
+- id: case-mancer-goblin
+  slot: case
+  name: Mancer Goblin Glass
+  brand: Mancer
+  specs:
+    kind: case
+    form_factors:
+    - matx
+    - itx
+    max_gpu_length_mm: 330
+    max_cooler_height_mm: 158
+    supported_radiators_mm:
+    - 240
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: true
+  sold_at:
+  - pichau
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: compact_glass
+    primary_color: '#1A2233'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+    dimensions:
+      length_mm: 365
+      height_mm: 395
+      width_mm: 200
+  search_query: Gabinete Mancer Goblin
+  notes: Marca white-label econômica; acabamento mais simples, mas bom fluxo frontal.
+  last_reviewed: '2026-12-04'
+- id: case-deepcool-cc360
+  slot: case
+  name: DeepCool CC360 ARGB Glass
+  brand: DeepCool
+  specs:
+    kind: case
+    form_factors:
+    - matx
+    - itx
+    max_gpu_length_mm: 320
+    max_cooler_height_mm: 165
+    supported_radiators_mm:
+    - 240
+    - 360
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: compact_glass
+    primary_color: '#1A2233'
+    accent_color: '#34D399'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#34D399'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 418
+      height_mm: 431
+      width_mm: 215
+  search_query: DeepCool CC360 ARGB
+  notes: Ótima opção de entrada de marca consolidada com 3 fans inclusas.
+  last_reviewed: '2026-12-04'
+- id: case-montech-air-903
+  slot: case
+  name: Montech Air 903 Base Glass
+  brand: Montech
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 400
+    max_cooler_height_mm: 180
+    supported_radiators_mm:
+    - 240
+    - 280
+    - 360
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#38BDF8'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 440
+      height_mm: 460
+      width_mm: 215
+  search_query: Montech Air 903
+  notes: Excelente fluxo de ar e compatibilidade ampla para GPUs longas.
+  last_reviewed: '2026-12-04'
+- id: case-redragon-grapple
+  slot: case
+  name: Redragon Grapple Glass
+  brand: Redragon
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 340
+    max_cooler_height_mm: 165
+    supported_radiators_mm:
+    - 240
+  price_band: mainstream
+  brand_tier: value
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id003
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: true
+      mode: breathing
+      palette:
+      - '#38BDF8'
+    dimensions:
+      length_mm: 420
+      height_mm: 450
+      width_mm: 210
+  search_query: Gabinete Redragon Grapple
+  notes: Mid-tower intermediário acessível com lateral de vidro temperado.
+  last_reviewed: '2026-12-04'
+- id: case-corsair-4000d-airflow
+  slot: case
+  name: Corsair 4000D Airflow Glass
+  brand: Corsair
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 360
+    max_cooler_height_mm: 170
+    supported_radiators_mm:
+    - 240
+    - 280
+    - 360
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#34D399'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#34D399'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 453
+      height_mm: 466
+      width_mm: 230
+  search_query: Corsair 4000D Airflow
+  notes: Referência em ventilação, organização de cabos e garantia nacional Corsair.
+  last_reviewed: '2026-12-04'
+- id: case-nzxt-h5-flow
+  slot: case
+  name: NZXT H5 Flow Tempered Glass
+  brand: NZXT
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 365
+    max_cooler_height_mm: 165
+    supported_radiators_mm:
+    - 240
+    - 280
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: true
+      mode: static
+      palette:
+      - '#A78BFA'
+      - '#22D3EE'
+    dimensions:
+      length_mm: 446
+      height_mm: 464
+      width_mm: 227
+  search_query: NZXT H5 Flow
+  notes: Design minimalista com duto dedicado direcionado para a placa de vídeo.
+  last_reviewed: '2026-12-04'
+- id: case-lian-li-lancool-216
+  slot: case
+  name: Lian Li Lancool 216 Glass
+  brand: Lian Li
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 392
+    max_cooler_height_mm: 180
+    supported_radiators_mm:
+    - 240
+    - 280
+    - 360
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#A78BFA'
+    dimensions:
+      length_mm: 480
+      height_mm: 491
+      width_mm: 235
+  search_query: Lian Li Lancool 216
+  notes: Ventilação entusiasta de topo com suporte a radiadores de 360 mm.
+  last_reviewed: '2026-12-04'
+- id: case-corsair-5000d-airflow
+  slot: case
+  name: Corsair 5000D Airflow Glass
+  brand: Corsair
+  specs:
+    kind: case
+    form_factors:
+    - atx
+    - matx
+    - itx
+    max_gpu_length_mm: 400
+    max_cooler_height_mm: 170
+    supported_radiators_mm:
+    - 240
+    - 280
+    - 360
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: mid_tower_glass
+    primary_color: '#1A2233'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: true
+      mode: wave
+      palette:
+      - '#22D3EE'
+      - '#34D399'
+    dimensions:
+      length_mm: 520
+      height_mm: 520
+      width_mm: 245
+  search_query: Corsair 5000D Airflow
+  notes: Chassi amplo entusiasta para GPUs triple-fan longas e water cooler 360 mm.
+  last_reviewed: '2026-12-04'

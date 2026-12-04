@@ -1,0 +1,319 @@
+slot: cpu
+last_reviewed: '2026-12-04'
+parts:
+- id: cpu-xeon-e5-2680-v4
+  slot: cpu
+  name: Intel Xeon E5-2680 v4
+  brand: Intel
+  specs:
+    kind: cpu
+    socket: LGA2011-3
+    cores: 14
+    threads: 28
+    tdp_w: 120
+    integrated_gpu: false
+    generation: xeon_v4
+    single_core_score: 68
+    multi_core_score: 95
+    requires_ecc_registered: true
+  price_band: entry
+  brand_tier: value
+  national_warranty: false
+  sold_at:
+  - aliexpress
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Xeon E5 2680 v4
+  notes: 'Processador usado de servidor importado: excelente multi-core barato, porém sem garantia nacional
+    e single-core modesto.'
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-5-5500
+  slot: cpu
+  name: AMD Ryzen 5 5500
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM4
+    cores: 6
+    threads: 12
+    tdp_w: 65
+    integrated_gpu: false
+    generation: ryzen_5000
+    single_core_score: 84
+    multi_core_score: 80
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 5 5500
+  notes: 6 núcleos eficientes com ótimo preço na plataforma AM4.
+  last_reviewed: '2026-12-04'
+- id: cpu-i3-12100f
+  slot: cpu
+  name: Intel Core i3-12100F
+  brand: Intel
+  specs:
+    kind: cpu
+    socket: LGA1700
+    cores: 4
+    threads: 8
+    tdp_w: 58
+    integrated_gpu: false
+    generation: intel_12
+    single_core_score: 92
+    multi_core_score: 66
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Intel Core i3 12100F
+  notes: Forte desempenho por núcleo na faixa de entrada, exigindo GPU dedicada.
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-5-5600
+  slot: cpu
+  name: AMD Ryzen 5 5600
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM4
+    cores: 6
+    threads: 12
+    tdp_w: 65
+    integrated_gpu: false
+    generation: ryzen_5000
+    single_core_score: 96
+    multi_core_score: 90
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at:
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  - aliexpress
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 5 5600
+  notes: Clássico custo-benefício 1080p com 32 MB de cache L3 e baixo consumo.
+  last_reviewed: '2026-12-04'
+- id: cpu-i5-12400f
+  slot: cpu
+  name: Intel Core i5-12400F
+  brand: Intel
+  specs:
+    kind: cpu
+    socket: LGA1700
+    cores: 6
+    threads: 12
+    tdp_w: 65
+    integrated_gpu: false
+    generation: intel_12
+    single_core_score: 98
+    multi_core_score: 92
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Intel Core i5 12400F
+  notes: 6 núcleos frios e confiáveis para jogos e produtividade intermediária.
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-5-7600
+  slot: cpu
+  name: AMD Ryzen 5 7600
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM5
+    cores: 6
+    threads: 12
+    tdp_w: 65
+    integrated_gpu: true
+    generation: ryzen_7000
+    single_core_score: 124
+    multi_core_score: 112
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 5 7600
+  notes: Entrada moderna no AM5 com forte desempenho em jogos e vídeo integrado básico.
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-7-7700
+  slot: cpu
+  name: AMD Ryzen 7 7700
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM5
+    cores: 8
+    threads: 16
+    tdp_w: 65
+    integrated_gpu: true
+    generation: ryzen_7000
+    single_core_score: 132
+    multi_core_score: 138
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 7 7700
+  notes: 8 núcleos muito eficientes (65 W) para 1440p, edição e desenvolvimento.
+  last_reviewed: '2026-12-04'
+- id: cpu-i5-14600k
+  slot: cpu
+  name: Intel Core i5-14600K
+  brand: Intel
+  specs:
+    kind: cpu
+    socket: LGA1700
+    cores: 14
+    threads: 20
+    tdp_w: 125
+    integrated_gpu: true
+    generation: intel_14
+    single_core_score: 138
+    multi_core_score: 152
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Intel Core i5 14600K
+  notes: Alto desempenho híbrido para criação e jogos; requer boa refrigeração.
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-7-7800x3d
+  slot: cpu
+  name: AMD Ryzen 7 7800X3D
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM5
+    cores: 8
+    threads: 16
+    tdp_w: 120
+    integrated_gpu: true
+    generation: ryzen_7000
+    single_core_score: 162
+    multi_core_score: 146
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 7 7800X3D
+  notes: Referência absoluta em jogos graças ao 3D V-Cache com excelente eficiência.
+  last_reviewed: '2026-12-04'
+- id: cpu-ryzen-9-7900x
+  slot: cpu
+  name: AMD Ryzen 9 7900X
+  brand: AMD
+  specs:
+    kind: cpu
+    socket: AM5
+    cores: 12
+    threads: 24
+    tdp_w: 170
+    integrated_gpu: true
+    generation: ryzen_7000
+    single_core_score: 144
+    multi_core_score: 182
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: standard
+    primary_color: '#94A3B8'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: AMD Ryzen 9 7900X
+  notes: 12 núcleos / 24 threads para renderização 3D, compilação e edição 4K.
+  last_reviewed: '2026-12-04'

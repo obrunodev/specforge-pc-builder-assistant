@@ -1,0 +1,256 @@
+slot: storage
+last_reviewed: '2026-12-04'
+parts:
+- id: ssd-kingspec-512gb-nvme
+  slot: storage
+  name: KingSpec 512GB NVMe PCIe 3.0
+  brand: KingSpec
+  specs:
+    kind: storage
+    interface: nvme_pcie3
+    capacity_gb: 512
+    has_dram: false
+    has_hmb: true
+    tbw: 200
+  price_band: entry
+  brand_tier: white_label
+  national_warranty: false
+  sold_at:
+  - aliexpress
+  - amazon
+  risk_tiers:
+  - max_performance
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#FB7185'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: KingSpec 512GB NVMe
+  notes: 'SSD importado white-label: custo muito baixo, mas garantia limitada e controladora variável.'
+  last_reviewed: '2026-12-04'
+- id: ssd-kingston-a400-480gb-sata
+  slot: storage
+  name: Kingston A400 480GB SATA 2.5
+  brand: Kingston
+  specs:
+    kind: storage
+    interface: sata
+    capacity_gb: 480
+    has_dram: false
+    has_hmb: false
+    tbw: 160
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: &id001
+  - kabum
+  - pichau
+  - terabyte
+  - amazon
+  risk_tiers: &id002
+  - max_performance
+  - balanced
+  - zero_headache
+  visual_style:
+    variant: sata_2_5
+    primary_color: '#1E293B'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston A400 480GB SATA
+  notes: SSD SATA 2.5 confiável para compatibilidade universal mesmo sem slot M.2 livre.
+  last_reviewed: '2026-12-04'
+- id: ssd-wd-green-sn350-500gb
+  slot: storage
+  name: WD Green SN350 500GB NVMe
+  brand: Western Digital
+  specs:
+    kind: storage
+    interface: nvme_pcie3
+    capacity_gb: 500
+    has_dram: false
+    has_hmb: true
+    tbw: 150
+  price_band: entry
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: WD Green SN350 500GB NVMe
+  notes: NVMe de entrada de marca tradicional com garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: ssd-kingston-nv3-1tb
+  slot: storage
+  name: Kingston NV3 1TB NVMe PCIe 4.0
+  brand: Kingston
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 1000
+    has_dram: false
+    has_hmb: true
+    tbw: 320
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston NV3 1TB NVMe
+  notes: Ótimo equilíbrio entre capacidade (1 TB) e velocidade PCIe 4.0.
+  last_reviewed: '2026-12-04'
+- id: ssd-wd-blue-sn580-1tb
+  slot: storage
+  name: WD Blue SN580 1TB NVMe PCIe 4.0
+  brand: Western Digital
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 1000
+    has_dram: false
+    has_hmb: true
+    tbw: 600
+  price_band: mainstream
+  brand_tier: established
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#38BDF8'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: WD Blue SN580 1TB NVMe
+  notes: Alta durabilidade (600 TBW) e excelente consistência de escrita.
+  last_reviewed: '2026-12-04'
+- id: ssd-kingston-kc3000-1tb
+  slot: storage
+  name: Kingston KC3000 1TB NVMe PCIe 4.0
+  brand: Kingston
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 1000
+    has_dram: true
+    has_hmb: false
+    tbw: 800
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#A78BFA'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston KC3000 1TB NVMe
+  notes: Cache DRAM dedicado e velocidades de até 7000 MB/s com garantia nacional.
+  last_reviewed: '2026-12-04'
+- id: ssd-wd-black-sn850x-2tb
+  slot: storage
+  name: WD_BLACK SN850X 2TB NVMe PCIe 4.0
+  brand: Western Digital
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 2000
+    has_dram: true
+    has_hmb: false
+    tbw: 1200
+  price_band: advanced
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#34D399'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: WD Black SN850X 2TB
+  notes: 2 TB com DRAM e 1200 TBW para jogos grandes e edição de vídeo.
+  last_reviewed: '2026-12-04'
+- id: ssd-samsung-990-pro-2tb
+  slot: storage
+  name: Samsung 990 PRO 2TB NVMe PCIe 4.0
+  brand: Samsung
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 2000
+    has_dram: true
+    has_hmb: false
+    tbw: 1200
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Samsung 990 Pro 2TB NVMe
+  notes: Topo de linha em eficiência e desempenho sustentado para workloads exigentes.
+  last_reviewed: '2026-12-04'
+- id: ssd-kingston-fury-renegade-2tb
+  slot: storage
+  name: Kingston Fury Renegade 2TB NVMe PCIe 4.0
+  brand: Kingston
+  specs:
+    kind: storage
+    interface: nvme_pcie4
+    capacity_gb: 2000
+    has_dram: true
+    has_hmb: false
+    tbw: 2000
+  price_band: enthusiast
+  brand_tier: premium
+  national_warranty: true
+  sold_at: *id001
+  risk_tiers: *id002
+  visual_style:
+    variant: m2
+    primary_color: '#151C2C'
+    accent_color: '#22D3EE'
+    rgb:
+      enabled: false
+      mode: 'off'
+      palette: []
+  search_query: Kingston Fury Renegade 2TB NVMe
+  notes: Altíssima resistência (2000 TBW) e DRAM dedicada com RMA nacional.
+  last_reviewed: '2026-12-04'
