@@ -10,6 +10,144 @@
  */
 
 export interface paths {
+    "/api/v1/builds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar builds salvas com paginação */
+        get: operations["list_builds_api_v1_builds_get"];
+        put?: never;
+        /** Salvar uma recomendação de build no banco local */
+        post: operations["save_build_api_v1_builds_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/builds/{build_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Buscar detalhes completos de uma build salva */
+        get: operations["get_build_api_v1_builds__build_id__get"];
+        put?: never;
+        post?: never;
+        /** Excluir uma build salva */
+        delete: operations["delete_build_api_v1_builds__build_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/builds/{build_id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Duplicar uma build salva criando cópia independente */
+        post: operations["duplicate_build_api_v1_builds__build_id__duplicate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intake/interpret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Interpretar pedido em texto livre e sugerir campos estruturados */
+        post: operations["interpret_intake_api_v1_intake_interpret_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intake/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar opções do assistente (perfis de risco, faixas, usos, jogos e programas) */
+        get: operations["get_intake_options_api_v1_intake_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/llm/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar gasto estimado com LLM no mês corrente e status do teto */
+        get: operations["get_llm_usage_api_v1_llm_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerar recomendação completa de PC (peças, alertas, links e cues do mascote) */
+        post: operations["create_recommendation_api_v1_recommendations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar histórico de conversa de uma sessão do assistente */
+        get: operations["get_session_history_api_v1_sessions__session_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -61,9 +199,8 @@ export interface components {
             /**
              * Suggestion
              * @description Actionable suggestion to resolve or mitigate the alert.
-             * @default null
              */
-            suggestion: string | null;
+            suggestion?: string | null;
             /**
              * Title
              * @description Short headline in PT-BR.
@@ -140,27 +277,19 @@ export interface components {
             /**
              * Budget Brl
              * @description Estimated budget in Brazilian Reais (BRL).
-             * @default null
              */
-            budget_brl: number | null;
+            budget_brl?: number | null;
             /**
              * Free Text
              * @description Optional natural language description.
-             * @default null
              */
-            free_text: string | null;
+            free_text?: string | null;
             /** @description Optional user preferences. */
             preferences?: components["schemas"]["BuildPreferences"];
-            /**
-             * @description Explicit price band (required when budget_brl is omitted).
-             * @default null
-             */
-            price_band: components["schemas"]["PriceBand"] | null;
-            /**
-             * @description Target resolution when gaming is selected.
-             * @default null
-             */
-            resolution: components["schemas"]["Resolution"] | null;
+            /** @description Explicit price band (required when budget_brl is omitted). */
+            price_band?: components["schemas"]["PriceBand"] | null;
+            /** @description Target resolution when gaming is selected. */
+            resolution?: components["schemas"]["Resolution"] | null;
             /**
              * @description Selected risk tolerance profile.
              * @default balanced
@@ -169,9 +298,8 @@ export interface components {
             /**
              * Target Fps
              * @description Target frame rate hint for gaming.
-             * @default null
              */
-            target_fps: number | null;
+            target_fps?: number | null;
             /**
              * Targets
              * @description Catalog IDs of desired games or applications.
@@ -288,9 +416,8 @@ export interface components {
             /**
              * Build Id
              * @description Optional saved build UUID.
-             * @default null
              */
-            build_id: string | null;
+            build_id?: string | null;
             /**
              * Contract Version
              * @description Contract semver.
@@ -316,9 +443,8 @@ export interface components {
             /**
              * Session Id
              * @description Optional assistant session UUID.
-             * @default null
              */
-            session_id: string | null;
+            session_id?: string | null;
             /**
              * Summary
              * @description Executive summary of the recommended PC.
@@ -414,9 +540,8 @@ export interface components {
             /**
              * Height Mm
              * @description Air cooler height in millimeters.
-             * @default null
              */
-            height_mm: number | null;
+            height_mm?: number | null;
             /**
              * @description Slot discriminator for CPU cooler specs. (enum property replaced by openapi-typescript)
              * @enum {string}
@@ -430,9 +555,8 @@ export interface components {
             /**
              * Radiator Mm
              * @description Liquid cooler radiator length in millimeters.
-             * @default null
              */
-            radiator_mm: number | null;
+            radiator_mm?: number | null;
             /**
              * Supported Sockets
              * @description List of compatible CPU sockets.
@@ -504,21 +628,18 @@ export interface components {
             /**
              * Height Mm
              * @description Height in mm.
-             * @default null
              */
-            height_mm: number | null;
+            height_mm?: number | null;
             /**
              * Length Mm
              * @description Length in mm.
-             * @default null
              */
-            length_mm: number | null;
+            length_mm?: number | null;
             /**
              * Width Mm
              * @description Width in mm.
-             * @default null
              */
-            width_mm: number | null;
+            width_mm?: number | null;
         };
         /**
          * ErrorDetail
@@ -528,9 +649,8 @@ export interface components {
             /**
              * Field
              * @description Dotted field path if applicable.
-             * @default null
              */
-            field: string | null;
+            field?: string | null;
             /**
              * Message
              * @description Human-readable error explanation in PT-BR.
@@ -599,6 +719,11 @@ export interface components {
              * @description Dedicated video memory in GB.
              */
             vram_gb: number;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /**
          * HealthResponse
@@ -740,11 +865,8 @@ export interface components {
          * @description Scripted reaction cue for the Spark mascot synchronized with assembly.
          */
         MascotCue: {
-            /**
-             * @description Optional slot where this cue should fire during assembly.
-             * @default null
-             */
-            at_slot: components["schemas"]["Slot"] | null;
+            /** @description Optional slot where this cue should fire during assembly. */
+            at_slot?: components["schemas"]["Slot"] | null;
             /**
              * Message
              * @description Short PT-BR speech line.
@@ -897,9 +1019,8 @@ export interface components {
             /**
              * Max Brl
              * @description Approximate upper bound in BRL.
-             * @default null
              */
-            max_brl: number | null;
+            max_brl?: number | null;
             /**
              * Min Brl
              * @description Approximate lower bound in BRL.
@@ -1095,9 +1216,8 @@ export interface components {
             /**
              * Title
              * @description Optional custom build title.
-             * @default null
              */
-            title: string | null;
+            title?: string | null;
         };
         /**
          * SavedBuild
@@ -1178,11 +1298,8 @@ export interface components {
              * @description Session UUID.
              */
             id: string;
-            /**
-             * @description Last structured intake state.
-             * @default null
-             */
-            intake: components["schemas"]["BuildIntake"] | null;
+            /** @description Last structured intake state. */
+            intake?: components["schemas"]["BuildIntake"] | null;
             /**
              * Messages
              * @description Ordered conversation messages.
@@ -1210,11 +1327,8 @@ export interface components {
              * @description Message UUID.
              */
             id: string;
-            /**
-             * @description Mascot state if assistant.
-             * @default null
-             */
-            mascot_state: components["schemas"]["MascotState"] | null;
+            /** @description Mascot state if assistant. */
+            mascot_state?: components["schemas"]["MascotState"] | null;
             /**
              * Role
              * @description Sender role.
@@ -1318,6 +1432,19 @@ export interface components {
              */
             label: string;
         };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+        };
         /**
          * VisualStyle
          * @description 3D visual representation metadata for a hardware component.
@@ -1328,11 +1455,8 @@ export interface components {
              * @description Secondary trim or emissive accent hex color.
              */
             accent_color: string;
-            /**
-             * @description Optional physical dimensions in mm.
-             * @default null
-             */
-            dimensions: components["schemas"]["DimensionsMm"] | null;
+            /** @description Optional physical dimensions in mm. */
+            dimensions?: components["schemas"]["DimensionsMm"] | null;
             /**
              * Primary Color
              * @description Primary chassis/body hex color.
@@ -1355,6 +1479,344 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_builds_api_v1_builds_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuildListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_build_api_v1_builds_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveBuildRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedBuild"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_build_api_v1_builds__build_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                build_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedBuild"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_build_api_v1_builds__build_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                build_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    duplicate_build_api_v1_builds__build_id__duplicate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                build_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedBuild"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    interpret_intake_api_v1_intake_interpret_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InterpretIntakeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntakeInterpretation"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_intake_options_api_v1_intake_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntakeOptions"];
+                };
+            };
+        };
+    };
+    get_llm_usage_api_v1_llm_usage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LlmUsageStatus"];
+                };
+            };
+        };
+    };
+    create_recommendation_api_v1_recommendations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BuildIntake"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuildRecommendation"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_session_history_api_v1_sessions__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionHistory"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_check_health_get: {
         parameters: {
             query?: never;
