@@ -1,4 +1,4 @@
-.PHONY: help setup dev dev-back dev-front test test-back test-front lint lint-back lint-front format types
+.PHONY: help setup dev dev-back dev-front test test-back test-front lint lint-back lint-front format types db-upgrade db-reset
 
 SHELL := /usr/bin/env bash
 
@@ -53,3 +53,15 @@ format:
 types:
 	cd backend && uv run python -m app.contract.export && uv run python -m app.contract.export_openapi
 	cd frontend && npm run types:generate
+
+db-upgrade:
+	cd backend && uv run alembic upgrade head
+
+db-reset:
+	@read -r -p "Apagar backend/var/specforge.db e recriar tabelas? [s/N] " ans; \
+	if [[ "$$ans" =~ ^[sSyY]$$ ]]; then \
+		rm -f backend/var/specforge.db; \
+		cd backend && uv run alembic upgrade head; \
+	else \
+		echo "Cancelado."; \
+	fi
