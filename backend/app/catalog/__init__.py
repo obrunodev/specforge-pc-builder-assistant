@@ -13,6 +13,15 @@ from app.catalog.models import (
     PriceBandsConfig,
     SlotCatalogFile,
 )
+from app.catalog.requirements import (
+    RequirementsCatalog,
+    RequirementsFile,
+    RequirementTier,
+    TargetRequirement,
+    get_requirements_catalog,
+    load_requirements_from_dir,
+    normalize_query,
+)
 
 __all__ = [
     "DEFAULT_DATA_DIR",
@@ -23,7 +32,14 @@ __all__ = [
     "PerformanceScaleConfig",
     "PriceBandDefinition",
     "PriceBandsConfig",
+    "RequirementTier",
+    "RequirementsCatalog",
+    "RequirementsFile",
     "SlotCatalogFile",
+    "TargetRequirement",
     "get_catalog",
+    "get_requirements_catalog",
     "load_catalog_from_dir",
+    "load_requirements_from_dir",
+    "normalize_query",
 ]

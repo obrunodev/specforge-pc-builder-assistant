@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.health import router as health_router
-from app.catalog import get_catalog
+from app.catalog import get_catalog, get_requirements_catalog
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 
@@ -14,6 +14,7 @@ from app.core.logging import configure_logging
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Validate curated data catalogs on startup (fail-fast)."""
     get_catalog()
+    get_requirements_catalog()
     yield
 
 
