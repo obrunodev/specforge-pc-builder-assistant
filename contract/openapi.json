@@ -1,0 +1,2226 @@
+{
+  "components": {
+    "schemas": {
+      "Alert": {
+        "additionalProperties": false,
+        "description": "Diagnostic alert emitted by compatibility, bottleneck, requirement, or risk rules.",
+        "properties": {
+          "id": {
+            "description": "Stable diagnostic rule identifier.",
+            "minLength": 2,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/AlertKind",
+            "description": "Alert domain category."
+          },
+          "message": {
+            "description": "Clear explanation in PT-BR.",
+            "minLength": 4,
+            "title": "Message",
+            "type": "string"
+          },
+          "related_slots": {
+            "description": "Slots associated with this alert.",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Related Slots",
+            "type": "array"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/AlertSeverity",
+            "description": "Severity level (info, warning, critical)."
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion to resolve or mitigate the alert.",
+            "title": "Suggestion"
+          },
+          "title": {
+            "description": "Short headline in PT-BR.",
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "severity",
+          "title",
+          "message"
+        ],
+        "title": "Alert",
+        "type": "object"
+      },
+      "AlertKind": {
+        "description": "Category of diagnostic alert emitted by the deterministic engine.",
+        "enum": [
+          "compatibility",
+          "bottleneck",
+          "requirement",
+          "risk",
+          "power",
+          "clearance"
+        ],
+        "title": "AlertKind",
+        "type": "string"
+      },
+      "AlertSeverity": {
+        "description": "Diagnostic alert severity level.",
+        "enum": [
+          "info",
+          "warning",
+          "critical"
+        ],
+        "title": "AlertSeverity",
+        "type": "string"
+      },
+      "AlternativeSummary": {
+        "additionalProperties": false,
+        "description": "Compact summary of an alternative candidate configuration.",
+        "properties": {
+          "highlight": {
+            "description": "One-sentence trade-off explanation in PT-BR.",
+            "title": "Highlight",
+            "type": "string"
+          },
+          "id": {
+            "description": "Candidate identifier.",
+            "minLength": 2,
+            "title": "Id",
+            "type": "string"
+          },
+          "key_parts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Key part names keyed by slot.",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Key Parts",
+            "type": "object"
+          },
+          "label": {
+            "description": "Short profile label (e.g., Foco em GPU).",
+            "minLength": 2,
+            "title": "Label",
+            "type": "string"
+          },
+          "price_band": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Price band of the alternative."
+          },
+          "risk_tier": {
+            "$ref": "#/components/schemas/RiskTier",
+            "description": "Risk tier of the alternative."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "risk_tier",
+          "price_band",
+          "highlight",
+          "key_parts"
+        ],
+        "title": "AlternativeSummary",
+        "type": "object"
+      },
+      "AssistantPayload": {
+        "additionalProperties": false,
+        "description": "Mascot presentation payload attached to a build recommendation.",
+        "properties": {
+          "cues": {
+            "description": "Ordered mascot cues during 3D assembly.",
+            "items": {
+              "$ref": "#/components/schemas/MascotCue"
+            },
+            "title": "Cues",
+            "type": "array"
+          },
+          "mascot_state": {
+            "$ref": "#/components/schemas/MascotState",
+            "description": "Initial or summary state of the mascot."
+          },
+          "message": {
+            "description": "Primary summary speech line.",
+            "maxLength": 400,
+            "minLength": 2,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mascot_state",
+          "message"
+        ],
+        "title": "AssistantPayload",
+        "type": "object"
+      },
+      "BuildIntake": {
+        "additionalProperties": false,
+        "description": "Structured user requirements gathered by the assistant wizard.",
+        "properties": {
+          "budget_brl": {
+            "anyOf": [
+              {
+                "maximum": 50000,
+                "minimum": 1500,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Estimated budget in Brazilian Reais (BRL).",
+            "title": "Budget Brl"
+          },
+          "free_text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional natural language description.",
+            "title": "Free Text"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/BuildPreferences",
+            "description": "Optional user preferences."
+          },
+          "price_band": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceBand"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Explicit price band (required when budget_brl is omitted)."
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Resolution"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Target resolution when gaming is selected."
+          },
+          "risk_tier": {
+            "$ref": "#/components/schemas/RiskTier",
+            "default": "balanced",
+            "description": "Selected risk tolerance profile."
+          },
+          "target_fps": {
+            "anyOf": [
+              {
+                "maximum": 360,
+                "minimum": 30,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Target frame rate hint for gaming.",
+            "title": "Target Fps"
+          },
+          "targets": {
+            "description": "Catalog IDs of desired games or applications.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          },
+          "use_cases": {
+            "description": "Selected primary workloads.",
+            "items": {
+              "$ref": "#/components/schemas/UseCase"
+            },
+            "minItems": 1,
+            "title": "Use Cases",
+            "type": "array"
+          }
+        },
+        "required": [
+          "use_cases"
+        ],
+        "title": "BuildIntake",
+        "type": "object"
+      },
+      "BuildListResponse": {
+        "additionalProperties": false,
+        "description": "Paginated response of saved build summaries.",
+        "properties": {
+          "items": {
+            "description": "Saved build summaries.",
+            "items": {
+              "$ref": "#/components/schemas/BuildSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "description": "Page size.",
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Page offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Total number of saved builds.",
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "BuildListResponse",
+        "type": "object"
+      },
+      "BuildPart": {
+        "additionalProperties": false,
+        "description": "Component selected inside a build with justification, links, and assembly order.",
+        "properties": {
+          "assembly_order": {
+            "description": "1-based assembly choreography step.",
+            "maximum": 8,
+            "minimum": 1,
+            "title": "Assembly Order",
+            "type": "integer"
+          },
+          "part": {
+            "$ref": "#/components/schemas/Part",
+            "description": "Curated hardware component."
+          },
+          "reason": {
+            "description": "Clear justification in PT-BR for this choice.",
+            "minLength": 4,
+            "title": "Reason",
+            "type": "string"
+          },
+          "search_links": {
+            "description": "Store search links filtered by risk tier.",
+            "items": {
+              "$ref": "#/components/schemas/SearchLink"
+            },
+            "title": "Search Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "part",
+          "reason",
+          "assembly_order"
+        ],
+        "title": "BuildPart",
+        "type": "object"
+      },
+      "BuildPreferences": {
+        "additionalProperties": false,
+        "description": "Optional user aesthetic and brand preferences.",
+        "properties": {
+          "avoid_brands": {
+            "description": "Brand names the user prefers to avoid.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Avoid Brands",
+            "type": "array"
+          },
+          "case_size": {
+            "default": "any",
+            "description": "Preferred case form factor.",
+            "enum": [
+              "mid_tower_glass",
+              "compact_glass",
+              "any"
+            ],
+            "title": "Case Size",
+            "type": "string"
+          },
+          "rgb": {
+            "default": "indifferent",
+            "description": "RGB lighting preference.",
+            "enum": [
+              "yes",
+              "no",
+              "indifferent"
+            ],
+            "title": "Rgb",
+            "type": "string"
+          }
+        },
+        "title": "BuildPreferences",
+        "type": "object"
+      },
+      "BuildRecommendation": {
+        "additionalProperties": false,
+        "description": "Primary recommendation contract connecting backend engine, AI, 3D scene, and mascot.",
+        "properties": {
+          "ai_fallback": {
+            "default": false,
+            "description": "True if deterministic mock narrative was used instead of LLM.",
+            "title": "Ai Fallback",
+            "type": "boolean"
+          },
+          "alerts": {
+            "description": "Deduplicated diagnostic alerts ordered by severity.",
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            },
+            "title": "Alerts",
+            "type": "array"
+          },
+          "alternatives": {
+            "description": "Optional alternative candidate summaries.",
+            "items": {
+              "$ref": "#/components/schemas/AlternativeSummary"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "assistant": {
+            "$ref": "#/components/schemas/AssistantPayload",
+            "description": "Mascot state, summary line, and assembly cues."
+          },
+          "bottleneck_summary": {
+            "description": "Qualitative CPU/GPU/RAM balance explanation in PT-BR.",
+            "minLength": 4,
+            "title": "Bottleneck Summary",
+            "type": "string"
+          },
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional saved build UUID.",
+            "title": "Build Id"
+          },
+          "contract_version": {
+            "default": "1.0.0",
+            "description": "Contract semver.",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "intake": {
+            "$ref": "#/components/schemas/BuildIntake",
+            "description": "Normalized user intake used for this recommendation."
+          },
+          "parts": {
+            "description": "Exactly one BuildPart for each of the 8 mandatory slots.",
+            "items": {
+              "$ref": "#/components/schemas/BuildPart"
+            },
+            "maxItems": 8,
+            "minItems": 8,
+            "title": "Parts",
+            "type": "array"
+          },
+          "price_band": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Resolved price band."
+          },
+          "requirement_fits": {
+            "description": "Adequacy assessment per requested game/software.",
+            "items": {
+              "$ref": "#/components/schemas/RequirementFit"
+            },
+            "title": "Requirement Fits",
+            "type": "array"
+          },
+          "risk_tier": {
+            "$ref": "#/components/schemas/RiskTier",
+            "description": "Applied risk tier."
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional assistant session UUID.",
+            "title": "Session Id"
+          },
+          "summary": {
+            "description": "Executive summary of the recommended PC.",
+            "minLength": 4,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "intake",
+          "risk_tier",
+          "price_band",
+          "parts",
+          "bottleneck_summary",
+          "summary",
+          "assistant"
+        ],
+        "title": "BuildRecommendation",
+        "type": "object"
+      },
+      "BuildSummary": {
+        "additionalProperties": false,
+        "description": "Lightweight saved build representation for history lists.",
+        "properties": {
+          "contract_version": {
+            "description": "Snapshot contract version.",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Creation timestamp (UTC).",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "description": "Build UUID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_legacy_contract": {
+            "default": false,
+            "description": "True if stored contract is older.",
+            "title": "Is Legacy Contract",
+            "type": "boolean"
+          },
+          "key_parts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Summary map of main component names by slot.",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "title": "Key Parts",
+            "type": "object"
+          },
+          "price_band": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Build price band."
+          },
+          "risk_tier": {
+            "$ref": "#/components/schemas/RiskTier",
+            "description": "Build risk tier."
+          },
+          "title": {
+            "description": "Build title.",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "created_at",
+          "risk_tier",
+          "price_band",
+          "contract_version"
+        ],
+        "title": "BuildSummary",
+        "type": "object"
+      },
+      "CaseSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a PC case.",
+        "properties": {
+          "form_factors": {
+            "description": "Supported motherboard form factors.",
+            "items": {
+              "enum": [
+                "atx",
+                "matx",
+                "itx"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Form Factors",
+            "type": "array"
+          },
+          "kind": {
+            "const": "case",
+            "default": "case",
+            "description": "Slot discriminator for case specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_cooler_height_mm": {
+            "description": "Maximum air CPU cooler height in millimeters.",
+            "maximum": 220,
+            "minimum": 60,
+            "title": "Max Cooler Height Mm",
+            "type": "integer"
+          },
+          "max_gpu_length_mm": {
+            "description": "Maximum GPU length in millimeters.",
+            "maximum": 500,
+            "minimum": 150,
+            "title": "Max Gpu Length Mm",
+            "type": "integer"
+          },
+          "supported_radiators_mm": {
+            "description": "Supported liquid cooler radiator lengths in millimeters (e.g., 240, 360).",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Supported Radiators Mm",
+            "type": "array"
+          }
+        },
+        "required": [
+          "form_factors",
+          "max_gpu_length_mm",
+          "max_cooler_height_mm"
+        ],
+        "title": "CaseSpecs",
+        "type": "object"
+      },
+      "CpuCoolerSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a CPU cooler (air or liquid).",
+        "properties": {
+          "cooler_type": {
+            "description": "Air tower/low-profile or AIO liquid.",
+            "enum": [
+              "air",
+              "liquid"
+            ],
+            "title": "Cooler Type",
+            "type": "string"
+          },
+          "height_mm": {
+            "anyOf": [
+              {
+                "maximum": 200,
+                "minimum": 35,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Air cooler height in millimeters.",
+            "title": "Height Mm"
+          },
+          "kind": {
+            "const": "cpu_cooler",
+            "default": "cpu_cooler",
+            "description": "Slot discriminator for CPU cooler specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_tdp_w": {
+            "description": "Maximum rated thermal dissipation in watts.",
+            "maximum": 400,
+            "minimum": 45,
+            "title": "Max Tdp W",
+            "type": "integer"
+          },
+          "radiator_mm": {
+            "anyOf": [
+              {
+                "maximum": 420,
+                "minimum": 120,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Liquid cooler radiator length in millimeters.",
+            "title": "Radiator Mm"
+          },
+          "supported_sockets": {
+            "description": "List of compatible CPU sockets.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Supported Sockets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cooler_type",
+          "max_tdp_w",
+          "supported_sockets"
+        ],
+        "title": "CpuCoolerSpecs",
+        "type": "object"
+      },
+      "CpuSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a processor (CPU).",
+        "properties": {
+          "cores": {
+            "description": "Physical CPU core count.",
+            "maximum": 64,
+            "minimum": 2,
+            "title": "Cores",
+            "type": "integer"
+          },
+          "generation": {
+            "description": "CPU generation identifier (e.g., ryzen_5000).",
+            "minLength": 2,
+            "title": "Generation",
+            "type": "string"
+          },
+          "integrated_gpu": {
+            "description": "Whether the CPU includes integrated graphics.",
+            "title": "Integrated Gpu",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "cpu",
+            "default": "cpu",
+            "description": "Slot discriminator for CPU specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "multi_core_score": {
+            "description": "Relative multi-core performance score on SpecForge scale.",
+            "maximum": 200,
+            "minimum": 10,
+            "title": "Multi Core Score",
+            "type": "integer"
+          },
+          "requires_ecc_registered": {
+            "default": false,
+            "description": "True for Xeon server CPUs paired with ECC registered kits.",
+            "title": "Requires Ecc Registered",
+            "type": "boolean"
+          },
+          "single_core_score": {
+            "description": "Relative single-core performance score on SpecForge scale.",
+            "maximum": 200,
+            "minimum": 10,
+            "title": "Single Core Score",
+            "type": "integer"
+          },
+          "socket": {
+            "description": "CPU socket identifier.",
+            "minLength": 2,
+            "title": "Socket",
+            "type": "string"
+          },
+          "tdp_w": {
+            "description": "Thermal Design Power in watts.",
+            "maximum": 350,
+            "minimum": 15,
+            "title": "Tdp W",
+            "type": "integer"
+          },
+          "threads": {
+            "description": "Logical thread count.",
+            "maximum": 128,
+            "minimum": 2,
+            "title": "Threads",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "socket",
+          "cores",
+          "threads",
+          "tdp_w",
+          "integrated_gpu",
+          "generation",
+          "single_core_score",
+          "multi_core_score"
+        ],
+        "title": "CpuSpecs",
+        "type": "object"
+      },
+      "DimensionsMm": {
+        "additionalProperties": false,
+        "description": "Optional physical dimensions in millimeters used by the 3D scene.",
+        "properties": {
+          "height_mm": {
+            "anyOf": [
+              {
+                "maximum": 700,
+                "minimum": 10,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Height in mm.",
+            "title": "Height Mm"
+          },
+          "length_mm": {
+            "anyOf": [
+              {
+                "maximum": 700,
+                "minimum": 10,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Length in mm.",
+            "title": "Length Mm"
+          },
+          "width_mm": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 10,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Width in mm.",
+            "title": "Width Mm"
+          }
+        },
+        "title": "DimensionsMm",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "description": "Field-level validation or domain error item.",
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dotted field path if applicable.",
+            "title": "Field"
+          },
+          "message": {
+            "description": "Human-readable error explanation in PT-BR.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "description": "Standard API error envelope.",
+        "properties": {
+          "code": {
+            "description": "Machine-readable error code (e.g., validation_error, not_found).",
+            "title": "Code",
+            "type": "string"
+          },
+          "contract_version": {
+            "default": "1.0.0",
+            "description": "Contract semver.",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "details": {
+            "description": "Optional list of field-level details.",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "message": {
+            "description": "Clear summary error message in PT-BR.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "GpuSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a graphics card (GPU).",
+        "properties": {
+          "kind": {
+            "const": "gpu",
+            "default": "gpu",
+            "description": "Slot discriminator for GPU specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "length_mm": {
+            "description": "Physical card length in millimeters.",
+            "maximum": 400,
+            "minimum": 140,
+            "title": "Length Mm",
+            "type": "integer"
+          },
+          "performance_score": {
+            "description": "Relative GPU performance score on SpecForge scale.",
+            "maximum": 200,
+            "minimum": 10,
+            "title": "Performance Score",
+            "type": "integer"
+          },
+          "power_connectors": {
+            "description": "Required PCIe power connectors (e.g., 8pin, 12vhpwr).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Power Connectors",
+            "type": "array"
+          },
+          "tdp_w": {
+            "description": "Typical board power draw in watts.",
+            "maximum": 600,
+            "minimum": 50,
+            "title": "Tdp W",
+            "type": "integer"
+          },
+          "vram_gb": {
+            "description": "Dedicated video memory in GB.",
+            "maximum": 48,
+            "minimum": 4,
+            "title": "Vram Gb",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "vram_gb",
+          "tdp_w",
+          "length_mm",
+          "performance_score"
+        ],
+        "title": "GpuSpecs",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "description": "Response model for the health check endpoint.",
+        "properties": {
+          "contract_version": {
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "contract_version"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "IntakeInterpretation": {
+        "additionalProperties": false,
+        "description": "Structured interpretation of free-text input requiring user confirmation.",
+        "properties": {
+          "ai_fallback": {
+            "default": false,
+            "description": "True if deterministic parser fallback was used.",
+            "title": "Ai Fallback",
+            "type": "boolean"
+          },
+          "matched_targets": {
+            "description": "Catalog IDs recognized from the text.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Matched Targets",
+            "type": "array"
+          },
+          "suggested_intake": {
+            "$ref": "#/components/schemas/BuildIntake",
+            "description": "Pre-filled structured intake."
+          },
+          "uncertainties": {
+            "description": "Ambiguous or missing details to confirm.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Uncertainties",
+            "type": "array"
+          },
+          "understood_summary": {
+            "description": "Summary in PT-BR of what was extracted.",
+            "title": "Understood Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "suggested_intake",
+          "understood_summary"
+        ],
+        "title": "IntakeInterpretation",
+        "type": "object"
+      },
+      "IntakeOptions": {
+        "additionalProperties": false,
+        "description": "Metadata returned by GET /api/v1/intake/options to populate the assistant UI.",
+        "properties": {
+          "contract_version": {
+            "default": "1.0.0",
+            "description": "Contract semver.",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "price_bands": {
+            "description": "Indicative budget bands in BRL.",
+            "items": {
+              "$ref": "#/components/schemas/PriceBandRange"
+            },
+            "title": "Price Bands",
+            "type": "array"
+          },
+          "resolutions": {
+            "description": "Supported gaming resolutions.",
+            "items": {
+              "$ref": "#/components/schemas/Resolution"
+            },
+            "title": "Resolutions",
+            "type": "array"
+          },
+          "risk_tiers": {
+            "description": "Available risk profiles.",
+            "items": {
+              "$ref": "#/components/schemas/RiskTierOption"
+            },
+            "title": "Risk Tiers",
+            "type": "array"
+          },
+          "targets": {
+            "description": "Available games and applications.",
+            "items": {
+              "$ref": "#/components/schemas/TargetOption"
+            },
+            "title": "Targets",
+            "type": "array"
+          },
+          "use_cases": {
+            "description": "Available workload options.",
+            "items": {
+              "$ref": "#/components/schemas/UseCaseOption"
+            },
+            "title": "Use Cases",
+            "type": "array"
+          }
+        },
+        "required": [
+          "risk_tiers",
+          "price_bands",
+          "use_cases",
+          "resolutions",
+          "targets"
+        ],
+        "title": "IntakeOptions",
+        "type": "object"
+      },
+      "InterpretIntakeRequest": {
+        "additionalProperties": false,
+        "description": "Request payload for natural-language intake interpretation.",
+        "properties": {
+          "free_text": {
+            "description": "User description in Portuguese.",
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Free Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "free_text"
+        ],
+        "title": "InterpretIntakeRequest",
+        "type": "object"
+      },
+      "LlmUsageStatus": {
+        "additionalProperties": false,
+        "description": "Current month LLM spend summary exposed by GET /api/v1/llm/usage.",
+        "properties": {
+          "budget_reached": {
+            "description": "True when monthly cap has been reached.",
+            "title": "Budget Reached",
+            "type": "boolean"
+          },
+          "model": {
+            "description": "Configured LLM model name.",
+            "title": "Model",
+            "type": "string"
+          },
+          "month": {
+            "description": "Year-month string (YYYY-MM).",
+            "title": "Month",
+            "type": "string"
+          },
+          "monthly_budget_usd": {
+            "description": "Configured monthly cap in USD.",
+            "minimum": 0.0,
+            "title": "Monthly Budget Usd",
+            "type": "number"
+          },
+          "provider": {
+            "description": "Configured LLM provider (mock or vertex).",
+            "title": "Provider",
+            "type": "string"
+          },
+          "remaining_usd": {
+            "description": "Remaining USD budget in the current month.",
+            "minimum": 0.0,
+            "title": "Remaining Usd",
+            "type": "number"
+          },
+          "spent_usd": {
+            "description": "Estimated USD spent in the current month.",
+            "minimum": 0.0,
+            "title": "Spent Usd",
+            "type": "number"
+          },
+          "total_calls": {
+            "description": "Number of recorded real LLM calls this month.",
+            "minimum": 0,
+            "title": "Total Calls",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "provider",
+          "model",
+          "monthly_budget_usd",
+          "spent_usd",
+          "remaining_usd",
+          "budget_reached",
+          "total_calls"
+        ],
+        "title": "LlmUsageStatus",
+        "type": "object"
+      },
+      "MascotCue": {
+        "additionalProperties": false,
+        "description": "Scripted reaction cue for the Spark mascot synchronized with assembly.",
+        "properties": {
+          "at_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional slot where this cue should fire during assembly."
+          },
+          "message": {
+            "description": "Short PT-BR speech line.",
+            "maxLength": 280,
+            "minLength": 2,
+            "title": "Message",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/MascotState",
+            "description": "Target mascot state."
+          }
+        },
+        "required": [
+          "state",
+          "message"
+        ],
+        "title": "MascotCue",
+        "type": "object"
+      },
+      "MascotState": {
+        "description": "Canonical states of the Spark mascot.",
+        "enum": [
+          "idle",
+          "thinking",
+          "presenting_part",
+          "warning_risk",
+          "completed"
+        ],
+        "title": "MascotState",
+        "type": "string"
+      },
+      "MotherboardSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a motherboard.",
+        "properties": {
+          "bios_update_generations": {
+            "description": "CPU generations that may require a BIOS update on older stock.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bios Update Generations",
+            "type": "array"
+          },
+          "chipset": {
+            "description": "Motherboard chipset (e.g., B550, B650, X99).",
+            "minLength": 2,
+            "title": "Chipset",
+            "type": "string"
+          },
+          "ecc_registered_only": {
+            "default": false,
+            "description": "True for X99/server boards expecting ECC registered memory.",
+            "title": "Ecc Registered Only",
+            "type": "boolean"
+          },
+          "form_factor": {
+            "description": "Physical motherboard size.",
+            "enum": [
+              "atx",
+              "matx",
+              "itx"
+            ],
+            "title": "Form Factor",
+            "type": "string"
+          },
+          "kind": {
+            "const": "motherboard",
+            "default": "motherboard",
+            "description": "Slot discriminator for motherboard specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "m2_slots": {
+            "description": "Number of M.2 NVMe slots.",
+            "maximum": 6,
+            "minimum": 0,
+            "title": "M2 Slots",
+            "type": "integer"
+          },
+          "max_ram_gb": {
+            "description": "Maximum supported memory capacity in GB.",
+            "maximum": 512,
+            "minimum": 32,
+            "title": "Max Ram Gb",
+            "type": "integer"
+          },
+          "ram_slots": {
+            "description": "Number of DIMM memory slots.",
+            "maximum": 8,
+            "minimum": 2,
+            "title": "Ram Slots",
+            "type": "integer"
+          },
+          "ram_type": {
+            "description": "Supported memory generation.",
+            "enum": [
+              "DDR4",
+              "DDR5"
+            ],
+            "title": "Ram Type",
+            "type": "string"
+          },
+          "socket": {
+            "description": "CPU socket (e.g., AM4, AM5, LGA1700, LGA2011-3).",
+            "minLength": 2,
+            "title": "Socket",
+            "type": "string"
+          },
+          "supported_cpu_generations": {
+            "description": "CPU generation identifiers supported natively or via BIOS.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Supported Cpu Generations",
+            "type": "array"
+          },
+          "vrm_tier": {
+            "description": "Power delivery (VRM) quality tier.",
+            "enum": [
+              "entry",
+              "mid",
+              "high"
+            ],
+            "title": "Vrm Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "socket",
+          "chipset",
+          "form_factor",
+          "ram_type",
+          "ram_slots",
+          "max_ram_gb",
+          "m2_slots",
+          "vrm_tier",
+          "supported_cpu_generations"
+        ],
+        "title": "MotherboardSpecs",
+        "type": "object"
+      },
+      "Part": {
+        "additionalProperties": false,
+        "description": "Curated hardware component exposed through the API contract.",
+        "properties": {
+          "brand": {
+            "description": "Manufacturer or brand name.",
+            "minLength": 1,
+            "title": "Brand",
+            "type": "string"
+          },
+          "id": {
+            "description": "Stable catalog identifier.",
+            "minLength": 2,
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Real hardware model name (e.g., Ryzen 5 5600).",
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "price_band": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Relative price tier of the component."
+          },
+          "risk_tiers": {
+            "description": "Risk profiles that allow this component.",
+            "items": {
+              "$ref": "#/components/schemas/RiskTier"
+            },
+            "minItems": 1,
+            "title": "Risk Tiers",
+            "type": "array"
+          },
+          "search_query": {
+            "description": "Normalized search query for online stores.",
+            "minLength": 2,
+            "title": "Search Query",
+            "type": "string"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot",
+            "description": "Target PC slot for this part."
+          },
+          "specs": {
+            "description": "Typed technical specifications for this slot.",
+            "discriminator": {
+              "mapping": {
+                "case": "#/components/schemas/CaseSpecs",
+                "cpu": "#/components/schemas/CpuSpecs",
+                "cpu_cooler": "#/components/schemas/CpuCoolerSpecs",
+                "gpu": "#/components/schemas/GpuSpecs",
+                "motherboard": "#/components/schemas/MotherboardSpecs",
+                "psu": "#/components/schemas/PsuSpecs",
+                "ram": "#/components/schemas/RamSpecs",
+                "storage": "#/components/schemas/StorageSpecs"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CaseSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/MotherboardSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/CpuSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/CpuCoolerSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/RamSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/StorageSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/GpuSpecs"
+              },
+              {
+                "$ref": "#/components/schemas/PsuSpecs"
+              }
+            ],
+            "title": "Specs"
+          },
+          "visual_style": {
+            "$ref": "#/components/schemas/VisualStyle",
+            "description": "3D rendering variant, palette, and RGB config."
+          }
+        },
+        "required": [
+          "id",
+          "slot",
+          "name",
+          "brand",
+          "specs",
+          "price_band",
+          "risk_tiers",
+          "visual_style",
+          "search_query"
+        ],
+        "title": "Part",
+        "type": "object"
+      },
+      "PriceBand": {
+        "description": "Relative budget tier (replaces volatile real-time prices).",
+        "enum": [
+          "entry",
+          "mainstream",
+          "advanced",
+          "enthusiast"
+        ],
+        "title": "PriceBand",
+        "type": "string"
+      },
+      "PriceBandRange": {
+        "additionalProperties": false,
+        "description": "Indicative BRL budget range for a price band.",
+        "properties": {
+          "description": {
+            "description": "Typical profile description in PT-BR.",
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Canonical price band id."
+          },
+          "label": {
+            "description": "Display title in PT-BR.",
+            "title": "Label",
+            "type": "string"
+          },
+          "max_brl": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Approximate upper bound in BRL.",
+            "title": "Max Brl"
+          },
+          "min_brl": {
+            "description": "Approximate lower bound in BRL.",
+            "minimum": 0,
+            "title": "Min Brl",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "min_brl",
+          "description"
+        ],
+        "title": "PriceBandRange",
+        "type": "object"
+      },
+      "PsuSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for a power supply unit (PSU).",
+        "properties": {
+          "efficiency": {
+            "description": "Efficiency certification (e.g., 80 Plus Bronze, 80 Plus Gold).",
+            "minLength": 2,
+            "title": "Efficiency",
+            "type": "string"
+          },
+          "has_12vhpwr": {
+            "default": false,
+            "description": "Whether the PSU natively provides a 12VHPWR / 12V-2x6 cable.",
+            "title": "Has 12Vhpwr",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "psu",
+            "default": "psu",
+            "description": "Slot discriminator for PSU specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "modular": {
+            "description": "Whether power cables are modular.",
+            "title": "Modular",
+            "type": "boolean"
+          },
+          "pcie_8pin_count": {
+            "description": "Number of available 8-pin (6+2) PCIe GPU connectors.",
+            "maximum": 8,
+            "minimum": 0,
+            "title": "Pcie 8Pin Count",
+            "type": "integer"
+          },
+          "quality_tier": {
+            "description": "Curated electrical/reliability tier (A=best, D=budget/avoid for mid+).",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Quality Tier",
+            "type": "string"
+          },
+          "wattage_w": {
+            "description": "Continuous rated output wattage.",
+            "maximum": 1600,
+            "minimum": 350,
+            "title": "Wattage W",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "wattage_w",
+          "efficiency",
+          "quality_tier",
+          "modular",
+          "pcie_8pin_count"
+        ],
+        "title": "PsuSpecs",
+        "type": "object"
+      },
+      "RamSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for system memory (RAM).",
+        "properties": {
+          "capacity_gb": {
+            "description": "Total kit capacity in GB.",
+            "maximum": 256,
+            "minimum": 8,
+            "title": "Capacity Gb",
+            "type": "integer"
+          },
+          "ecc_registered": {
+            "default": false,
+            "description": "True if the kit is ECC Registered server memory.",
+            "title": "Ecc Registered",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "ram",
+            "default": "ram",
+            "description": "Slot discriminator for RAM specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "ram_type": {
+            "description": "Memory generation.",
+            "enum": [
+              "DDR4",
+              "DDR5"
+            ],
+            "title": "Ram Type",
+            "type": "string"
+          },
+          "speed_mhz": {
+            "description": "Rated effective frequency in MT/s (MHz).",
+            "maximum": 9000,
+            "minimum": 2133,
+            "title": "Speed Mhz",
+            "type": "integer"
+          },
+          "sticks": {
+            "description": "Number of memory modules in the kit.",
+            "maximum": 8,
+            "minimum": 1,
+            "title": "Sticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ram_type",
+          "capacity_gb",
+          "sticks",
+          "speed_mhz"
+        ],
+        "title": "RamSpecs",
+        "type": "object"
+      },
+      "RequirementFit": {
+        "additionalProperties": false,
+        "description": "Estimated adequacy of a build for a specific game or software.",
+        "properties": {
+          "notes": {
+            "description": "Honest qualitative explanation (no exact FPS claims).",
+            "minLength": 4,
+            "title": "Notes",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequirementFitStatus",
+            "description": "Estimated requirement fit level."
+          },
+          "target_id": {
+            "description": "Game or software catalog id.",
+            "minLength": 2,
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_name": {
+            "description": "Display name of the game or software.",
+            "minLength": 2,
+            "title": "Target Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id",
+          "target_name",
+          "status",
+          "notes"
+        ],
+        "title": "RequirementFit",
+        "type": "object"
+      },
+      "RequirementFitStatus": {
+        "description": "Estimated capability level against a game or software requirement.",
+        "enum": [
+          "exceeds",
+          "meets_recommended",
+          "meets_minimum",
+          "below_minimum"
+        ],
+        "title": "RequirementFitStatus",
+        "type": "string"
+      },
+      "Resolution": {
+        "description": "Target gaming/display resolution.",
+        "enum": [
+          "1080p",
+          "1440p",
+          "4k"
+        ],
+        "title": "Resolution",
+        "type": "string"
+      },
+      "RgbConfig": {
+        "additionalProperties": false,
+        "description": "RGB lighting configuration consumed by the 3D scene.",
+        "properties": {
+          "enabled": {
+            "description": "Whether emissive RGB lighting is enabled on this part.",
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/RgbMode",
+            "description": "RGB animation mode."
+          },
+          "palette": {
+            "description": "Ordered list of hex colors used by the RGB effect.",
+            "items": {
+              "description": "Six-digit hexadecimal RGB color (e.g., #22D3EE).",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "type": "string"
+            },
+            "title": "Palette",
+            "type": "array"
+          }
+        },
+        "required": [
+          "enabled",
+          "mode"
+        ],
+        "title": "RgbConfig",
+        "type": "object"
+      },
+      "RgbMode": {
+        "description": "Lighting animation mode for 3D emissive accents.",
+        "enum": [
+          "off",
+          "static",
+          "breathing",
+          "wave"
+        ],
+        "title": "RgbMode",
+        "type": "string"
+      },
+      "RiskTier": {
+        "description": "User risk tolerance profile governing brands, stores, and warranty.",
+        "enum": [
+          "max_performance",
+          "balanced",
+          "zero_headache"
+        ],
+        "title": "RiskTier",
+        "type": "string"
+      },
+      "RiskTierOption": {
+        "additionalProperties": false,
+        "description": "Descriptive option for a risk profile presented in the wizard.",
+        "properties": {
+          "allowed_stores": {
+            "description": "Stores enabled for this tier.",
+            "items": {
+              "$ref": "#/components/schemas/Store"
+            },
+            "title": "Allowed Stores",
+            "type": "array"
+          },
+          "cons": {
+            "description": "Key trade-offs.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cons",
+            "type": "array"
+          },
+          "description": {
+            "description": "Short explanation in PT-BR.",
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/RiskTier",
+            "description": "Canonical risk tier id."
+          },
+          "label": {
+            "description": "Display title in PT-BR.",
+            "title": "Label",
+            "type": "string"
+          },
+          "pros": {
+            "description": "Key advantages.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Pros",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description",
+          "pros",
+          "cons",
+          "allowed_stores"
+        ],
+        "title": "RiskTierOption",
+        "type": "object"
+      },
+      "SaveBuildRequest": {
+        "additionalProperties": false,
+        "description": "Payload to persist a generated recommendation.",
+        "properties": {
+          "recommendation": {
+            "$ref": "#/components/schemas/BuildRecommendation",
+            "description": "Complete recommendation snapshot."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional custom build title.",
+            "title": "Title"
+          }
+        },
+        "required": [
+          "recommendation"
+        ],
+        "title": "SaveBuildRequest",
+        "type": "object"
+      },
+      "SavedBuild": {
+        "additionalProperties": false,
+        "description": "Persisted build with full contract snapshot.",
+        "properties": {
+          "contract_version": {
+            "description": "Contract version stored in the snapshot.",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Creation timestamp (UTC).",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "description": "Build UUID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_legacy_contract": {
+            "default": false,
+            "description": "True when snapshot major contract_version differs from current.",
+            "title": "Is Legacy Contract",
+            "type": "boolean"
+          },
+          "price_band": {
+            "$ref": "#/components/schemas/PriceBand",
+            "description": "Build price band."
+          },
+          "recommendation": {
+            "$ref": "#/components/schemas/BuildRecommendation",
+            "description": "Full recommendation snapshot."
+          },
+          "risk_tier": {
+            "$ref": "#/components/schemas/RiskTier",
+            "description": "Build risk tier."
+          },
+          "title": {
+            "description": "User-defined or generated title.",
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last update timestamp (UTC).",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "created_at",
+          "updated_at",
+          "risk_tier",
+          "price_band",
+          "contract_version",
+          "recommendation"
+        ],
+        "title": "SavedBuild",
+        "type": "object"
+      },
+      "SearchLink": {
+        "additionalProperties": false,
+        "description": "Direct store search URL for a component (no real-time scraping).",
+        "properties": {
+          "label": {
+            "description": "Human-readable retailer button label.",
+            "minLength": 2,
+            "title": "Label",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store",
+            "description": "Retailer identifier."
+          },
+          "url": {
+            "description": "Encoded search URL for the retailer.",
+            "minLength": 8,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store",
+          "url",
+          "label"
+        ],
+        "title": "SearchLink",
+        "type": "object"
+      },
+      "SessionHistory": {
+        "additionalProperties": false,
+        "description": "Assistant conversation session and messages.",
+        "properties": {
+          "created_at": {
+            "description": "Session creation timestamp (UTC).",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "description": "Session UUID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "intake": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BuildIntake"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Last structured intake state."
+          },
+          "messages": {
+            "description": "Ordered conversation messages.",
+            "items": {
+              "$ref": "#/components/schemas/SessionMessageSchema"
+            },
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "created_at"
+        ],
+        "title": "SessionHistory",
+        "type": "object"
+      },
+      "SessionMessageSchema": {
+        "additionalProperties": false,
+        "description": "Single message stored in an assistant session.",
+        "properties": {
+          "content": {
+            "description": "Message text.",
+            "title": "Content",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Timestamp (UTC).",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "description": "Message UUID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "mascot_state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MascotState"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Mascot state if assistant."
+          },
+          "role": {
+            "description": "Sender role.",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "content",
+          "created_at"
+        ],
+        "title": "SessionMessageSchema",
+        "type": "object"
+      },
+      "Slot": {
+        "description": "Canonical PC component slots in the SpecForge domain.",
+        "enum": [
+          "case",
+          "motherboard",
+          "cpu",
+          "cpu_cooler",
+          "ram",
+          "storage",
+          "gpu",
+          "psu"
+        ],
+        "title": "Slot",
+        "type": "string"
+      },
+      "StorageSpecs": {
+        "additionalProperties": false,
+        "description": "Technical specifications for primary storage (SSD).",
+        "properties": {
+          "capacity_gb": {
+            "description": "Storage capacity in GB.",
+            "maximum": 8000,
+            "minimum": 240,
+            "title": "Capacity Gb",
+            "type": "integer"
+          },
+          "has_dram": {
+            "description": "Whether the SSD includes dedicated DRAM cache.",
+            "title": "Has Dram",
+            "type": "boolean"
+          },
+          "has_hmb": {
+            "default": false,
+            "description": "Whether the NVMe SSD supports Host Memory Buffer.",
+            "title": "Has Hmb",
+            "type": "boolean"
+          },
+          "interface": {
+            "description": "Storage bus interface.",
+            "enum": [
+              "nvme_pcie3",
+              "nvme_pcie4",
+              "sata"
+            ],
+            "title": "Interface",
+            "type": "string"
+          },
+          "kind": {
+            "const": "storage",
+            "default": "storage",
+            "description": "Slot discriminator for storage specs.",
+            "title": "Kind",
+            "type": "string"
+          },
+          "tbw": {
+            "description": "Rated endurance in Terabytes Written (TBW).",
+            "maximum": 5000,
+            "minimum": 50,
+            "title": "Tbw",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "interface",
+          "capacity_gb",
+          "has_dram",
+          "tbw"
+        ],
+        "title": "StorageSpecs",
+        "type": "object"
+      },
+      "Store": {
+        "description": "Supported online retailers for search link generation.",
+        "enum": [
+          "kabum",
+          "pichau",
+          "terabyte",
+          "aliexpress",
+          "amazon"
+        ],
+        "title": "Store",
+        "type": "string"
+      },
+      "TargetOption": {
+        "additionalProperties": false,
+        "description": "Selectable game or software option from the requirements catalog.",
+        "properties": {
+          "category": {
+            "description": "Target category.",
+            "enum": [
+              "game",
+              "software"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "id": {
+            "description": "Canonical requirement target id.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name.",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category"
+        ],
+        "title": "TargetOption",
+        "type": "object"
+      },
+      "UseCase": {
+        "description": "Primary workload categories for PC recommendations.",
+        "enum": [
+          "gaming",
+          "productivity",
+          "content_creation",
+          "development",
+          "general"
+        ],
+        "title": "UseCase",
+        "type": "string"
+      },
+      "UseCaseOption": {
+        "additionalProperties": false,
+        "description": "Selectable workload option.",
+        "properties": {
+          "description": {
+            "description": "Short workload description.",
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/UseCase",
+            "description": "Canonical use case id."
+          },
+          "label": {
+            "description": "Display title in PT-BR.",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "title": "UseCaseOption",
+        "type": "object"
+      },
+      "VisualStyle": {
+        "additionalProperties": false,
+        "description": "3D visual representation metadata for a hardware component.",
+        "properties": {
+          "accent_color": {
+            "description": "Secondary trim or emissive accent hex color.",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Accent Color",
+            "type": "string"
+          },
+          "dimensions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DimensionsMm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional physical dimensions in mm."
+          },
+          "primary_color": {
+            "description": "Primary chassis/body hex color.",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Primary Color",
+            "type": "string"
+          },
+          "rgb": {
+            "$ref": "#/components/schemas/RgbConfig",
+            "description": "Emissive RGB lighting behavior."
+          },
+          "variant": {
+            "description": "Slot-specific geometry variant (e.g., dual_fan, air_tower, mid_tower_glass).",
+            "minLength": 2,
+            "title": "Variant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "variant",
+          "primary_color",
+          "accent_color",
+          "rgb"
+        ],
+        "title": "VisualStyle",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "API do SpecForge — Assistente Interativo de Montagem de PCs",
+    "title": "SpecForge API",
+    "version": "0.1.0",
+    "x-contract-version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Return service status, application version, and contract version.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health check",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}
