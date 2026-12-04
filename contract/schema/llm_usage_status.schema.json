@@ -1,0 +1,63 @@
+{
+  "$comment": "AUTO-GENERATED FROM backend/app/contract/ — DO NOT EDIT MANUALLY. contract_version=1.0.0",
+  "additionalProperties": false,
+  "description": "Current month LLM spend summary exposed by GET /api/v1/llm/usage.",
+  "properties": {
+    "budget_reached": {
+      "description": "True when monthly cap has been reached.",
+      "title": "Budget Reached",
+      "type": "boolean"
+    },
+    "model": {
+      "description": "Configured LLM model name.",
+      "title": "Model",
+      "type": "string"
+    },
+    "month": {
+      "description": "Year-month string (YYYY-MM).",
+      "title": "Month",
+      "type": "string"
+    },
+    "monthly_budget_usd": {
+      "description": "Configured monthly cap in USD.",
+      "minimum": 0.0,
+      "title": "Monthly Budget Usd",
+      "type": "number"
+    },
+    "provider": {
+      "description": "Configured LLM provider (mock or vertex).",
+      "title": "Provider",
+      "type": "string"
+    },
+    "remaining_usd": {
+      "description": "Remaining USD budget in the current month.",
+      "minimum": 0.0,
+      "title": "Remaining Usd",
+      "type": "number"
+    },
+    "spent_usd": {
+      "description": "Estimated USD spent in the current month.",
+      "minimum": 0.0,
+      "title": "Spent Usd",
+      "type": "number"
+    },
+    "total_calls": {
+      "description": "Number of recorded real LLM calls this month.",
+      "minimum": 0,
+      "title": "Total Calls",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "month",
+    "provider",
+    "model",
+    "monthly_budget_usd",
+    "spent_usd",
+    "remaining_usd",
+    "budget_reached",
+    "total_calls"
+  ],
+  "title": "LlmUsageStatus",
+  "type": "object"
+}

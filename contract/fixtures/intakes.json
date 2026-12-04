@@ -1,0 +1,84 @@
+[
+  {
+    "budget_brl": 5200,
+    "price_band": "mainstream",
+    "use_cases": [
+      "gaming"
+    ],
+    "targets": [
+      "cs2",
+      "cyberpunk_2077"
+    ],
+    "free_text": null,
+    "resolution": "1080p",
+    "target_fps": 144,
+    "risk_tier": "balanced",
+    "preferences": {
+      "rgb": "yes",
+      "case_size": "mid_tower_glass",
+      "avoid_brands": []
+    }
+  },
+  {
+    "budget_brl": 3300,
+    "price_band": "entry",
+    "use_cases": [
+      "gaming"
+    ],
+    "targets": [
+      "gta_v",
+      "valorant"
+    ],
+    "free_text": null,
+    "resolution": "1080p",
+    "target_fps": 120,
+    "risk_tier": "max_performance",
+    "preferences": {
+      "rgb": "indifferent",
+      "case_size": "any",
+      "avoid_brands": []
+    }
+  },
+  {
+    "budget_brl": 10200,
+    "price_band": "advanced",
+    "use_cases": [
+      "content_creation",
+      "gaming"
+    ],
+    "targets": [
+      "davinci_resolve",
+      "cyberpunk_2077"
+    ],
+    "free_text": null,
+    "resolution": "1440p",
+    "target_fps": 100,
+    "risk_tier": "zero_headache",
+    "preferences": {
+      "rgb": "indifferent",
+      "case_size": "any",
+      "avoid_brands": []
+    }
+  },
+  {
+    "budget_brl": null,
+    "price_band": "enthusiast",
+    "use_cases": [
+      "development",
+      "gaming"
+    ],
+    "targets": [
+      "docker_ide",
+      "elden_ring"
+    ],
+    "free_text": null,
+    "resolution": "4k",
+    "target_fps": null,
+    "risk_tier": "zero_headache",
+    "preferences": {
+      "rgb": "indifferent",
+      "case_size": "any",
+      "avoid_brands": []
+    }
+  }
+]

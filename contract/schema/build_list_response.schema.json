@@ -1,0 +1,141 @@
+{
+  "$comment": "AUTO-GENERATED FROM backend/app/contract/ — DO NOT EDIT MANUALLY. contract_version=1.0.0",
+  "$defs": {
+    "BuildSummary": {
+      "additionalProperties": false,
+      "description": "Lightweight saved build representation for history lists.",
+      "properties": {
+        "contract_version": {
+          "description": "Snapshot contract version.",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Creation timestamp (UTC).",
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "description": "Build UUID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "is_legacy_contract": {
+          "default": false,
+          "description": "True if stored contract is older.",
+          "title": "Is Legacy Contract",
+          "type": "boolean"
+        },
+        "key_parts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Summary map of main component names by slot.",
+          "propertyNames": {
+            "$ref": "#/$defs/Slot"
+          },
+          "title": "Key Parts",
+          "type": "object"
+        },
+        "price_band": {
+          "$ref": "#/$defs/PriceBand",
+          "description": "Build price band."
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "description": "Build risk tier."
+        },
+        "title": {
+          "description": "Build title.",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "created_at",
+        "risk_tier",
+        "price_band",
+        "contract_version"
+      ],
+      "title": "BuildSummary",
+      "type": "object"
+    },
+    "PriceBand": {
+      "description": "Relative budget tier (replaces volatile real-time prices).",
+      "enum": [
+        "entry",
+        "mainstream",
+        "advanced",
+        "enthusiast"
+      ],
+      "title": "PriceBand",
+      "type": "string"
+    },
+    "RiskTier": {
+      "description": "User risk tolerance profile governing brands, stores, and warranty.",
+      "enum": [
+        "max_performance",
+        "balanced",
+        "zero_headache"
+      ],
+      "title": "RiskTier",
+      "type": "string"
+    },
+    "Slot": {
+      "description": "Canonical PC component slots in the SpecForge domain.",
+      "enum": [
+        "case",
+        "motherboard",
+        "cpu",
+        "cpu_cooler",
+        "ram",
+        "storage",
+        "gpu",
+        "psu"
+      ],
+      "title": "Slot",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Paginated response of saved build summaries.",
+  "properties": {
+    "items": {
+      "description": "Saved build summaries.",
+      "items": {
+        "$ref": "#/$defs/BuildSummary"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "limit": {
+      "description": "Page size.",
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "description": "Page offset.",
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "total": {
+      "description": "Total number of saved builds.",
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items",
+    "total",
+    "limit",
+    "offset"
+  ],
+  "title": "BuildListResponse",
+  "type": "object"
+}

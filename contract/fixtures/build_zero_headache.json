@@ -1,0 +1,604 @@
+{
+  "contract_version": "1.0.0",
+  "build_id": null,
+  "session_id": null,
+  "intake": {
+    "budget_brl": 10200,
+    "price_band": "advanced",
+    "use_cases": [
+      "content_creation",
+      "gaming"
+    ],
+    "targets": [
+      "davinci_resolve",
+      "cyberpunk_2077"
+    ],
+    "free_text": null,
+    "resolution": "1440p",
+    "target_fps": 100,
+    "risk_tier": "zero_headache",
+    "preferences": {
+      "rgb": "indifferent",
+      "case_size": "any",
+      "avoid_brands": []
+    }
+  },
+  "risk_tier": "zero_headache",
+  "price_band": "advanced",
+  "parts": [
+    {
+      "part": {
+        "id": "case-corsair-4000d-airflow",
+        "slot": "case",
+        "name": "Corsair 4000D Airflow Glass",
+        "brand": "Corsair",
+        "specs": {
+          "kind": "case",
+          "form_factors": [
+            "atx",
+            "matx",
+            "itx"
+          ],
+          "max_gpu_length_mm": 360,
+          "max_cooler_height_mm": 170,
+          "supported_radiators_mm": [
+            240,
+            280,
+            360
+          ]
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "mid_tower_glass",
+          "primary_color": "#1A2233",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#34D399",
+              "#22D3EE"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 453,
+            "height_mm": 466,
+            "width_mm": 230
+          }
+        },
+        "search_query": "Corsair 4000D Airflow"
+      },
+      "reason": "Acabamento premium, filtros fáceis de limpar e excelente ventilação com garantia nacional Corsair.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Corsair+4000D+Airflow",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Corsair+4000D+Airflow",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Corsair+4000D+Airflow",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Corsair+4000D+Airflow",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 1
+    },
+    {
+      "part": {
+        "id": "mb-asus-tuf-b650-plus",
+        "slot": "motherboard",
+        "name": "ASUS TUF Gaming B650-Plus WiFi",
+        "brand": "ASUS",
+        "specs": {
+          "kind": "motherboard",
+          "socket": "AM5",
+          "chipset": "B650",
+          "form_factor": "atx",
+          "ram_type": "DDR5",
+          "ram_slots": 4,
+          "max_ram_gb": 192,
+          "m2_slots": 3,
+          "vrm_tier": "high",
+          "supported_cpu_generations": [
+            "ryzen_7000",
+            "ryzen_9000"
+          ],
+          "bios_update_generations": [],
+          "ecc_registered_only": false
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "atx",
+          "primary_color": "#151C2C",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "ASUS TUF Gaming B650-Plus WiFi"
+      },
+      "reason": "Plataforma AM5 pronta para upgrades futuros, VRM robusto e 3 slots M.2 com garantia nacional.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/ASUS+TUF+Gaming+B650-Plus+WiFi",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=ASUS+TUF+Gaming+B650-Plus+WiFi",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=ASUS+TUF+Gaming+B650-Plus+WiFi",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=ASUS+TUF+Gaming+B650-Plus+WiFi",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 2
+    },
+    {
+      "part": {
+        "id": "cpu-ryzen-7-7700",
+        "slot": "cpu",
+        "name": "AMD Ryzen 7 7700",
+        "brand": "AMD",
+        "specs": {
+          "kind": "cpu",
+          "socket": "AM5",
+          "cores": 8,
+          "threads": 16,
+          "tdp_w": 65,
+          "integrated_gpu": true,
+          "generation": "ryzen_7000",
+          "single_core_score": 132,
+          "multi_core_score": 138,
+          "requires_ecc_registered": false
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "standard",
+          "primary_color": "#94A3B8",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "AMD Ryzen 7 7700"
+      },
+      "reason": "8 núcleos eficientes para edição de vídeo e jogos em 1440p com baixíssimo aquecimento.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/AMD+Ryzen+7+7700",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=AMD+Ryzen+7+7700",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=AMD+Ryzen+7+7700",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=AMD+Ryzen+7+7700",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 3
+    },
+    {
+      "part": {
+        "id": "cooler-corsair-h100-240",
+        "slot": "cpu_cooler",
+        "name": "Corsair H100 RGB 240mm",
+        "brand": "Corsair",
+        "specs": {
+          "kind": "cpu_cooler",
+          "cooler_type": "liquid",
+          "max_tdp_w": 250,
+          "height_mm": null,
+          "radiator_mm": 240,
+          "supported_sockets": [
+            "AM4",
+            "AM5",
+            "LGA1700"
+          ]
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "water_240",
+          "primary_color": "#1E293B",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": true,
+            "mode": "breathing",
+            "palette": [
+              "#34D399",
+              "#22D3EE"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 277,
+            "height_mm": null,
+            "width_mm": null
+          }
+        },
+        "search_query": "Corsair H100 240mm"
+      },
+      "reason": "Water cooler de 240 mm silencioso e de marca consolidada para longas sessões de renderização.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Corsair+H100+240mm",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Corsair+H100+240mm",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Corsair+H100+240mm",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Corsair+H100+240mm",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 4
+    },
+    {
+      "part": {
+        "id": "ram-corsair-vengeance-32gb-ddr5",
+        "slot": "ram",
+        "name": "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz",
+        "brand": "Corsair",
+        "specs": {
+          "kind": "ram",
+          "ram_type": "DDR5",
+          "capacity_gb": 32,
+          "sticks": 2,
+          "speed_mhz": 6000,
+          "ecc_registered": false
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "heatspreader",
+          "primary_color": "#1E293B",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Corsair Vengeance 32GB 2x16 DDR5 6000"
+      },
+      "reason": "32 GB DDR5 em dual-channel oferecem fluidez em timelines do DaVinci Resolve e multitarefa pesada.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Corsair+Vengeance+32GB+2x16+DDR5+6000",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Corsair+Vengeance+32GB+2x16+DDR5+6000",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Corsair+Vengeance+32GB+2x16+DDR5+6000",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Corsair+Vengeance+32GB+2x16+DDR5+6000",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 5
+    },
+    {
+      "part": {
+        "id": "ssd-wd-black-sn850x-2tb",
+        "slot": "storage",
+        "name": "WD_BLACK SN850X 2TB NVMe PCIe 4.0",
+        "brand": "Western Digital",
+        "specs": {
+          "kind": "storage",
+          "interface": "nvme_pcie4",
+          "capacity_gb": 2000,
+          "has_dram": true,
+          "has_hmb": false,
+          "tbw": 1200
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "zero_headache",
+          "balanced"
+        ],
+        "visual_style": {
+          "variant": "m2",
+          "primary_color": "#151C2C",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "WD Black SN850X 2TB"
+      },
+      "reason": "SSD com cache DRAM e alta durabilidade (1200 TBW), ideal para arquivos grandes de vídeo.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/WD+Black+SN850X+2TB",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=WD+Black+SN850X+2TB",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=WD+Black+SN850X+2TB",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=WD+Black+SN850X+2TB",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 6
+    },
+    {
+      "part": {
+        "id": "gpu-rtx-4070-super-triple",
+        "slot": "gpu",
+        "name": "NVIDIA GeForce RTX 4070 Super 12GB Triple",
+        "brand": "ASUS",
+        "specs": {
+          "kind": "gpu",
+          "vram_gb": 12,
+          "tdp_w": 220,
+          "length_mm": 301,
+          "power_connectors": [
+            "12vhpwr"
+          ],
+          "performance_score": 148
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "triple_fan",
+          "primary_color": "#1E293B",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#34D399",
+              "#22D3EE"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 301,
+            "height_mm": 134,
+            "width_mm": 58
+          }
+        },
+        "search_query": "ASUS RTX 4070 Super 12GB"
+      },
+      "reason": "12 GB de VRAM com aceleradores NVENC/CUDA excelentes tanto para DaVinci Resolve quanto para 1440p.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/ASUS+RTX+4070+Super+12GB",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=ASUS+RTX+4070+Super+12GB",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=ASUS+RTX+4070+Super+12GB",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=ASUS+RTX+4070+Super+12GB",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 7
+    },
+    {
+      "part": {
+        "id": "psu-corsair-rm750e",
+        "slot": "psu",
+        "name": "Corsair RM750e 750W 80 Plus Gold Modular",
+        "brand": "Corsair",
+        "specs": {
+          "kind": "psu",
+          "wattage_w": 750,
+          "efficiency": "80 Plus Gold",
+          "quality_tier": "A",
+          "modular": true,
+          "pcie_8pin_count": 3,
+          "has_12vhpwr": true
+        },
+        "price_band": "advanced",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "modular",
+          "primary_color": "#1A2233",
+          "accent_color": "#34D399",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Corsair RM750e 750W Gold"
+      },
+      "reason": "Fonte Tier A full-modular com cabo nativo 12VHPWR e garantia nacional estendida.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Corsair+RM750e+750W+Gold",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Corsair+RM750e+750W+Gold",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Corsair+RM750e+750W+Gold",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Corsair+RM750e+750W+Gold",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 8
+    }
+  ],
+  "alerts": [],
+  "requirement_fits": [
+    {
+      "target_id": "davinci_resolve",
+      "target_name": "DaVinci Resolve",
+      "status": "exceeds",
+      "notes": "32 GB DDR5, SSD DRAM 2 TB e RTX 4070 Super superam o recomendado para 4K."
+    },
+    {
+      "target_id": "cyberpunk_2077",
+      "target_name": "Cyberpunk 2077",
+      "status": "exceeds",
+      "notes": "Excelente folga em 1440p com qualidade alta."
+    }
+  ],
+  "bottleneck_summary": "Plataforma AM5 + RTX 4070 Super extremamente equilibrada para 1440p e criação profissional.",
+  "summary": "Configuração Sem Dor de Cabeça com 100% de marcas Tier 1, garantia nacional e lojas tradicionais brasileiras.",
+  "alternatives": [],
+  "assistant": {
+    "mascot_state": "presenting_part",
+    "message": "Tudo em marcas Tier 1 com garantia nacional! Vamos ver sua estação avançada ganhar forma.",
+    "cues": [
+      {
+        "at_slot": "case",
+        "state": "presenting_part",
+        "message": "Corsair 4000D Airflow pronto na bancada."
+      },
+      {
+        "at_slot": "motherboard",
+        "state": "presenting_part",
+        "message": "ASUS TUF B650 AM5 garantindo longevidade para upgrades."
+      },
+      {
+        "at_slot": "cpu",
+        "state": "presenting_part",
+        "message": "Ryzen 7 7700 trazendo 8 núcleos super eficientes."
+      },
+      {
+        "at_slot": "cpu_cooler",
+        "state": "presenting_part",
+        "message": "Water cooler 240 mm instalado no topo do gabinete."
+      },
+      {
+        "at_slot": "ram",
+        "state": "presenting_part",
+        "message": "32 GB DDR5 para edição pesada sem engasgos."
+      },
+      {
+        "at_slot": "storage",
+        "state": "presenting_part",
+        "message": "WD_BLACK SN850X 2 TB com DRAM para projetos grandes."
+      },
+      {
+        "at_slot": "gpu",
+        "state": "presenting_part",
+        "message": "RTX 4070 Super triple-fan encaixada com folga."
+      },
+      {
+        "at_slot": "psu",
+        "state": "presenting_part",
+        "message": "Corsair RM750e Gold modular com cabo nativo 12VHPWR."
+      },
+      {
+        "at_slot": null,
+        "state": "completed",
+        "message": "Montagem concluída sem nenhum ponto crítico!"
+      }
+    ]
+  },
+  "ai_fallback": false
+}
