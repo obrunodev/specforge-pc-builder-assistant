@@ -1,0 +1,103 @@
+last_reviewed: 2026-12-04
+profiles:
+  max_performance:
+    label: Máximo Desempenho
+    description: >
+      Prioriza o maior desempenho bruto possível no orçamento, aceitando marcas de entrada,
+      kits Xeon/X99 e importação (AliExpress), sempre com avisos claros de risco.
+    pros:
+      - Maior desempenho bruto por real investido
+      - Acesso a kits Xeon/X99 e opções de importação
+    cons:
+      - Garantia reduzida ou internacional em peças importadas
+      - Possível incidência de taxas de importação e prazo de entrega maior
+    allowed_stores:
+      - kabum
+      - pichau
+      - terabyte
+      - amazon
+      - aliexpress
+    allowed_brand_tiers:
+      - premium
+      - established
+      - value
+      - white_label
+    critical_slots: []
+    critical_slot_brand_tiers:
+      - premium
+      - established
+      - value
+      - white_label
+    min_psu_quality_tiers:
+      - A
+      - B
+      - C
+    require_national_warranty: false
+
+  balanced:
+    label: Equilibrado
+    description: >
+      Combina excelente custo-benefício com marcas consolidadas nos componentes críticos
+      (fonte, placa-mãe e SSD) e lojas brasileiras confiáveis.
+    pros:
+      - Ótimo equilíbrio entre desempenho e confiabilidade
+      - Fonte, placa-mãe e SSD restritos a marcas consolidadas
+      - Compras em lojas nacionais com entrega rápida
+    cons:
+      - Menos agressivo em custo bruto do que kits importados
+    allowed_stores:
+      - kabum
+      - pichau
+      - terabyte
+      - amazon
+    allowed_brand_tiers:
+      - premium
+      - established
+      - value
+    critical_slots:
+      - psu
+      - motherboard
+      - storage
+    critical_slot_brand_tiers:
+      - premium
+      - established
+    min_psu_quality_tiers:
+      - A
+      - B
+    require_national_warranty: false
+
+  zero_headache:
+    label: Sem Dor de Cabeça
+    description: >
+      Apenas marcas consolidadas ou premium, garantia nacional em todas as peças e
+      lojas brasileiras tradicionais para máxima tranquilidade no pós-venda.
+    pros:
+      - 100% marcas estabelecidas ou premium com garantia nacional
+      - Zero importação, taxas inesperadas ou peças white-label
+      - RMA nacional simplificado
+    cons:
+      - Menor margem de economia extrema em comparação a opções importadas
+    allowed_stores:
+      - kabum
+      - pichau
+      - terabyte
+      - amazon
+    allowed_brand_tiers:
+      - premium
+      - established
+    critical_slots:
+      - case
+      - motherboard
+      - cpu
+      - cpu_cooler
+      - ram
+      - storage
+      - gpu
+      - psu
+    critical_slot_brand_tiers:
+      - premium
+      - established
+    min_psu_quality_tiers:
+      - A
+      - B
+    require_national_warranty: true
