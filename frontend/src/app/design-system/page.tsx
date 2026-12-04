@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { designTokens } from "@/styles/tokens.generated";
+import { ComponentShowcase } from "./ComponentShowcase";
 
 export const dynamic = "force-dynamic";
 
@@ -226,6 +227,8 @@ export default function DesignSystemPage() {
           </div>
         </div>
       </section>
+
+      <ComponentShowcase />
     </div>
   );
 }
