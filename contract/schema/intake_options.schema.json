@@ -1,0 +1,279 @@
+{
+  "$comment": "AUTO-GENERATED FROM backend/app/contract/ — DO NOT EDIT MANUALLY. contract_version=1.0.0",
+  "$defs": {
+    "PriceBand": {
+      "description": "Relative budget tier (replaces volatile real-time prices).",
+      "enum": [
+        "entry",
+        "mainstream",
+        "advanced",
+        "enthusiast"
+      ],
+      "title": "PriceBand",
+      "type": "string"
+    },
+    "PriceBandRange": {
+      "additionalProperties": false,
+      "description": "Indicative BRL budget range for a price band.",
+      "properties": {
+        "description": {
+          "description": "Typical profile description in PT-BR.",
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/PriceBand",
+          "description": "Canonical price band id."
+        },
+        "label": {
+          "description": "Display title in PT-BR.",
+          "title": "Label",
+          "type": "string"
+        },
+        "max_brl": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Approximate upper bound in BRL.",
+          "title": "Max Brl"
+        },
+        "min_brl": {
+          "description": "Approximate lower bound in BRL.",
+          "minimum": 0,
+          "title": "Min Brl",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "min_brl",
+        "description"
+      ],
+      "title": "PriceBandRange",
+      "type": "object"
+    },
+    "Resolution": {
+      "description": "Target gaming/display resolution.",
+      "enum": [
+        "1080p",
+        "1440p",
+        "4k"
+      ],
+      "title": "Resolution",
+      "type": "string"
+    },
+    "RiskTier": {
+      "description": "User risk tolerance profile governing brands, stores, and warranty.",
+      "enum": [
+        "max_performance",
+        "balanced",
+        "zero_headache"
+      ],
+      "title": "RiskTier",
+      "type": "string"
+    },
+    "RiskTierOption": {
+      "additionalProperties": false,
+      "description": "Descriptive option for a risk profile presented in the wizard.",
+      "properties": {
+        "allowed_stores": {
+          "description": "Stores enabled for this tier.",
+          "items": {
+            "$ref": "#/$defs/Store"
+          },
+          "title": "Allowed Stores",
+          "type": "array"
+        },
+        "cons": {
+          "description": "Key trade-offs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cons",
+          "type": "array"
+        },
+        "description": {
+          "description": "Short explanation in PT-BR.",
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/RiskTier",
+          "description": "Canonical risk tier id."
+        },
+        "label": {
+          "description": "Display title in PT-BR.",
+          "title": "Label",
+          "type": "string"
+        },
+        "pros": {
+          "description": "Key advantages.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pros",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "description",
+        "pros",
+        "cons",
+        "allowed_stores"
+      ],
+      "title": "RiskTierOption",
+      "type": "object"
+    },
+    "Store": {
+      "description": "Supported online retailers for search link generation.",
+      "enum": [
+        "kabum",
+        "pichau",
+        "terabyte",
+        "aliexpress",
+        "amazon"
+      ],
+      "title": "Store",
+      "type": "string"
+    },
+    "TargetOption": {
+      "additionalProperties": false,
+      "description": "Selectable game or software option from the requirements catalog.",
+      "properties": {
+        "category": {
+          "description": "Target category.",
+          "enum": [
+            "game",
+            "software"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "id": {
+          "description": "Canonical requirement target id.",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name.",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "title": "TargetOption",
+      "type": "object"
+    },
+    "UseCase": {
+      "description": "Primary workload categories for PC recommendations.",
+      "enum": [
+        "gaming",
+        "productivity",
+        "content_creation",
+        "development",
+        "general"
+      ],
+      "title": "UseCase",
+      "type": "string"
+    },
+    "UseCaseOption": {
+      "additionalProperties": false,
+      "description": "Selectable workload option.",
+      "properties": {
+        "description": {
+          "description": "Short workload description.",
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/UseCase",
+          "description": "Canonical use case id."
+        },
+        "label": {
+          "description": "Display title in PT-BR.",
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "description"
+      ],
+      "title": "UseCaseOption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Metadata returned by GET /api/v1/intake/options to populate the assistant UI.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0.0",
+      "description": "Contract semver.",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "price_bands": {
+      "description": "Indicative budget bands in BRL.",
+      "items": {
+        "$ref": "#/$defs/PriceBandRange"
+      },
+      "title": "Price Bands",
+      "type": "array"
+    },
+    "resolutions": {
+      "description": "Supported gaming resolutions.",
+      "items": {
+        "$ref": "#/$defs/Resolution"
+      },
+      "title": "Resolutions",
+      "type": "array"
+    },
+    "risk_tiers": {
+      "description": "Available risk profiles.",
+      "items": {
+        "$ref": "#/$defs/RiskTierOption"
+      },
+      "title": "Risk Tiers",
+      "type": "array"
+    },
+    "targets": {
+      "description": "Available games and applications.",
+      "items": {
+        "$ref": "#/$defs/TargetOption"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "use_cases": {
+      "description": "Available workload options.",
+      "items": {
+        "$ref": "#/$defs/UseCaseOption"
+      },
+      "title": "Use Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "risk_tiers",
+    "price_bands",
+    "use_cases",
+    "resolutions",
+    "targets"
+  ],
+  "title": "IntakeOptions",
+  "type": "object"
+}

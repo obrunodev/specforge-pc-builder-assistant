@@ -91,7 +91,10 @@ Cena 3D (R3F + GSAP) + Mascote Spark (Rive/SVG) + Painel de Peças
    - subir `CONTRACT_VERSION` (semver) quando houver mudança estrutural
    - atualizar o resumo do contrato nesta seção
 
-> **Nota de revisão programada:** Este arquivo será revisado na **issue #8** para incluir o resumo final completo dos modelos e endpoints do Contrato JSON v1.
+> **Resumo do Contrato JSON v1 (`CONTRACT_VERSION = "1.0.0"`):**
+> - **Enums (`backend/app/contract/enums.py`):** `Slot`, `RiskTier`, `PriceBand`, `UseCase`, `Resolution`, `MascotState`, `AlertKind`, `AlertSeverity`, `Store`, `RgbMode`, `RequirementFitStatus`, `BrandTier`.
+> - **Modelos principais (`backend/app/contract/models.py` e `specs.py`):** `BuildIntake`, `IntakeOptions`, `IntakeInterpretation`, `Part` (com `PartSpecs` discriminado por `slot` e `VisualStyle` com `variant` validado por `slot`), `BuildPart`, `SearchLink`, `Alert`, `RequirementFit`, `MascotCue`, `AssistantPayload`, `BuildRecommendation` (exatamente 1 peça por cada um dos 8 slots obrigatórios), `SavedBuild`, `BuildSummary`, `SessionHistory`, `LlmUsageStatus`, `ErrorResponse`.
+> - **Exportação:** `cd backend && uv run python -m app.contract.export` gera JSON Schemas em `contract/schema/`; fixtures validadas vivem em `contract/fixtures/`.
 
 ---
 

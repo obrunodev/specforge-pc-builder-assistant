@@ -1,0 +1,535 @@
+{
+  "contract_version": "1.0.0",
+  "build_id": null,
+  "session_id": null,
+  "intake": {
+    "budget_brl": 3300,
+    "price_band": "entry",
+    "use_cases": [
+      "gaming"
+    ],
+    "targets": [
+      "gta_v",
+      "valorant"
+    ],
+    "free_text": null,
+    "resolution": "1080p",
+    "target_fps": 120,
+    "risk_tier": "max_performance",
+    "preferences": {
+      "rgb": "indifferent",
+      "case_size": "any",
+      "avoid_brands": []
+    }
+  },
+  "risk_tier": "max_performance",
+  "price_band": "entry",
+  "parts": [
+    {
+      "part": {
+        "id": "case-pichau-apolo-compact",
+        "slot": "case",
+        "name": "Pichau Apolo Glass Compact",
+        "brand": "Pichau",
+        "specs": {
+          "kind": "case",
+          "form_factors": [
+            "matx",
+            "itx"
+          ],
+          "max_gpu_length_mm": 320,
+          "max_cooler_height_mm": 160,
+          "supported_radiators_mm": [
+            240
+          ]
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance",
+          "balanced"
+        ],
+        "visual_style": {
+          "variant": "compact_glass",
+          "primary_color": "#1A2233",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#FB7185",
+              "#F59E0B"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 360,
+            "height_mm": 400,
+            "width_mm": 205
+          }
+        },
+        "search_query": "Gabinete Pichau mATX vidro temperado"
+      },
+      "reason": "Gabinete compacto acessível com lateral de vidro que acomoda a placa mATX e GPU dual-fan.",
+      "search_links": [
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Gabinete+Pichau+mATX+vidro+temperado",
+          "label": "Pichau"
+        }
+      ],
+      "assembly_order": 1
+    },
+    {
+      "part": {
+        "id": "mb-machinist-x99-mr9a",
+        "slot": "motherboard",
+        "name": "Machinist X99-MR9A Pro",
+        "brand": "Machinist",
+        "specs": {
+          "kind": "motherboard",
+          "socket": "LGA2011-3",
+          "chipset": "X99",
+          "form_factor": "matx",
+          "ram_type": "DDR4",
+          "ram_slots": 4,
+          "max_ram_gb": 128,
+          "m2_slots": 1,
+          "vrm_tier": "entry",
+          "supported_cpu_generations": [
+            "xeon_v3",
+            "xeon_v4"
+          ],
+          "bios_update_generations": [],
+          "ecc_registered_only": true
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "matx",
+          "primary_color": "#151C2C",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Machinist X99 MR9A"
+      },
+      "reason": "Base econômica do kit Xeon para entregar muitos núcleos por um valor reduzido.",
+      "search_links": [
+        {
+          "store": "aliexpress",
+          "url": "https://pt.aliexpress.com/wholesale?SearchText=Machinist+X99+MR9A",
+          "label": "AliExpress"
+        }
+      ],
+      "assembly_order": 2
+    },
+    {
+      "part": {
+        "id": "cpu-xeon-e5-2680-v4",
+        "slot": "cpu",
+        "name": "Intel Xeon E5-2680 v4",
+        "brand": "Intel",
+        "specs": {
+          "kind": "cpu",
+          "socket": "LGA2011-3",
+          "cores": 14,
+          "threads": 28,
+          "tdp_w": 120,
+          "integrated_gpu": false,
+          "generation": "xeon_v4",
+          "single_core_score": 68,
+          "multi_core_score": 95,
+          "requires_ecc_registered": true
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "standard",
+          "primary_color": "#94A3B8",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Xeon E5 2680 v4"
+      },
+      "reason": "14 núcleos a preço muito baixo via importação, maximizando orçamento para a placa de vídeo.",
+      "search_links": [
+        {
+          "store": "aliexpress",
+          "url": "https://pt.aliexpress.com/wholesale?SearchText=Xeon+E5+2680+v4",
+          "label": "AliExpress"
+        }
+      ],
+      "assembly_order": 3
+    },
+    {
+      "part": {
+        "id": "cooler-rise-mode-z4",
+        "slot": "cpu_cooler",
+        "name": "Rise Mode Winter Air Tower",
+        "brand": "Rise Mode",
+        "specs": {
+          "kind": "cpu_cooler",
+          "cooler_type": "air",
+          "max_tdp_w": 150,
+          "height_mm": 148,
+          "radiator_mm": null,
+          "supported_sockets": [
+            "AM4",
+            "LGA1700",
+            "LGA2011-3"
+          ]
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "air_tower",
+          "primary_color": "#94A3B8",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#FB7185"
+            ]
+          },
+          "dimensions": {
+            "length_mm": null,
+            "height_mm": 148,
+            "width_mm": null
+          }
+        },
+        "search_query": "Cooler torre LGA 2011 Rise Mode"
+      },
+      "reason": "Suporta o soquete LGA2011-3 e dissipa os 120 W do Xeon com baixo custo.",
+      "search_links": [
+        {
+          "store": "aliexpress",
+          "url": "https://pt.aliexpress.com/wholesale?SearchText=Cooler+torre+LGA+2011+Rise+Mode",
+          "label": "AliExpress"
+        },
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Cooler+torre+LGA+2011+Rise+Mode",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Cooler+torre+LGA+2011+Rise+Mode",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Cooler+torre+LGA+2011+Rise+Mode",
+          "label": "Terabyte"
+        }
+      ],
+      "assembly_order": 4
+    },
+    {
+      "part": {
+        "id": "ram-kllisre-16gb-ecc-ddr4",
+        "slot": "ram",
+        "name": "Kllisre 16GB (2x8GB) DDR4 2666MHz ECC REG",
+        "brand": "Kllisre",
+        "specs": {
+          "kind": "ram",
+          "ram_type": "DDR4",
+          "capacity_gb": 16,
+          "sticks": 2,
+          "speed_mhz": 2666,
+          "ecc_registered": true
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "heatspreader",
+          "primary_color": "#1E293B",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Memoria DDR4 ECC 2x8GB X99"
+      },
+      "reason": "Memória ECC registrada compatível com a plataforma X99 a custo reduzido.",
+      "search_links": [
+        {
+          "store": "aliexpress",
+          "url": "https://pt.aliexpress.com/wholesale?SearchText=Memoria+DDR4+ECC+2x8GB+X99",
+          "label": "AliExpress"
+        }
+      ],
+      "assembly_order": 5
+    },
+    {
+      "part": {
+        "id": "ssd-kingspec-512gb-nvme",
+        "slot": "storage",
+        "name": "KingSpec 512GB NVMe PCIe 3.0",
+        "brand": "KingSpec",
+        "specs": {
+          "kind": "storage",
+          "interface": "nvme_pcie3",
+          "capacity_gb": 512,
+          "has_dram": false,
+          "has_hmb": true,
+          "tbw": 200
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "m2",
+          "primary_color": "#151C2C",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "KingSpec 512GB NVMe"
+      },
+      "reason": "SSD NVMe econômico para manter o sistema rápido dentro da faixa de entrada.",
+      "search_links": [
+        {
+          "store": "aliexpress",
+          "url": "https://pt.aliexpress.com/wholesale?SearchText=KingSpec+512GB+NVMe",
+          "label": "AliExpress"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=KingSpec+512GB+NVMe",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 6
+    },
+    {
+      "part": {
+        "id": "gpu-rx-6600-8gb",
+        "slot": "gpu",
+        "name": "AMD Radeon RX 6600 8GB Dual",
+        "brand": "ASRock",
+        "specs": {
+          "kind": "gpu",
+          "vram_gb": 8,
+          "tdp_w": 132,
+          "length_mm": 240,
+          "power_connectors": [
+            "8pin"
+          ],
+          "performance_score": 86
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance",
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "dual_fan",
+          "primary_color": "#1E293B",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": {
+            "length_mm": 240,
+            "height_mm": 125,
+            "width_mm": 42
+          }
+        },
+        "search_query": "RX 6600 8GB"
+      },
+      "reason": "Um dos melhores custos por desempenho em 1080p para quem quer jogar gastando menos.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/RX+6600+8GB",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=RX+6600+8GB",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=RX+6600+8GB",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=RX+6600+8GB",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 7
+    },
+    {
+      "part": {
+        "id": "psu-gamemax-gp550",
+        "slot": "psu",
+        "name": "Gamemax GP550 550W 80 Plus Bronze",
+        "brand": "Gamemax",
+        "specs": {
+          "kind": "psu",
+          "wattage_w": 550,
+          "efficiency": "80 Plus Bronze",
+          "quality_tier": "C",
+          "modular": false,
+          "pcie_8pin_count": 2,
+          "has_12vhpwr": false
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance"
+        ],
+        "visual_style": {
+          "variant": "standard",
+          "primary_color": "#1A2233",
+          "accent_color": "#FB7185",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Fonte 550W 80 Plus Bronze"
+      },
+      "reason": "Atende ao consumo do kit Xeon + RX 6600 dentro do orçamento apertado.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Fonte+550W+80+Plus+Bronze",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Fonte+550W+80+Plus+Bronze",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Fonte+550W+80+Plus+Bronze",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Fonte+550W+80+Plus+Bronze",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 8
+    }
+  ],
+  "alerts": [
+    {
+      "id": "risk_xeon_x99_import",
+      "kind": "risk",
+      "severity": "warning",
+      "title": "Kit Xeon/X99 importado: atenção à garantia e tributação",
+      "message": "Placa X99, Xeon e memória ECC vêm normalmente de importação, sem garantia nacional e sujeitos a taxas e prazo maior.",
+      "related_slots": [
+        "motherboard",
+        "cpu",
+        "ram"
+      ],
+      "suggestion": "Se preferir garantia nacional e plataforma atual, mude para o perfil Equilibrado."
+    }
+  ],
+  "requirement_fits": [
+    {
+      "target_id": "gta_v",
+      "target_name": "Grand Theft Auto V",
+      "status": "exceeds",
+      "notes": "Estimativa acima do recomendado em 1080p."
+    },
+    {
+      "target_id": "valorant",
+      "target_name": "Valorant",
+      "status": "exceeds",
+      "notes": "Roda com folga em 1080p, limitado apenas pelo single-core do Xeon em taxas muito altas."
+    }
+  ],
+  "bottleneck_summary": "Ótimo foco em GPU para a faixa de entrada; em jogos muito dependentes de single-core, o Xeon pode limitar taxas extremas de FPS.",
+  "summary": "Configuração de entrada focada em máximo desempenho por real usando kit Xeon/X99 aliado à RX 6600.",
+  "alternatives": [],
+  "assistant": {
+    "mascot_state": "warning_risk",
+    "message": "Montei uma opção bem forte para o seu orçamento, mas há pontos de risco de importação para ficar de olho.",
+    "cues": [
+      {
+        "at_slot": "case",
+        "state": "presenting_part",
+        "message": "Gabinete compacto de vidro para começar a montagem."
+      },
+      {
+        "at_slot": "motherboard",
+        "state": "warning_risk",
+        "message": "Atenção: placa X99 importada tem ótimo preço, mas sem garantia nacional."
+      },
+      {
+        "at_slot": "cpu",
+        "state": "warning_risk",
+        "message": "Xeon E5-2680 v4 entrega 14 núcleos, porém depende de compra internacional."
+      },
+      {
+        "at_slot": "cpu_cooler",
+        "state": "presenting_part",
+        "message": "Cooler torre compatível com LGA2011-3 instalado."
+      },
+      {
+        "at_slot": "ram",
+        "state": "warning_risk",
+        "message": "Memória ECC registrada específica para X99."
+      },
+      {
+        "at_slot": "storage",
+        "state": "presenting_part",
+        "message": "SSD NVMe de 512 GB posicionado na placa-mãe."
+      },
+      {
+        "at_slot": "gpu",
+        "state": "presenting_part",
+        "message": "RX 6600 8 GB trazendo o gás principal para 1080p."
+      },
+      {
+        "at_slot": "psu",
+        "state": "presenting_part",
+        "message": "Fonte de 550 W finalizando a energia do sistema."
+      },
+      {
+        "at_slot": null,
+        "state": "completed",
+        "message": "Build pronta! Confira os avisos de garantia antes de comprar."
+      }
+    ]
+  },
+  "ai_fallback": false
+}

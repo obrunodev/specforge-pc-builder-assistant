@@ -1,0 +1,620 @@
+{
+  "contract_version": "1.0.0",
+  "build_id": null,
+  "session_id": null,
+  "intake": {
+    "budget_brl": 5200,
+    "price_band": "mainstream",
+    "use_cases": [
+      "gaming"
+    ],
+    "targets": [
+      "cs2",
+      "cyberpunk_2077"
+    ],
+    "free_text": null,
+    "resolution": "1080p",
+    "target_fps": 144,
+    "risk_tier": "balanced",
+    "preferences": {
+      "rgb": "yes",
+      "case_size": "mid_tower_glass",
+      "avoid_brands": []
+    }
+  },
+  "risk_tier": "balanced",
+  "price_band": "mainstream",
+  "parts": [
+    {
+      "part": {
+        "id": "case-montech-air-903",
+        "slot": "case",
+        "name": "Montech Air 903 Base Glass",
+        "brand": "Montech",
+        "specs": {
+          "kind": "case",
+          "form_factors": [
+            "atx",
+            "matx",
+            "itx"
+          ],
+          "max_gpu_length_mm": 400,
+          "max_cooler_height_mm": 180,
+          "supported_radiators_mm": [
+            240,
+            360
+          ]
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "max_performance",
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "mid_tower_glass",
+          "primary_color": "#1A2233",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#38BDF8",
+              "#22D3EE"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 440,
+            "height_mm": 460,
+            "width_mm": 215
+          }
+        },
+        "search_query": "Montech Air 903"
+      },
+      "reason": "Frente mesh com ótimo fluxo de ar e espaço interno amplo para futuros upgrades de placa de vídeo.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Montech+Air+903",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Montech+Air+903",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Montech+Air+903",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Montech+Air+903",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 1
+    },
+    {
+      "part": {
+        "id": "mb-msi-b550m-pro-vdh",
+        "slot": "motherboard",
+        "name": "MSI B550M Pro-VDH WiFi",
+        "brand": "MSI",
+        "specs": {
+          "kind": "motherboard",
+          "socket": "AM4",
+          "chipset": "B550",
+          "form_factor": "matx",
+          "ram_type": "DDR4",
+          "ram_slots": 4,
+          "max_ram_gb": 128,
+          "m2_slots": 2,
+          "vrm_tier": "mid",
+          "supported_cpu_generations": [
+            "ryzen_3000",
+            "ryzen_5000"
+          ],
+          "bios_update_generations": [],
+          "ecc_registered_only": false
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "matx",
+          "primary_color": "#151C2C",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "MSI B550M Pro-VDH WiFi"
+      },
+      "reason": "Circuito de energia (VRM) confiável, 4 slots de memória, Wi-Fi integrado e dois slots M.2 para expansão.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/MSI+B550M+Pro-VDH+WiFi",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=MSI+B550M+Pro-VDH+WiFi",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=MSI+B550M+Pro-VDH+WiFi",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=MSI+B550M+Pro-VDH+WiFi",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 2
+    },
+    {
+      "part": {
+        "id": "cpu-ryzen-5-5600",
+        "slot": "cpu",
+        "name": "AMD Ryzen 5 5600",
+        "brand": "AMD",
+        "specs": {
+          "kind": "cpu",
+          "socket": "AM4",
+          "cores": 6,
+          "threads": 12,
+          "tdp_w": 65,
+          "integrated_gpu": false,
+          "generation": "ryzen_5000",
+          "single_core_score": 96,
+          "multi_core_score": 90,
+          "requires_ecc_registered": false
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "max_performance",
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "standard",
+          "primary_color": "#94A3B8",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "AMD Ryzen 5 5600"
+      },
+      "reason": "Excelente desempenho por núcleo para jogos competitivos em 1080p, consumindo apenas 65 W.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/AMD+Ryzen+5+5600",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=AMD+Ryzen+5+5600",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=AMD+Ryzen+5+5600",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=AMD+Ryzen+5+5600",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 3
+    },
+    {
+      "part": {
+        "id": "cooler-deepcool-ag400",
+        "slot": "cpu_cooler",
+        "name": "DeepCool AG400",
+        "brand": "DeepCool",
+        "specs": {
+          "kind": "cpu_cooler",
+          "cooler_type": "air",
+          "max_tdp_w": 220,
+          "height_mm": 150,
+          "radiator_mm": null,
+          "supported_sockets": [
+            "AM4",
+            "AM5",
+            "LGA1700"
+          ]
+        },
+        "price_band": "entry",
+        "risk_tiers": [
+          "max_performance",
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "air_tower",
+          "primary_color": "#94A3B8",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#38BDF8"
+            ]
+          },
+          "dimensions": {
+            "length_mm": null,
+            "height_mm": 150,
+            "width_mm": null
+          }
+        },
+        "search_query": "DeepCool AG400"
+      },
+      "reason": "Mantém o Ryzen 5 5600 frio e silencioso com enorme folga térmica em relação aos 65 W de TDP.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/DeepCool+AG400",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=DeepCool+AG400",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=DeepCool+AG400",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=DeepCool+AG400",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 4
+    },
+    {
+      "part": {
+        "id": "ram-kingston-fury-16gb-3200",
+        "slot": "ram",
+        "name": "Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz",
+        "brand": "Kingston",
+        "specs": {
+          "kind": "ram",
+          "ram_type": "DDR4",
+          "capacity_gb": 16,
+          "sticks": 2,
+          "speed_mhz": 3200,
+          "ecc_registered": false
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "rgb",
+          "primary_color": "#1E293B",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": true,
+            "mode": "breathing",
+            "palette": [
+              "#38BDF8",
+              "#22D3EE"
+            ]
+          },
+          "dimensions": null
+        },
+        "search_query": "Kingston Fury Beast 16GB 2x8 DDR4 3200"
+      },
+      "reason": "Kit em dual-channel (2x8 GB) essencial para estabilidade de frames em jogos modernos.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Kingston+Fury+Beast+16GB+2x8+DDR4+3200",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Kingston+Fury+Beast+16GB+2x8+DDR4+3200",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Kingston+Fury+Beast+16GB+2x8+DDR4+3200",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Kingston+Fury+Beast+16GB+2x8+DDR4+3200",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 5
+    },
+    {
+      "part": {
+        "id": "ssd-kingston-nv2-1tb",
+        "slot": "storage",
+        "name": "Kingston NV3 1TB NVMe PCIe 4.0",
+        "brand": "Kingston",
+        "specs": {
+          "kind": "storage",
+          "interface": "nvme_pcie4",
+          "capacity_gb": 1000,
+          "has_dram": false,
+          "has_hmb": true,
+          "tbw": 320
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "m2",
+          "primary_color": "#151C2C",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "Kingston NV3 1TB NVMe"
+      },
+      "reason": "1 TB NVMe PCIe 4.0 garante carregamentos rápidos e espaço folgado para sistema e jogos pesados.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/Kingston+NV3+1TB+NVMe",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=Kingston+NV3+1TB+NVMe",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=Kingston+NV3+1TB+NVMe",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=Kingston+NV3+1TB+NVMe",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 6
+    },
+    {
+      "part": {
+        "id": "gpu-rtx-4060-dual",
+        "slot": "gpu",
+        "name": "NVIDIA GeForce RTX 4060 8GB Dual",
+        "brand": "ASUS",
+        "specs": {
+          "kind": "gpu",
+          "vram_gb": 8,
+          "tdp_w": 115,
+          "length_mm": 227,
+          "power_connectors": [
+            "8pin"
+          ],
+          "performance_score": 105
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "dual_fan",
+          "primary_color": "#1E293B",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": true,
+            "mode": "static",
+            "palette": [
+              "#38BDF8"
+            ]
+          },
+          "dimensions": {
+            "length_mm": 227,
+            "height_mm": 123,
+            "width_mm": 49
+          }
+        },
+        "search_query": "RTX 4060 8GB Dual"
+      },
+      "reason": "Entrega ótima performance em 1080p com baixo consumo energético e recursos modernos como DLSS.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/RTX+4060+8GB+Dual",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=RTX+4060+8GB+Dual",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=RTX+4060+8GB+Dual",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=RTX+4060+8GB+Dual",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 7
+    },
+    {
+      "part": {
+        "id": "psu-msi-mag-a650bn",
+        "slot": "psu",
+        "name": "MSI MAG A650BN 650W 80 Plus Bronze",
+        "brand": "MSI",
+        "specs": {
+          "kind": "psu",
+          "wattage_w": 650,
+          "efficiency": "80 Plus Bronze",
+          "quality_tier": "B",
+          "modular": false,
+          "pcie_8pin_count": 2,
+          "has_12vhpwr": false
+        },
+        "price_band": "mainstream",
+        "risk_tiers": [
+          "balanced",
+          "zero_headache"
+        ],
+        "visual_style": {
+          "variant": "standard",
+          "primary_color": "#1A2233",
+          "accent_color": "#38BDF8",
+          "rgb": {
+            "enabled": false,
+            "mode": "off",
+            "palette": []
+          },
+          "dimensions": null
+        },
+        "search_query": "MSI MAG A650BN 650W"
+      },
+      "reason": "Fonte confiável de 650 W com boa margem de segurança para consumo atual e futuros upgrades.",
+      "search_links": [
+        {
+          "store": "kabum",
+          "url": "https://www.kabum.com.br/busca/MSI+MAG+A650BN+650W",
+          "label": "KaBuM!"
+        },
+        {
+          "store": "pichau",
+          "url": "https://www.pichau.com.br/search?q=MSI+MAG+A650BN+650W",
+          "label": "Pichau"
+        },
+        {
+          "store": "terabyte",
+          "url": "https://www.terabyteshop.com.br/busca?str=MSI+MAG+A650BN+650W",
+          "label": "Terabyte"
+        },
+        {
+          "store": "amazon",
+          "url": "https://www.amazon.com.br/s?k=MSI+MAG+A650BN+650W",
+          "label": "Amazon"
+        }
+      ],
+      "assembly_order": 8
+    }
+  ],
+  "alerts": [
+    {
+      "id": "compat_psu_insufficient",
+      "kind": "power",
+      "severity": "critical",
+      "title": "Fonte subdimensionada para o conjunto",
+      "message": "A potência estimada de pico excede a margem segura da fonte selecionada.",
+      "related_slots": [
+        "psu",
+        "gpu"
+      ],
+      "suggestion": "Escolha uma fonte de pelo menos 650 W com certificação 80 Plus Bronze ou Gold."
+    },
+    {
+      "id": "clearance_gpu_case",
+      "kind": "clearance",
+      "severity": "critical",
+      "title": "Comprimento da GPU excede o gabinete",
+      "message": "A placa de vídeo escolhida tem comprimento maior que o espaço livre informado pelo gabinete.",
+      "related_slots": [
+        "gpu",
+        "case"
+      ],
+      "suggestion": "Troque por um gabinete mid-tower com suporte a pelo menos 340 mm."
+    },
+    {
+      "id": "bottleneck_cpu_1080p",
+      "kind": "bottleneck",
+      "severity": "warning",
+      "title": "Possível gargalo de CPU em 1080p competitivo",
+      "message": "Em taxas muito altas de quadros, o processador pode limitar o potencial máximo da placa de vídeo.",
+      "related_slots": [
+        "cpu",
+        "gpu"
+      ],
+      "suggestion": "Considere subir um degrau de CPU ou jogar em 1440p."
+    }
+  ],
+  "requirement_fits": [
+    {
+      "target_id": "cs2",
+      "target_name": "Counter-Strike 2",
+      "status": "exceeds",
+      "notes": "Estimativa muito acima do recomendado em 1080p para partidas competitivas."
+    },
+    {
+      "target_id": "cyberpunk_2077",
+      "target_name": "Cyberpunk 2077",
+      "status": "meets_recommended",
+      "notes": "Atende ao nível recomendado em 1080p com qualidade alta."
+    }
+  ],
+  "bottleneck_summary": "Conjunto bem equilibrado para 1080p: Ryzen 5 5600 e RTX 4060 trabalham em sintonia sem limitação relevante.",
+  "summary": "Máquina intermediária equilibrada em marcas consolidadas, ideal para jogar em 1080p com folga térmica e tranquilidade.",
+  "alternatives": [
+    {
+      "id": "alt-rx-6750xt",
+      "label": "Foco em GPU",
+      "risk_tier": "balanced",
+      "price_band": "mainstream",
+      "highlight": "Prioriza mais VRAM (12 GB) para jogos AAA em 1440p.",
+      "key_parts": {
+        "cpu": "AMD Ryzen 5 5600",
+        "gpu": "AMD Radeon RX 6750 XT 12GB"
+      }
+    }
+  ],
+  "assistant": {
+    "mascot_state": "warning_risk",
+    "message": "Encontrei alertas críticos nesta configuração de teste — veja as sugestões antes de comprar.",
+    "cues": [
+      {
+        "at_slot": "gpu",
+        "state": "warning_risk",
+        "message": "Atenção: verifique o comprimento da GPU e a potência da fonte."
+      },
+      {
+        "at_slot": "psu",
+        "state": "warning_risk",
+        "message": "Fonte abaixo da margem recomendada para esta placa de vídeo."
+      }
+    ]
+  },
+  "ai_fallback": false
+}

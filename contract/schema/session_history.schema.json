@@ -1,0 +1,295 @@
+{
+  "$comment": "AUTO-GENERATED FROM backend/app/contract/ — DO NOT EDIT MANUALLY. contract_version=1.0.0",
+  "$defs": {
+    "BuildIntake": {
+      "additionalProperties": false,
+      "description": "Structured user requirements gathered by the assistant wizard.",
+      "properties": {
+        "budget_brl": {
+          "anyOf": [
+            {
+              "maximum": 50000,
+              "minimum": 1500,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Estimated budget in Brazilian Reais (BRL).",
+          "title": "Budget Brl"
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional natural language description.",
+          "title": "Free Text"
+        },
+        "preferences": {
+          "$ref": "#/$defs/BuildPreferences",
+          "description": "Optional user preferences."
+        },
+        "price_band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceBand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit price band (required when budget_brl is omitted)."
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target resolution when gaming is selected."
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "default": "balanced",
+          "description": "Selected risk tolerance profile."
+        },
+        "target_fps": {
+          "anyOf": [
+            {
+              "maximum": 360,
+              "minimum": 30,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target frame rate hint for gaming.",
+          "title": "Target Fps"
+        },
+        "targets": {
+          "description": "Catalog IDs of desired games or applications.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "use_cases": {
+          "description": "Selected primary workloads.",
+          "items": {
+            "$ref": "#/$defs/UseCase"
+          },
+          "minItems": 1,
+          "title": "Use Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "use_cases"
+      ],
+      "title": "BuildIntake",
+      "type": "object"
+    },
+    "BuildPreferences": {
+      "additionalProperties": false,
+      "description": "Optional user aesthetic and brand preferences.",
+      "properties": {
+        "avoid_brands": {
+          "description": "Brand names the user prefers to avoid.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoid Brands",
+          "type": "array"
+        },
+        "case_size": {
+          "default": "any",
+          "description": "Preferred case form factor.",
+          "enum": [
+            "mid_tower_glass",
+            "compact_glass",
+            "any"
+          ],
+          "title": "Case Size",
+          "type": "string"
+        },
+        "rgb": {
+          "default": "indifferent",
+          "description": "RGB lighting preference.",
+          "enum": [
+            "yes",
+            "no",
+            "indifferent"
+          ],
+          "title": "Rgb",
+          "type": "string"
+        }
+      },
+      "title": "BuildPreferences",
+      "type": "object"
+    },
+    "MascotState": {
+      "description": "Canonical states of the Spark mascot.",
+      "enum": [
+        "idle",
+        "thinking",
+        "presenting_part",
+        "warning_risk",
+        "completed"
+      ],
+      "title": "MascotState",
+      "type": "string"
+    },
+    "PriceBand": {
+      "description": "Relative budget tier (replaces volatile real-time prices).",
+      "enum": [
+        "entry",
+        "mainstream",
+        "advanced",
+        "enthusiast"
+      ],
+      "title": "PriceBand",
+      "type": "string"
+    },
+    "Resolution": {
+      "description": "Target gaming/display resolution.",
+      "enum": [
+        "1080p",
+        "1440p",
+        "4k"
+      ],
+      "title": "Resolution",
+      "type": "string"
+    },
+    "RiskTier": {
+      "description": "User risk tolerance profile governing brands, stores, and warranty.",
+      "enum": [
+        "max_performance",
+        "balanced",
+        "zero_headache"
+      ],
+      "title": "RiskTier",
+      "type": "string"
+    },
+    "SessionMessageSchema": {
+      "additionalProperties": false,
+      "description": "Single message stored in an assistant session.",
+      "properties": {
+        "content": {
+          "description": "Message text.",
+          "title": "Content",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Timestamp (UTC).",
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "description": "Message UUID.",
+          "title": "Id",
+          "type": "string"
+        },
+        "mascot_state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MascotState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mascot state if assistant."
+        },
+        "role": {
+          "description": "Sender role.",
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "content",
+        "created_at"
+      ],
+      "title": "SessionMessageSchema",
+      "type": "object"
+    },
+    "UseCase": {
+      "description": "Primary workload categories for PC recommendations.",
+      "enum": [
+        "gaming",
+        "productivity",
+        "content_creation",
+        "development",
+        "general"
+      ],
+      "title": "UseCase",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Assistant conversation session and messages.",
+  "properties": {
+    "created_at": {
+      "description": "Session creation timestamp (UTC).",
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "id": {
+      "description": "Session UUID.",
+      "title": "Id",
+      "type": "string"
+    },
+    "intake": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BuildIntake"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Last structured intake state."
+    },
+    "messages": {
+      "description": "Ordered conversation messages.",
+      "items": {
+        "$ref": "#/$defs/SessionMessageSchema"
+      },
+      "title": "Messages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "created_at"
+  ],
+  "title": "SessionHistory",
+  "type": "object"
+}

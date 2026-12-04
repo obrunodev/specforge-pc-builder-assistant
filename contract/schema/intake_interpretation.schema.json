@@ -1,0 +1,232 @@
+{
+  "$comment": "AUTO-GENERATED FROM backend/app/contract/ — DO NOT EDIT MANUALLY. contract_version=1.0.0",
+  "$defs": {
+    "BuildIntake": {
+      "additionalProperties": false,
+      "description": "Structured user requirements gathered by the assistant wizard.",
+      "properties": {
+        "budget_brl": {
+          "anyOf": [
+            {
+              "maximum": 50000,
+              "minimum": 1500,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Estimated budget in Brazilian Reais (BRL).",
+          "title": "Budget Brl"
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional natural language description.",
+          "title": "Free Text"
+        },
+        "preferences": {
+          "$ref": "#/$defs/BuildPreferences",
+          "description": "Optional user preferences."
+        },
+        "price_band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceBand"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit price band (required when budget_brl is omitted)."
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target resolution when gaming is selected."
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "default": "balanced",
+          "description": "Selected risk tolerance profile."
+        },
+        "target_fps": {
+          "anyOf": [
+            {
+              "maximum": 360,
+              "minimum": 30,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target frame rate hint for gaming.",
+          "title": "Target Fps"
+        },
+        "targets": {
+          "description": "Catalog IDs of desired games or applications.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "use_cases": {
+          "description": "Selected primary workloads.",
+          "items": {
+            "$ref": "#/$defs/UseCase"
+          },
+          "minItems": 1,
+          "title": "Use Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "use_cases"
+      ],
+      "title": "BuildIntake",
+      "type": "object"
+    },
+    "BuildPreferences": {
+      "additionalProperties": false,
+      "description": "Optional user aesthetic and brand preferences.",
+      "properties": {
+        "avoid_brands": {
+          "description": "Brand names the user prefers to avoid.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Avoid Brands",
+          "type": "array"
+        },
+        "case_size": {
+          "default": "any",
+          "description": "Preferred case form factor.",
+          "enum": [
+            "mid_tower_glass",
+            "compact_glass",
+            "any"
+          ],
+          "title": "Case Size",
+          "type": "string"
+        },
+        "rgb": {
+          "default": "indifferent",
+          "description": "RGB lighting preference.",
+          "enum": [
+            "yes",
+            "no",
+            "indifferent"
+          ],
+          "title": "Rgb",
+          "type": "string"
+        }
+      },
+      "title": "BuildPreferences",
+      "type": "object"
+    },
+    "PriceBand": {
+      "description": "Relative budget tier (replaces volatile real-time prices).",
+      "enum": [
+        "entry",
+        "mainstream",
+        "advanced",
+        "enthusiast"
+      ],
+      "title": "PriceBand",
+      "type": "string"
+    },
+    "Resolution": {
+      "description": "Target gaming/display resolution.",
+      "enum": [
+        "1080p",
+        "1440p",
+        "4k"
+      ],
+      "title": "Resolution",
+      "type": "string"
+    },
+    "RiskTier": {
+      "description": "User risk tolerance profile governing brands, stores, and warranty.",
+      "enum": [
+        "max_performance",
+        "balanced",
+        "zero_headache"
+      ],
+      "title": "RiskTier",
+      "type": "string"
+    },
+    "UseCase": {
+      "description": "Primary workload categories for PC recommendations.",
+      "enum": [
+        "gaming",
+        "productivity",
+        "content_creation",
+        "development",
+        "general"
+      ],
+      "title": "UseCase",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured interpretation of free-text input requiring user confirmation.",
+  "properties": {
+    "ai_fallback": {
+      "default": false,
+      "description": "True if deterministic parser fallback was used.",
+      "title": "Ai Fallback",
+      "type": "boolean"
+    },
+    "matched_targets": {
+      "description": "Catalog IDs recognized from the text.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Targets",
+      "type": "array"
+    },
+    "suggested_intake": {
+      "$ref": "#/$defs/BuildIntake",
+      "description": "Pre-filled structured intake."
+    },
+    "uncertainties": {
+      "description": "Ambiguous or missing details to confirm.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    },
+    "understood_summary": {
+      "description": "Summary in PT-BR of what was extracted.",
+      "title": "Understood Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "suggested_intake",
+    "understood_summary"
+  ],
+  "title": "IntakeInterpretation",
+  "type": "object"
+}
