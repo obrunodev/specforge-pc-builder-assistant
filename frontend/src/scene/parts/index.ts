@@ -4,6 +4,7 @@ export { CpuCoolerModel, getCoolerLayout } from "./CpuCoolerModel";
 export { CpuModel, getCpuPlatformStyle } from "./CpuModel";
 export { GpuModel, getGpuLayout } from "./GpuModel";
 export { MotherboardModel, getMotherboardDimensions } from "./MotherboardModel";
+export { PartLabel, shouldShowPartLabel, type PartLabelProps } from "./PartLabel";
 export {
   PartModel,
   resolveHighlightState,

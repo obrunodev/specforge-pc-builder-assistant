@@ -6,6 +6,8 @@ import { useBuildStore, useSceneStore } from "@/stores";
 import { CameraRig } from "./CameraRig";
 import { CaseModel, type CaseVariant } from "./CaseModel";
 import { AssemblyStageParts } from "./parts/AssemblyStageParts";
+import { PartLabel, shouldShowPartLabel } from "./parts/PartLabel";
+import { getSlotMountPoint } from "./slots";
 import { threeTokens, type QualityLevel } from "./tokens";
 
 export interface StudioSceneProps {
@@ -35,10 +37,13 @@ export function StudioScene({ children, overrideCaseVariant }: StudioSceneProps)
   const rgbAccentHex = useSceneStore((s) => s.rgbAccentHex);
 
   const sceneDescriptor = useBuildStore((s) => s.sceneDescriptor);
+  const buildStatus = useBuildStore((s) => s.status);
+  const activeAssemblySlot = useBuildStore((s) => s.activeAssemblySlot);
   const selectedSlot = useBuildStore((s) => s.selectedSlot);
   const hoveredSlot = useBuildStore((s) => s.hoveredSlot);
   const selectPart = useBuildStore((s) => s.selectPart);
   const hoverPart = useBuildStore((s) => s.hoverPart);
+  const showAllLabels = useSceneStore((s) => s.showAllLabels);
   const focusSlot = useSceneStore((s) => s.focusSlot);
 
   const caseVariant: CaseVariant =
@@ -185,6 +190,27 @@ export function StudioScene({ children, overrideCaseVariant }: StudioSceneProps)
             : undefined
         }
       />
+
+      {/* Floating 3D label for the case slot */}
+      {caseDescriptor &&
+        shouldShowPartLabel({
+          slot: "case",
+          status: buildStatus,
+          activeAssemblySlot,
+          selectedSlot,
+          hoveredSlot,
+          showAllLabels,
+        }) && (
+          <PartLabel
+            descriptor={caseDescriptor}
+            offset={getSlotMountPoint("case", caseVariant).labelOffset}
+            selected={selectedSlot === "case" || activeAssemblySlot === "case"}
+            onSelect={() => {
+              selectPart("case");
+              focusSlot("case");
+            }}
+          />
+        )}
 
       {/* Mounted internal parts (default AssemblyStageParts or custom choreography wrapper) */}
       {children ?? <AssemblyStageParts />}

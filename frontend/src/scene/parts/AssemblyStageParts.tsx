@@ -10,7 +10,9 @@ import {
 } from "@/animation/assemblyDirector";
 import type { Slot } from "@/contract";
 import { useBuildStore, useSceneStore } from "@/stores";
+import { getSlotMountPoint } from "../slots";
 import { BuildPartsGroup } from "./BuildPartsGroup";
+import { PartLabel, shouldShowPartLabel } from "./PartLabel";
 
 export interface AssemblyStagePartsProps {
   /** Optional render prop to attach floating 3D labels (#27) per slot */
@@ -21,10 +23,16 @@ export function AssemblyStageParts({ renderSlotAddon }: AssemblyStagePartsProps)
   const status = useBuildStore((s) => s.status);
   const assemblyQueue = useBuildStore((s) => s.assemblyQueue);
   const sceneDescriptor = useBuildStore((s) => s.sceneDescriptor);
+  const activeAssemblySlot = useBuildStore((s) => s.activeAssemblySlot);
+  const selectedSlot = useBuildStore((s) => s.selectedSlot);
+  const hoveredSlot = useBuildStore((s) => s.hoveredSlot);
+  const selectPart = useBuildStore((s) => s.selectPart);
 
   const assemblyPaused = useSceneStore((s) => s.assemblyPaused);
   const assemblySpeed = useSceneStore((s) => s.assemblySpeed);
   const skipSignal = useSceneStore((s) => s.skipSignal);
+  const showAllLabels = useSceneStore((s) => s.showAllLabels);
+  const focusSlot = useSceneStore((s) => s.focusSlot);
   const setAnimating = useSceneStore((s) => s.setAnimating);
 
   const [pulsingSlot, setPulsingSlot] = useState<Slot | null>(null);
@@ -105,11 +113,38 @@ export function AssemblyStageParts({ renderSlotAddon }: AssemblyStagePartsProps)
     directorRef.current?.skip();
   }, [skipSignal]);
 
+  const defaultRenderSlotAddon = (slot: Slot) => {
+    if (!sceneDescriptor) return null;
+    const descriptor = sceneDescriptor.parts[slot];
+    if (!descriptor) return null;
+    const visible = shouldShowPartLabel({
+      slot,
+      status,
+      activeAssemblySlot,
+      selectedSlot,
+      hoveredSlot,
+      showAllLabels,
+    });
+    if (!visible) return null;
+    const mp = getSlotMountPoint(slot, sceneDescriptor.caseVariant);
+    return (
+      <PartLabel
+        descriptor={descriptor}
+        offset={mp.labelOffset}
+        selected={selectedSlot === slot || activeAssemblySlot === slot}
+        onSelect={() => {
+          selectPart(slot);
+          focusSlot(slot);
+        }}
+      />
+    );
+  };
+
   return (
     <BuildPartsGroup
       slotRefs={slotRefs}
       pulsingSlot={pulsingSlot}
-      renderSlotAddon={renderSlotAddon}
+      renderSlotAddon={renderSlotAddon ?? defaultRenderSlotAddon}
     />
   );
 }
