@@ -1,9 +1,11 @@
 import { createElement, type ComponentType } from "react";
 import type { Slot } from "@/contract";
+import { CpuCoolerModel } from "./CpuCoolerModel";
 import { CpuModel } from "./CpuModel";
 import { MotherboardModel } from "./MotherboardModel";
 import type { PartMeshProps } from "./PartModel";
 import { PlaceholderPartModel } from "./PlaceholderPartModel";
+import { RamModel } from "./RamModel";
 
 /**
  * Central slot -> procedural 3D mesh registry.
@@ -17,6 +19,8 @@ import { PlaceholderPartModel } from "./PlaceholderPartModel";
 export const PART_REGISTRY: Partial<Record<Slot, ComponentType<PartMeshProps>>> = {
   motherboard: MotherboardModel,
   cpu: CpuModel,
+  cpu_cooler: CpuCoolerModel,
+  ram: RamModel,
 };
 
 export function resolvePartComponent(slot: Slot): ComponentType<PartMeshProps> {
