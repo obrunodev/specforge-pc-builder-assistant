@@ -256,8 +256,8 @@ export function CaseModel({
         />
       </mesh>
 
-      {/* Translucent side glass panel (+Z) — physical in high, lightweight transparent in low/medium */}
-      <mesh position={[0, centerY, D / 2 - 0.02]} renderOrder={4}>
+      {/* Translucent side glass panel (+Z) — pass-through raycast so inner parts & labels stay interactive */}
+      <mesh position={[0, centerY, D / 2 - 0.02]} renderOrder={4} raycast={() => null}>
         <boxGeometry args={[L - t * 2.2, H - t * 2.4, 0.025]} />
         {quality === "high" ? (
           <meshPhysicalMaterial
@@ -283,7 +283,7 @@ export function CaseModel({
       </mesh>
 
       {/* Translucent front glass panel (+X) */}
-      <mesh position={[L / 2 - 0.02, centerY, 0]} renderOrder={4}>
+      <mesh position={[L / 2 - 0.02, centerY, 0]} renderOrder={4} raycast={() => null}>
         <boxGeometry args={[0.025, H - t * 2.4, D - t * 2.2]} />
         {quality === "high" ? (
           <meshPhysicalMaterial
