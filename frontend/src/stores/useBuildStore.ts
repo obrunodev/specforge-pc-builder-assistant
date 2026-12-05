@@ -32,6 +32,8 @@ export interface BuildState {
   setActiveAssemblySlot: (slot: Slot | null) => void;
   markSlotMounted: (slot: Slot) => void;
   markAllMounted: () => void;
+  unmountSlots: (slots: Slot[]) => void;
+  replayAssembly: () => void;
   reset: () => void;
 }
 
@@ -138,6 +140,31 @@ export const useBuildStore = create<BuildState>()(
           }),
           false,
           "build/markAllMounted",
+        ),
+
+      unmountSlots: (slots) =>
+        set(
+          (state) => ({
+            mountedSlots: state.mountedSlots.filter((s) => !slots.includes(s)),
+          }),
+          false,
+          "build/unmountSlots",
+        ),
+
+      replayAssembly: () =>
+        set(
+          (state) => {
+            if (!state.recommendation || !state.sceneDescriptor) return state;
+            return {
+              mountedSlots: [],
+              assemblyQueue: [...state.sceneDescriptor.orderedSlots],
+              activeAssemblySlot: null,
+              selectedSlot: null,
+              status: "assembling",
+            };
+          },
+          false,
+          "build/replayAssembly",
         ),
 
       reset: () => set({ ...initialState }, false, "build/reset"),

@@ -1,0 +1,115 @@
+"use client";
+
+import type { ReactNode, RefObject } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Group } from "three";
+import {
+  createAssemblyDirector,
+  createStoreAssemblyCallbacks,
+  type AssemblyDirectorController,
+} from "@/animation/assemblyDirector";
+import type { Slot } from "@/contract";
+import { useBuildStore, useSceneStore } from "@/stores";
+import { BuildPartsGroup } from "./BuildPartsGroup";
+
+export interface AssemblyStagePartsProps {
+  /** Optional render prop to attach floating 3D labels (#27) per slot */
+  renderSlotAddon?: (slot: Slot) => ReactNode;
+}
+
+export function AssemblyStageParts({ renderSlotAddon }: AssemblyStagePartsProps) {
+  const status = useBuildStore((s) => s.status);
+  const assemblyQueue = useBuildStore((s) => s.assemblyQueue);
+  const sceneDescriptor = useBuildStore((s) => s.sceneDescriptor);
+
+  const assemblyPaused = useSceneStore((s) => s.assemblyPaused);
+  const assemblySpeed = useSceneStore((s) => s.assemblySpeed);
+  const skipSignal = useSceneStore((s) => s.skipSignal);
+  const setAnimating = useSceneStore((s) => s.setAnimating);
+
+  const [pulsingSlot, setPulsingSlot] = useState<Slot | null>(null);
+
+  const moboRef = useRef<Group | null>(null);
+  const cpuRef = useRef<Group | null>(null);
+  const coolerRef = useRef<Group | null>(null);
+  const ramRef = useRef<Group | null>(null);
+  const storageRef = useRef<Group | null>(null);
+  const gpuRef = useRef<Group | null>(null);
+  const psuRef = useRef<Group | null>(null);
+
+  const slotRefs = useMemo<Partial<Record<Slot, RefObject<Group | null>>>>(
+    () => ({
+      motherboard: moboRef,
+      cpu: cpuRef,
+      cpu_cooler: coolerRef,
+      ram: ramRef,
+      storage: storageRef,
+      gpu: gpuRef,
+      psu: psuRef,
+    }),
+    [],
+  );
+
+  const directorRef = useRef<AssemblyDirectorController | null>(null);
+  const lastSkipSignalRef = useRef(skipSignal);
+
+  // Start GSAP assembly timeline whenever build enters "assembling" with a non-empty queue
+  useEffect(() => {
+    if (status !== "assembling" || assemblyQueue.length === 0 || !sceneDescriptor) {
+      return;
+    }
+
+    setAnimating(true);
+
+    const slotObjects: Partial<Record<Slot, Group | null>> = {
+      motherboard: moboRef.current,
+      cpu: cpuRef.current,
+      cpu_cooler: coolerRef.current,
+      ram: ramRef.current,
+      storage: storageRef.current,
+      gpu: gpuRef.current,
+      psu: psuRef.current,
+    };
+
+    const controller = createAssemblyDirector({
+      slots: assemblyQueue,
+      caseVariant: sceneDescriptor.caseVariant,
+      slotObjects,
+      speed: useSceneStore.getState().assemblySpeed,
+      callbacks: createStoreAssemblyCallbacks((slot) => setPulsingSlot(slot)),
+    });
+
+    directorRef.current = controller;
+
+    return () => {
+      controller.destroy();
+      directorRef.current = null;
+      setPulsingSlot(null);
+    };
+  }, [status, assemblyQueue, sceneDescriptor, setAnimating]);
+
+  // Sync Pause / Resume
+  useEffect(() => {
+    directorRef.current?.setPaused(assemblyPaused);
+  }, [assemblyPaused]);
+
+  // Sync Speed (1x / 2x)
+  useEffect(() => {
+    directorRef.current?.setSpeed(assemblySpeed);
+  }, [assemblySpeed]);
+
+  // Trigger instant Skip when user clicks "Pular"
+  useEffect(() => {
+    if (skipSignal === lastSkipSignalRef.current) return;
+    lastSkipSignalRef.current = skipSignal;
+    directorRef.current?.skip();
+  }, [skipSignal]);
+
+  return (
+    <BuildPartsGroup
+      slotRefs={slotRefs}
+      pulsingSlot={pulsingSlot}
+      renderSlotAddon={renderSlotAddon}
+    />
+  );
+}
