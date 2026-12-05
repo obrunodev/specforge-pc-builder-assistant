@@ -1,11 +1,13 @@
 "use client";
 
+import type gsap from "gsap";
 import type { ReactNode, RefObject } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Group } from "three";
 import {
   createAssemblyDirector,
   createStoreAssemblyCallbacks,
+  createUnmountTimeline,
   type AssemblyDirectorController,
 } from "@/animation/assemblyDirector";
 import type { Slot } from "@/contract";
@@ -22,6 +24,7 @@ export interface AssemblyStagePartsProps {
 export function AssemblyStageParts({ renderSlotAddon }: AssemblyStagePartsProps) {
   const status = useBuildStore((s) => s.status);
   const assemblyQueue = useBuildStore((s) => s.assemblyQueue);
+  const previousPartIds = useBuildStore((s) => s.previousPartIds);
   const sceneDescriptor = useBuildStore((s) => s.sceneDescriptor);
   const activeAssemblySlot = useBuildStore((s) => s.activeAssemblySlot);
   const selectedSlot = useBuildStore((s) => s.selectedSlot);
@@ -79,22 +82,45 @@ export function AssemblyStageParts({ renderSlotAddon }: AssemblyStagePartsProps)
       psu: psuRef.current,
     };
 
-    const controller = createAssemblyDirector({
-      slots: assemblyQueue,
-      caseVariant: sceneDescriptor.caseVariant,
-      slotObjects,
-      speed: useSceneStore.getState().assemblySpeed,
-      callbacks: createStoreAssemblyCallbacks((slot) => setPulsingSlot(slot)),
-    });
+    let cancelled = false;
+    let unmountTl: gsap.core.Timeline | null = null;
 
-    directorRef.current = controller;
+    const startAssembly = () => {
+      if (cancelled) return;
+      const controller = createAssemblyDirector({
+        slots: assemblyQueue,
+        caseVariant: sceneDescriptor.caseVariant,
+        slotObjects,
+        speed: useSceneStore.getState().assemblySpeed,
+        callbacks: createStoreAssemblyCallbacks((slot) => setPulsingSlot(slot)),
+      });
+      directorRef.current = controller;
+    };
+
+    const hasPreviousBuild = Object.keys(previousPartIds).length > 0;
+    const replacedInternalSlots = hasPreviousBuild
+      ? assemblyQueue.filter((slot) => slot !== "case" && Boolean(previousPartIds[slot]))
+      : [];
+
+    if (replacedInternalSlots.length > 0) {
+      unmountTl = createUnmountTimeline(
+        replacedInternalSlots,
+        slotObjects,
+        sceneDescriptor.caseVariant,
+        startAssembly,
+      );
+    } else {
+      startAssembly();
+    }
 
     return () => {
-      controller.destroy();
+      cancelled = true;
+      unmountTl?.kill();
+      directorRef.current?.destroy();
       directorRef.current = null;
       setPulsingSlot(null);
     };
-  }, [status, assemblyQueue, sceneDescriptor, setAnimating]);
+  }, [status, assemblyQueue, previousPartIds, sceneDescriptor, setAnimating]);
 
   // Sync Pause / Resume
   useEffect(() => {
