@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Suspense, useMemo } from "react";
 import { CANONICAL_ASSEMBLY_ORDER } from "@/contract";
 import { SLOT_LABELS_PT, useBuildStore, useSceneStore, type QualitySetting } from "@/stores";
+import { AssemblyControlsHud } from "./AssemblyControlsHud";
 import { CAMERA_PRESETS } from "./cameraPresets";
 import { StudioScene } from "./StudioScene";
 import type { QualityLevel } from "./tokens";
@@ -194,11 +195,9 @@ export default function StudioStageClient({
       )}
 
       {/* Bottom-Center Assembly Controls Slot (#26) */}
-      {overlayBottomCenter && (
-        <div className="pointer-events-auto absolute bottom-3 left-1/2 z-20 -translate-x-1/2">
-          {overlayBottomCenter}
-        </div>
-      )}
+      <div className="pointer-events-auto absolute bottom-3 left-1/2 z-20 -translate-x-1/2">
+        {overlayBottomCenter ?? <AssemblyControlsHud />}
+      </div>
 
       {/* Bottom-Left Mascot Anchor Slot (#28) */}
       {overlayBottomLeft && (

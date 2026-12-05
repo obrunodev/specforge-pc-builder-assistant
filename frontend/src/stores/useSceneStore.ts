@@ -15,6 +15,7 @@ export interface SceneState {
   isAnimating: boolean;
   assemblyPaused: boolean;
   assemblySpeed: AssemblySpeed;
+  skipSignal: number;
   showAllLabels: boolean;
   rgbEnabled: boolean;
   rgbAccentHex: string;
@@ -27,6 +28,7 @@ export interface SceneState {
   togglePause: () => void;
   setPaused: (paused: boolean) => void;
   setAssemblySpeed: (speed: AssemblySpeed) => void;
+  requestSkipAssembly: () => void;
   toggleAllLabels: () => void;
   setRgbConfig: (enabled: boolean, accentHex?: string) => void;
 }
@@ -41,6 +43,7 @@ export const useSceneStore = create<SceneState>()(
       isAnimating: false,
       assemblyPaused: false,
       assemblySpeed: 1,
+      skipSignal: 0,
       showAllLabels: false,
       rgbEnabled: true,
       rgbAccentHex: threeTokens.material.emissiveDefault,
@@ -74,6 +77,9 @@ export const useSceneStore = create<SceneState>()(
       setPaused: (assemblyPaused) => set({ assemblyPaused }, false, "scene/setPaused"),
 
       setAssemblySpeed: (assemblySpeed) => set({ assemblySpeed }, false, "scene/setAssemblySpeed"),
+
+      requestSkipAssembly: () =>
+        set((s) => ({ skipSignal: s.skipSignal + 1 }), false, "scene/requestSkipAssembly"),
 
       toggleAllLabels: () =>
         set((s) => ({ showAllLabels: !s.showAllLabels }), false, "scene/toggleAllLabels"),

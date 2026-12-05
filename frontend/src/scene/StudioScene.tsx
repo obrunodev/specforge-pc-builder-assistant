@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useBuildStore, useSceneStore } from "@/stores";
 import { CameraRig } from "./CameraRig";
 import { CaseModel, type CaseVariant } from "./CaseModel";
-import { BuildPartsGroup } from "./parts/BuildPartsGroup";
+import { AssemblyStageParts } from "./parts/AssemblyStageParts";
 import { threeTokens, type QualityLevel } from "./tokens";
 
 export interface StudioSceneProps {
@@ -186,8 +186,8 @@ export function StudioScene({ children, overrideCaseVariant }: StudioSceneProps)
         }
       />
 
-      {/* Mounted internal parts (default BuildPartsGroup or custom choreography wrapper) */}
-      {children ?? <BuildPartsGroup />}
+      {/* Mounted internal parts (default AssemblyStageParts or custom choreography wrapper) */}
+      {children ?? <AssemblyStageParts />}
 
       {/* OrbitControls + GSAP camera focus transitions */}
       <CameraRig />

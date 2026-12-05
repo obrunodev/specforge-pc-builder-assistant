@@ -1,3 +1,4 @@
+export { AssemblyStageParts, type AssemblyStagePartsProps } from "./AssemblyStageParts";
 export { BuildPartsGroup, type BuildPartsGroupProps } from "./BuildPartsGroup";
 export { CpuCoolerModel, getCoolerLayout } from "./CpuCoolerModel";
 export { CpuModel, getCpuPlatformStyle } from "./CpuModel";
