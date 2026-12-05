@@ -18,6 +18,7 @@ export {
 } from "./useAssistantStore";
 export { useBuildStore, type BuildState, type BuildStatus } from "./useBuildStore";
 export {
+  MASCOT_MIN_DURATION_MS,
   MASCOT_STATE_PRIORITY,
   useMascotStore,
   type MascotStoreState,

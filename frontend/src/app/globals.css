@@ -51,6 +51,84 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Spark mascot state animations (disabled automatically under prefers-reduced-motion) */
+@keyframes sf-spark-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sf-spark-think {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes sf-spark-present {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  45% {
+    transform: rotate(6deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(4deg) translateY(0px);
+  }
+}
+
+@keyframes sf-spark-warn {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes sf-spark-complete {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}
+
+.sf-spark-body[data-state="idle"] {
+  animation: sf-spark-float 3.2s ease-in-out infinite;
+}
+
+.sf-spark-body[data-state="thinking"] {
+  animation: sf-spark-think 1.2s ease-in-out infinite;
+}
+
+.sf-spark-body[data-state="presenting_part"] {
+  animation: sf-spark-present 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sf-spark-body[data-state="warning_risk"] {
+  animation: sf-spark-warn 0.35s ease-in-out 2;
+}
+
+.sf-spark-body[data-state="completed"] {
+  animation: sf-spark-complete 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

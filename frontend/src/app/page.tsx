@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Mascot } from "@/mascot";
 import { StudioStage } from "@/scene/StudioStage";
 
 export default function HomePage() {
@@ -47,17 +48,7 @@ export default function HomePage() {
           aria-label="Palco da cena 3D"
           className="relative flex min-h-[28rem] flex-col lg:min-h-[calc(100dvh-6.5rem)]"
         >
-          <StudioStage
-            overlayBottomLeft={
-              <aside
-                aria-label="Área do mascote Spark"
-                className="sf-glass border-border-subtle rounded-sf-md border px-3 py-2 text-xs"
-              >
-                <span className="text-accent font-mono">Spark</span>
-                <span className="text-fg-muted"> · aguardando ativação</span>
-              </aside>
-            }
-          />
+          <StudioStage overlayBottomLeft={<Mascot size={80} />} />
         </section>
 
         {/* Assistant / Parts Side Panel */}
