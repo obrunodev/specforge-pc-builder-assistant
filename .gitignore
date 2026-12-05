@@ -12,8 +12,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
-dist/
-build/
+/dist/
+/build/
+backend/dist/
+backend/build/
 
 # Local SQLite database & runtime files
 backend/var/
