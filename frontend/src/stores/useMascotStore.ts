@@ -10,6 +10,40 @@ export const MASCOT_STATE_PRIORITY: Record<MascotState, number> = {
   idle: 0,
 };
 
+export const MASCOT_MIN_DURATION_MS: Record<MascotState, number> = {
+  idle: 900,
+  thinking: 900,
+  presenting_part: 900,
+  warning_risk: 1400,
+  completed: 4000,
+};
+
+const MASCOT_PREFS_STORAGE_KEY = "specforge-mascot-prefs-v1";
+
+function loadMascotPrefs(): { minimized: boolean; muted: boolean } {
+  if (typeof window === "undefined") return { minimized: false, muted: false };
+  try {
+    const raw = window.localStorage.getItem(MASCOT_PREFS_STORAGE_KEY);
+    if (!raw) return { minimized: false, muted: false };
+    const parsed = JSON.parse(raw) as { minimized?: unknown; muted?: unknown };
+    return {
+      minimized: Boolean(parsed.minimized),
+      muted: Boolean(parsed.muted),
+    };
+  } catch {
+    return { minimized: false, muted: false };
+  }
+}
+
+function saveMascotPrefs(minimized: boolean, muted: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(MASCOT_PREFS_STORAGE_KEY, JSON.stringify({ minimized, muted }));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 export interface QueuedMascotCue {
   id: string;
   atSlot: Slot | null;
@@ -68,8 +102,8 @@ export const useMascotStore = create<MascotStoreState>()(
       queue: [],
       cuesBySlot: {},
       completedCue: null,
-      minimized: false,
-      muted: false,
+      minimized: loadMascotPrefs().minimized,
+      muted: loadMascotPrefs().muted,
       lastTransitionAt: 0,
 
       loadScript: (cues, fallbackMessage) => {
@@ -166,8 +200,14 @@ export const useMascotStore = create<MascotStoreState>()(
         );
       },
 
-      setMinimized: (minimized) => set({ minimized }, false, "mascot/setMinimized"),
-      setMuted: (muted) => set({ muted }, false, "mascot/setMuted"),
+      setMinimized: (minimized) => {
+        saveMascotPrefs(minimized, get().muted);
+        set({ minimized }, false, "mascot/setMinimized");
+      },
+      setMuted: (muted) => {
+        saveMascotPrefs(get().minimized, muted);
+        set({ muted }, false, "mascot/setMuted");
+      },
 
       reset: () =>
         set(
